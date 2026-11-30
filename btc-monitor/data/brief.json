@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-11-30T19:09:16.081348+00:00",
+  "as_of_utc": "2026-11-30T19:46:46.394376+00:00",
   "btc_technicals": {
     "breakout20": "within_prev20_range",
     "closed_candles_only": true,
@@ -61,7 +61,7 @@
     "weekly_ma200_rising": true
   },
   "collector_watchdog": {
-    "age_h": 1.69,
+    "age_h": 2.31,
     "checked_utc": "2026-11-30T17:28:07.070291+00:00",
     "reason": "independent_watchdog_stopped",
     "status": "stale",
@@ -75,7 +75,7 @@
     "spot_cvd:24h_five_venue_incomplete",
     "spot_cvd:168h_five_venue_incomplete",
     "spot_cvd:720h_five_venue_incomplete",
-    "onchain:missing_or_delayed_metrics=5",
+    "onchain:missing_or_delayed_metrics=6",
     "live_depth:1.0pct_complete=5/11_selected_markets",
     "metric_quality:spot_cvd.original_five.1h:stale:parent_source_not_fresh",
     "metric_quality:spot_cvd.original_five.24h:stale:parent_source_not_fresh",
@@ -189,7 +189,7 @@
       "date": "2026-11-30",
       "exact_ice_index": true,
       "fetched_utc": "2026-11-30T17:28:27.359344+00:00",
-      "intraday_quote_age_h": 1.68,
+      "intraday_quote_age_h": 2.31,
       "not_finalized_eod": true,
       "observation_kind": "unfinished_current_session",
       "source": "Yahoo Finance, DX-Y.NYB (ICE US Dollar Index indicative public bars)",
@@ -276,7 +276,7 @@
     "usd_broad_index_is_NOT_dxy": true
   },
   "metric_quality": {
-    "checked_utc": "2026-11-30T19:09:16.081348+00:00",
+    "checked_utc": "2026-11-30T19:46:46.394376+00:00",
     "checks": {
       "bybit_depth.bybit_independent_linear.1095d.0.01": {
         "comparison_key": "historical_book|bybit_depth|bybit_independent_linear|1095d|0.01",
@@ -1704,7 +1704,7 @@
       },
       "onchain.whale_deposits.swiss_whale_deposit_count_ge50": {
         "comparison_key": "onchain|whale_deposits|swiss_whale_deposit_count_ge50",
-        "observed_at": "2026-11-28",
+        "observed_at": "2026-11-29",
         "reason": null,
         "scope": "onchain collector-specific metric/UTXO cohort; must be source dated",
         "status": "usable",
@@ -1712,23 +1712,15 @@
       },
       "onchain.whale_deposits.whale_exchange_deposit_count": {
         "comparison_key": "onchain|whale_deposits|whale_exchange_deposit_count",
-        "observed_at": "2026-11-27",
+        "observed_at": "2026-11-19",
         "reason": null,
         "scope": "onchain collector-specific metric/UTXO cohort; must be source dated",
-        "status": "usable",
-        "unit": "source-defined BTC/ratio/USD; never substitute independent methodology"
-      },
-      "onchain.whale_deposits.whale_exchange_deposit_volume_btc": {
-        "comparison_key": "onchain|whale_deposits|whale_exchange_deposit_volume_btc",
-        "observed_at": "2026-11-27",
-        "reason": null,
-        "scope": "onchain collector-specific metric/UTXO cohort; must be source dated",
-        "status": "usable",
+        "status": "stale",
         "unit": "source-defined BTC/ratio/USD; never substitute independent methodology"
       },
       "onchain.whale_deposits.whale_only_top10_deposit_ratio": {
         "comparison_key": "onchain|whale_deposits|whale_only_top10_deposit_ratio",
-        "observed_at": "2026-11-28",
+        "observed_at": "2026-11-29",
         "reason": null,
         "scope": "onchain collector-specific metric/UTXO cohort; must be source dated",
         "status": "usable",
@@ -1911,15 +1903,15 @@
       "macro.fed_rates:unverified:",
       "macro.treasury_yields:unverified:"
     ],
-    "metrics_checked": 203,
+    "metrics_checked": 202,
     "status_counts": {
       "incomplete": 6,
       "invalid": 1,
       "not_comparable": 0,
-      "stale": 17,
+      "stale": 18,
       "unavailable": 0,
       "unverified": 4,
-      "usable": 175
+      "usable": 173
     }
   },
   "onchain": {
@@ -2083,24 +2075,24 @@
     },
     "whale_deposits": {
       "swiss_whale_deposit_count_ge50": {
-        "date": "2026-11-28",
+        "date": "2026-11-29",
         "status": "usable",
-        "value": 16
+        "value": 21
       },
       "whale_exchange_deposit_count": {
-        "date": "2026-11-27",
-        "status": "usable",
-        "value": 4774.0
+        "date": "2026-11-19",
+        "status": "missing_or_delayed",
+        "value": null
       },
       "whale_exchange_deposit_volume_btc": {
-        "date": "2026-11-27",
-        "status": "usable",
-        "value": 29473.6705
+        "date": "2026-11-20",
+        "status": "reference_only_delayed",
+        "value": null
       },
       "whale_only_top10_deposit_ratio": {
-        "date": "2026-11-28",
+        "date": "2026-11-29",
         "status": "usable",
-        "value": 0.9
+        "value": 0.86
       }
     }
   },
@@ -2159,6 +2151,14 @@
       "last_observed_date": "2026-11-20",
       "metric": "realized_price",
       "reason": "BGeometrics source-original network price; delayed free publication",
+      "signal_eligible": false
+    },
+    {
+      "group": "whale_deposits",
+      "lag_days": 10,
+      "last_observed_date": "2026-11-20",
+      "metric": "whale_exchange_deposit_volume_btc",
+      "reason": "CoinGlass dated entity-classified whale BTC volume; delayed publication",
       "signal_eligible": false
     }
   ],
@@ -3020,9 +3020,9 @@
   "schema": 1,
   "sources": {
     "bybit_depth": {
-      "age_h": 3.26,
+      "age_h": 3.88,
       "collector_health": "ok",
-      "measurement_age_h": 43.15,
+      "measurement_age_h": 43.78,
       "original": "https://github.com/kh827y/btc-market-data/blob/main/btc-liquidity/data/bybit_independent_latest.json",
       "source_errors": 0,
       "spot_quote_age_h": null,
@@ -3030,7 +3030,7 @@
       "status": "fresh"
     },
     "derivatives": {
-      "age_h": 0.01,
+      "age_h": 0.63,
       "collector_health": "ok",
       "measurement_age_h": null,
       "original": "https://github.com/kh827y/btc-market-data/blob/main/btc-derivatives/data/latest.json",
@@ -3040,9 +3040,9 @@
       "status": "fresh"
     },
     "hft_depth": {
-      "age_h": 6.71,
+      "age_h": 7.34,
       "collector_health": "errors_present",
-      "measurement_age_h": 31.15,
+      "measurement_age_h": 31.78,
       "original": "https://github.com/kh827y/btc-market-data/blob/main/btc-liquidity/data/hft_latest.json",
       "source_errors": 6,
       "spot_quote_age_h": null,
@@ -3050,9 +3050,9 @@
       "status": "fresh"
     },
     "live_depth": {
-      "age_h": 0.0,
+      "age_h": 0.63,
       "collector_health": "ok",
-      "measurement_age_h": 0.0,
+      "measurement_age_h": 0.63,
       "original": "https://github.com/kh827y/btc-market-data/blob/main/btc-liquidity/data/latest.json",
       "source_errors": 0,
       "spot_quote_age_h": null,
@@ -3060,7 +3060,7 @@
       "status": "fresh"
     },
     "macro_etf": {
-      "age_h": 1.68,
+      "age_h": 2.31,
       "collector_health": "partial",
       "measurement_age_h": null,
       "original": "https://github.com/kh827y/btc-market-data/blob/main/btc-macro/data/latest.json",
@@ -3080,7 +3080,7 @@
       "status": "fresh"
     },
     "options": {
-      "age_h": 0.01,
+      "age_h": 0.63,
       "collector_health": "errors_present",
       "measurement_age_h": null,
       "original": "https://github.com/kh827y/btc-market-data/blob/main/btc-options/data/latest.json",
@@ -3090,19 +3090,19 @@
       "status": "fresh"
     },
     "price_technical": {
-      "age_h": 0.01,
+      "age_h": 0.63,
       "collector_health": "ok",
-      "measurement_age_h": 19.15,
+      "measurement_age_h": 19.78,
       "original": "https://github.com/kh827y/btc-market-data/blob/main/btc-price/data/latest.json",
       "source_errors": 0,
-      "spot_quote_age_h": 0.01,
+      "spot_quote_age_h": 0.63,
       "spot_quote_status": "fresh",
       "status": "fresh"
     },
     "spot_cvd": {
-      "age_h": 3.43,
+      "age_h": 4.06,
       "collector_health": "errors_present",
-      "measurement_age_h": 5.15,
+      "measurement_age_h": 5.78,
       "original": "https://github.com/kh827y/btc-market-data/blob/main/btc-spot-cvd/data/latest.json",
       "source_errors": 1,
       "spot_quote_age_h": null,
