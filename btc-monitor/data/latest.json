@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-12-02T13:55:25.803666+00:00",
+  "as_of_utc": "2026-12-02T14:07:13.519941+00:00",
   "audit": {
     "WARNING": "Bridge generation success DOES NOT imply source freshness or all-market coverage",
     "coverage_gaps": [
@@ -64,21 +64,193 @@
     "sources_total": 9
   },
   "collector_watchdog": {
-    "age_h": 2.68,
-    "checked_utc": "2026-12-02T11:14:35.557704+00:00",
-    "reason": "independent_watchdog_stopped",
-    "status": "stale",
-    "workflow_api_reachable": false
+    "age_h": 0.19,
+    "auto_recovery": {
+      "dispatched": [
+        "macro_etf"
+      ],
+      "max_dispatch_per_check": 2,
+      "max_dispatch_per_source_24h": 3,
+      "pending_or_blocked": [
+        "spot_cvd"
+      ]
+    },
+    "caveat": "This feed is not proof that the scheduled ChatGPT run actually read it",
+    "checked_utc": "2026-12-02T13:55:45.339855+00:00",
+    "sources": {
+      "bybit_depth": {
+        "coverage_gaps": [
+          "3_historical_source_errors"
+        ],
+        "file_age_h": 9.123,
+        "reason": null,
+        "recovery": "none",
+        "status": "healthy",
+        "workflow_api_error": null
+      },
+      "derivatives": {
+        "coverage_gaps": [],
+        "file_age_h": 0.013,
+        "reason": null,
+        "recovery": "none",
+        "status": "healthy",
+        "workflow_api_error": null
+      },
+      "hft_depth": {
+        "coverage_gaps": [
+          "20_historical_source_errors"
+        ],
+        "file_age_h": 16.314,
+        "reason": null,
+        "recovery": "none",
+        "status": "healthy",
+        "workflow_api_error": null
+      },
+      "live_depth": {
+        "coverage_gaps": [],
+        "file_age_h": 0.021,
+        "reason": null,
+        "recovery": "none",
+        "status": "healthy",
+        "workflow_api_error": null
+      },
+      "macro_etf": {
+        "coverage_gaps": [
+          "partial_macro_source"
+        ],
+        "file_age_h": 4.959,
+        "reason": "collector_not_publishing",
+        "recovery": "dispatched",
+        "status": "stale_file",
+        "workflow_api_error": null
+      },
+      "monitor_bridge": {
+        "coverage_gaps": [
+          "macro_etf:partial_source",
+          "macro_etf:fed_rates_unavailable",
+          "macro_etf:treasury_yields_unavailable",
+          "macro_etf:usd_broad_index_unavailable",
+          "spot_cvd:24h_five_venue_incomplete",
+          "spot_cvd:168h_five_venue_incomplete",
+          "spot_cvd:720h_five_venue_incomplete",
+          "onchain:missing_or_delayed_metrics=5",
+          "live_depth:1.0pct_complete=6/11_selected_markets",
+          "metric_quality:spot_cvd.original_five.1h:stale:parent_source_not_fresh",
+          "metric_quality:spot_cvd.original_five.24h:stale:parent_source_not_fresh",
+          "metric_quality:spot_cvd.original_five.168h:stale:parent_source_not_fresh",
+          "metric_quality:spot_cvd.original_five.720h:stale:parent_source_not_fresh",
+          "metric_quality:macro.fed_rates:unverified:",
+          "metric_quality:macro.treasury_yields:unverified:",
+          "critical_metric:spot_cvd.original_five.1h:stale:parent_source_not_fresh",
+          "critical_metric:spot_cvd.original_five.24h:stale:parent_source_not_fresh",
+          "critical_metric:spot_cvd.original_five.168h:stale:parent_source_not_fresh",
+          "critical_metric:spot_cvd.original_five.720h:stale:parent_source_not_fresh",
+          "critical_metric:macro.fed_rates:unverified:",
+          "critical_metric:macro.treasury_yields:unverified:",
+          "critical_family_not_fresh:spot_cvd"
+        ],
+        "file_age_h": 0.005,
+        "reason": "underlying_source_or_metric_unusable",
+        "recovery": "none",
+        "status": "degraded_critical_inputs",
+        "workflow_api_error": null
+      },
+      "onchain": {
+        "coverage_gaps": [
+          "market_onchain:lth_sopr: 7 days",
+          "market_onchain:mvrv: 7 days",
+          "market_onchain:mvrv_zscore: 7 days",
+          "market_onchain:nupl: 7 days",
+          "market_onchain:sth_sopr: 7 days"
+        ],
+        "file_age_h": 10.241,
+        "reason": null,
+        "recovery": "none",
+        "status": "healthy",
+        "workflow_api_error": null
+      },
+      "onchain_bitview": {
+        "coverage_gaps": [],
+        "file_age_h": 11.564,
+        "reason": null,
+        "recovery": "none",
+        "status": "healthy",
+        "workflow_api_error": null
+      },
+      "onchain_market": {
+        "coverage_gaps": [
+          "mvrv:missing_or_vendor_delay",
+          "mvrv_zscore:missing_or_vendor_delay",
+          "nupl:missing_or_vendor_delay",
+          "sth_sopr:missing_or_vendor_delay",
+          "lth_sopr:missing_or_vendor_delay",
+          "sth_realized_price:missing_or_vendor_delay",
+          "lth_realized_price:missing_or_vendor_delay",
+          "realized_price:missing_or_vendor_delay"
+        ],
+        "file_age_h": 13.567,
+        "reason": "important_onchain_metrics_publication_lag",
+        "recovery": "none",
+        "status": "degraded_vendor_observations",
+        "workflow_api_error": null
+      },
+      "onchain_whale": {
+        "coverage_gaps": [],
+        "file_age_h": 10.528,
+        "reason": null,
+        "recovery": "none",
+        "status": "healthy",
+        "workflow_api_error": null
+      },
+      "onchain_whale_alerts": {
+        "coverage_gaps": [],
+        "file_age_h": 10.296,
+        "reason": null,
+        "recovery": "none",
+        "status": "healthy",
+        "workflow_api_error": null
+      },
+      "options": {
+        "coverage_gaps": [],
+        "file_age_h": 0.009,
+        "reason": null,
+        "recovery": "none",
+        "status": "healthy",
+        "workflow_api_error": null
+      },
+      "price_technical": {
+        "coverage_gaps": [],
+        "file_age_h": 0.013,
+        "reason": null,
+        "recovery": "none",
+        "status": "healthy",
+        "workflow_api_error": null
+      },
+      "spot_cvd": {
+        "coverage_gaps": [],
+        "file_age_h": 4.995,
+        "reason": "no_new_verified_taker_hour",
+        "recovery": "exhausted",
+        "status": "stale_observation",
+        "workflow_api_error": null
+      }
+    },
+    "status": "degraded",
+    "unavailable_or_stale": [
+      "spot_cvd",
+      "macro_etf"
+    ],
+    "workflow_api_reachable": true
   },
   "feed_contract": "Source-level UTC quality bridge; not a standalone reversal signal",
   "feeds": {
     "bybit_depth": {
-      "age_h": 9.12,
+      "age_h": 9.31,
       "collector_health": "errors_present",
       "family": "orderbook",
       "generated_at": "2026-12-02T04:48:22.473353+00:00",
       "max_age_h": 36.0,
-      "measurement_age_h": 37.92,
+      "measurement_age_h": 38.12,
       "measurement_at": "2026-12-01T00:00:00+00:00",
       "source": "https://github.com/kh827y/btc-market-data/blob/main/btc-liquidity/data/bybit_independent_latest.json",
       "source_errors": 3,
@@ -88,7 +260,7 @@
       "status": "fresh"
     },
     "derivatives": {
-      "age_h": 0.01,
+      "age_h": 0.2,
       "collector_health": "ok",
       "family": "positioning",
       "generated_at": "2026-12-02T13:54:59.866305+00:00",
@@ -103,13 +275,13 @@
       "status": "fresh"
     },
     "hft_depth": {
-      "age_h": 16.31,
+      "age_h": 0.2,
       "collector_health": "errors_present",
       "family": "orderbook",
-      "generated_at": "2026-12-01T21:36:54.165871+00:00",
+      "generated_at": "2026-12-02T13:55:05.470393+00:00",
       "max_age_h": 36.0,
-      "measurement_age_h": 49.92,
-      "measurement_at": "2026-11-30T12:00:00+00:00",
+      "measurement_age_h": 26.12,
+      "measurement_at": "2026-12-01T12:00:00+00:00",
       "source": "https://github.com/kh827y/btc-market-data/blob/main/btc-liquidity/data/hft_latest.json",
       "source_errors": 20,
       "source_status": "ok",
@@ -118,12 +290,12 @@
       "status": "fresh"
     },
     "live_depth": {
-      "age_h": 0.02,
+      "age_h": 0.21,
       "collector_health": "ok",
       "family": "orderbook",
       "generated_at": "2026-12-02T13:54:29.490172+00:00",
       "max_age_h": 2.5,
-      "measurement_age_h": 0.02,
+      "measurement_age_h": 0.21,
       "measurement_at": "2026-12-02T13:54:29.490172+00:00",
       "source": "https://github.com/kh827y/btc-market-data/blob/main/btc-liquidity/data/latest.json",
       "source_errors": 0,
@@ -133,10 +305,10 @@
       "status": "fresh"
     },
     "macro_etf": {
-      "age_h": 4.95,
+      "age_h": 0.19,
       "collector_health": "partial",
       "family": "macro_liquidity",
-      "generated_at": "2026-12-02T08:58:11.518165+00:00",
+      "generated_at": "2026-12-02T13:56:04.704918+00:00",
       "max_age_h": 26.0,
       "measurement_age_h": null,
       "measurement_at": null,
@@ -148,7 +320,7 @@
       "status": "fresh"
     },
     "onchain": {
-      "age_h": 10.24,
+      "age_h": 10.43,
       "collector_health": "ok",
       "family": "holder_behavior",
       "generated_at": "2026-12-02T03:41:19.239642+00:00",
@@ -163,7 +335,7 @@
       "status": "fresh"
     },
     "options": {
-      "age_h": 0.0,
+      "age_h": 0.2,
       "collector_health": "errors_present",
       "family": "options",
       "generated_at": "2026-12-02T13:55:12.980343+00:00",
@@ -178,27 +350,27 @@
       "status": "fresh"
     },
     "price_technical": {
-      "age_h": 0.01,
+      "age_h": 0.2,
       "collector_health": "ok",
       "family": "price_trend",
       "generated_at": "2026-12-02T13:54:57.512612+00:00",
       "max_age_h": 26.0,
-      "measurement_age_h": 13.92,
+      "measurement_age_h": 14.12,
       "measurement_at": "2026-12-02T00:00:00+00:00",
       "source": "https://github.com/kh827y/btc-market-data/blob/main/btc-price/data/latest.json",
       "source_errors": 0,
       "source_status": "ok",
-      "spot_quote_age_h": 0.01,
+      "spot_quote_age_h": 0.2,
       "spot_quote_status": "fresh",
       "status": "fresh"
     },
     "spot_cvd": {
-      "age_h": 4.99,
+      "age_h": 5.19,
       "collector_health": "errors_present",
       "family": "spot_execution",
       "generated_at": "2026-12-02T08:56:03.386818+00:00",
       "max_age_h": 2.5,
-      "measurement_age_h": 6.92,
+      "measurement_age_h": 7.12,
       "measurement_at": "2026-12-02T07:00:00+00:00",
       "source": "https://github.com/kh827y/btc-market-data/blob/main/btc-spot-cvd/data/latest.json",
       "source_errors": 1,
@@ -209,7 +381,7 @@
     }
   },
   "metric_quality": {
-    "checked_utc": "2026-12-02T13:55:25.803666+00:00",
+    "checked_utc": "2026-12-02T14:07:13.519941+00:00",
     "checks": {
       "bybit_depth.bybit_independent_linear.1095d.0.01": {
         "comparison_key": "historical_book|bybit_depth|bybit_independent_linear|1095d|0.01",
@@ -446,7 +618,7 @@
       },
       "hft_depth.binance_futures.1d.0.01": {
         "comparison_key": "historical_book|hft_depth|binance_futures|1d|0.01",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -454,7 +626,7 @@
       },
       "hft_depth.binance_futures.1d.0.05": {
         "comparison_key": "historical_book|hft_depth|binance_futures|1d|0.05",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -462,7 +634,7 @@
       },
       "hft_depth.binance_futures.1d.0.2": {
         "comparison_key": "historical_book|hft_depth|binance_futures|1d|0.2",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -470,7 +642,7 @@
       },
       "hft_depth.binance_futures.1d.1.0": {
         "comparison_key": "historical_book|hft_depth|binance_futures|1d|1.0",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -478,7 +650,7 @@
       },
       "hft_depth.binance_futures.30d.0.01": {
         "comparison_key": "historical_book|hft_depth|binance_futures|30d|0.01",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -486,7 +658,7 @@
       },
       "hft_depth.binance_futures.30d.0.05": {
         "comparison_key": "historical_book|hft_depth|binance_futures|30d|0.05",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -494,7 +666,7 @@
       },
       "hft_depth.binance_futures.30d.0.2": {
         "comparison_key": "historical_book|hft_depth|binance_futures|30d|0.2",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -502,7 +674,7 @@
       },
       "hft_depth.binance_futures.30d.1.0": {
         "comparison_key": "historical_book|hft_depth|binance_futures|30d|1.0",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -510,7 +682,7 @@
       },
       "hft_depth.binance_futures.7d.0.01": {
         "comparison_key": "historical_book|hft_depth|binance_futures|7d|0.01",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -518,7 +690,7 @@
       },
       "hft_depth.binance_futures.7d.0.05": {
         "comparison_key": "historical_book|hft_depth|binance_futures|7d|0.05",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -526,7 +698,7 @@
       },
       "hft_depth.binance_futures.7d.0.2": {
         "comparison_key": "historical_book|hft_depth|binance_futures|7d|0.2",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -534,7 +706,7 @@
       },
       "hft_depth.binance_futures.7d.1.0": {
         "comparison_key": "historical_book|hft_depth|binance_futures|7d|1.0",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -542,7 +714,7 @@
       },
       "hft_depth.binance_spot.1d.0.01": {
         "comparison_key": "historical_book|hft_depth|binance_spot|1d|0.01",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -550,7 +722,7 @@
       },
       "hft_depth.binance_spot.1d.0.05": {
         "comparison_key": "historical_book|hft_depth|binance_spot|1d|0.05",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -558,7 +730,7 @@
       },
       "hft_depth.binance_spot.1d.0.2": {
         "comparison_key": "historical_book|hft_depth|binance_spot|1d|0.2",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -566,7 +738,7 @@
       },
       "hft_depth.binance_spot.1d.1.0": {
         "comparison_key": "historical_book|hft_depth|binance_spot|1d|1.0",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -574,7 +746,7 @@
       },
       "hft_depth.binance_spot.30d.0.01": {
         "comparison_key": "historical_book|hft_depth|binance_spot|30d|0.01",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -582,7 +754,7 @@
       },
       "hft_depth.binance_spot.30d.0.05": {
         "comparison_key": "historical_book|hft_depth|binance_spot|30d|0.05",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -590,7 +762,7 @@
       },
       "hft_depth.binance_spot.30d.0.2": {
         "comparison_key": "historical_book|hft_depth|binance_spot|30d|0.2",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -598,7 +770,7 @@
       },
       "hft_depth.binance_spot.30d.1.0": {
         "comparison_key": "historical_book|hft_depth|binance_spot|30d|1.0",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -606,7 +778,7 @@
       },
       "hft_depth.binance_spot.7d.0.01": {
         "comparison_key": "historical_book|hft_depth|binance_spot|7d|0.01",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -614,7 +786,7 @@
       },
       "hft_depth.binance_spot.7d.0.05": {
         "comparison_key": "historical_book|hft_depth|binance_spot|7d|0.05",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -622,7 +794,7 @@
       },
       "hft_depth.binance_spot.7d.0.2": {
         "comparison_key": "historical_book|hft_depth|binance_spot|7d|0.2",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -630,7 +802,7 @@
       },
       "hft_depth.binance_spot.7d.1.0": {
         "comparison_key": "historical_book|hft_depth|binance_spot|7d|1.0",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -638,7 +810,7 @@
       },
       "hft_depth.binance_spot.90d.0.01": {
         "comparison_key": "historical_book|hft_depth|binance_spot|90d|0.01",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -646,7 +818,7 @@
       },
       "hft_depth.binance_spot.90d.0.05": {
         "comparison_key": "historical_book|hft_depth|binance_spot|90d|0.05",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -654,7 +826,7 @@
       },
       "hft_depth.binance_spot.90d.0.2": {
         "comparison_key": "historical_book|hft_depth|binance_spot|90d|0.2",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -662,7 +834,7 @@
       },
       "hft_depth.binance_spot.90d.1.0": {
         "comparison_key": "historical_book|hft_depth|binance_spot|90d|1.0",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -670,7 +842,7 @@
       },
       "hft_depth.bitget_spot.1d.0.01": {
         "comparison_key": "historical_book|hft_depth|bitget_spot|1d|0.01",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -678,7 +850,7 @@
       },
       "hft_depth.bitget_spot.1d.0.05": {
         "comparison_key": "historical_book|hft_depth|bitget_spot|1d|0.05",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -686,7 +858,7 @@
       },
       "hft_depth.bitget_spot.1d.0.2": {
         "comparison_key": "historical_book|hft_depth|bitget_spot|1d|0.2",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -694,7 +866,7 @@
       },
       "hft_depth.bitget_spot.30d.0.01": {
         "comparison_key": "historical_book|hft_depth|bitget_spot|30d|0.01",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -702,7 +874,7 @@
       },
       "hft_depth.bitget_spot.30d.0.05": {
         "comparison_key": "historical_book|hft_depth|bitget_spot|30d|0.05",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -710,7 +882,7 @@
       },
       "hft_depth.bitget_spot.30d.0.2": {
         "comparison_key": "historical_book|hft_depth|bitget_spot|30d|0.2",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -718,7 +890,7 @@
       },
       "hft_depth.bitget_spot.7d.0.01": {
         "comparison_key": "historical_book|hft_depth|bitget_spot|7d|0.01",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -726,7 +898,7 @@
       },
       "hft_depth.bitget_spot.7d.0.05": {
         "comparison_key": "historical_book|hft_depth|bitget_spot|7d|0.05",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -734,7 +906,7 @@
       },
       "hft_depth.bitget_spot.7d.0.2": {
         "comparison_key": "historical_book|hft_depth|bitget_spot|7d|0.2",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -742,7 +914,7 @@
       },
       "hft_depth.bybit.1d.0.01": {
         "comparison_key": "historical_book|hft_depth|bybit|1d|0.01",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -750,7 +922,7 @@
       },
       "hft_depth.bybit.30d.0.01": {
         "comparison_key": "historical_book|hft_depth|bybit|30d|0.01",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -758,7 +930,7 @@
       },
       "hft_depth.bybit.7d.0.01": {
         "comparison_key": "historical_book|hft_depth|bybit|7d|0.01",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -766,7 +938,7 @@
       },
       "hft_depth.bybit_spot.1d.0.01": {
         "comparison_key": "historical_book|hft_depth|bybit_spot|1d|0.01",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -774,7 +946,7 @@
       },
       "hft_depth.bybit_spot.30d.0.01": {
         "comparison_key": "historical_book|hft_depth|bybit_spot|30d|0.01",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -782,7 +954,7 @@
       },
       "hft_depth.bybit_spot.7d.0.01": {
         "comparison_key": "historical_book|hft_depth|bybit_spot|7d|0.01",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -790,7 +962,7 @@
       },
       "hft_depth.okx_futures.1d.0.01": {
         "comparison_key": "historical_book|hft_depth|okx_futures|1d|0.01",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -798,7 +970,7 @@
       },
       "hft_depth.okx_futures.1d.0.05": {
         "comparison_key": "historical_book|hft_depth|okx_futures|1d|0.05",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -806,7 +978,7 @@
       },
       "hft_depth.okx_futures.30d.0.01": {
         "comparison_key": "historical_book|hft_depth|okx_futures|30d|0.01",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -814,7 +986,7 @@
       },
       "hft_depth.okx_futures.30d.0.05": {
         "comparison_key": "historical_book|hft_depth|okx_futures|30d|0.05",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -822,7 +994,7 @@
       },
       "hft_depth.okx_futures.7d.0.01": {
         "comparison_key": "historical_book|hft_depth|okx_futures|7d|0.01",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -830,7 +1002,7 @@
       },
       "hft_depth.okx_futures.7d.0.05": {
         "comparison_key": "historical_book|hft_depth|okx_futures|7d|0.05",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -838,7 +1010,7 @@
       },
       "hft_depth.okx_futures.90d.0.01": {
         "comparison_key": "historical_book|hft_depth|okx_futures|90d|0.01",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -846,7 +1018,7 @@
       },
       "hft_depth.okx_futures.90d.0.05": {
         "comparison_key": "historical_book|hft_depth|okx_futures|90d|0.05",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -854,7 +1026,7 @@
       },
       "hft_depth.okx_spot.1d.0.01": {
         "comparison_key": "historical_book|hft_depth|okx_spot|1d|0.01",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -862,7 +1034,7 @@
       },
       "hft_depth.okx_spot.1d.0.05": {
         "comparison_key": "historical_book|hft_depth|okx_spot|1d|0.05",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -870,7 +1042,7 @@
       },
       "hft_depth.okx_spot.30d.0.01": {
         "comparison_key": "historical_book|hft_depth|okx_spot|30d|0.01",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -878,7 +1050,7 @@
       },
       "hft_depth.okx_spot.30d.0.05": {
         "comparison_key": "historical_book|hft_depth|okx_spot|30d|0.05",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -886,7 +1058,7 @@
       },
       "hft_depth.okx_spot.7d.0.01": {
         "comparison_key": "historical_book|hft_depth|okx_spot|7d|0.01",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -894,7 +1066,7 @@
       },
       "hft_depth.okx_spot.7d.0.05": {
         "comparison_key": "historical_book|hft_depth|okx_spot|7d|0.05",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -902,7 +1074,7 @@
       },
       "hft_depth.okx_spot.90d.0.01": {
         "comparison_key": "historical_book|hft_depth|okx_spot|90d|0.01",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -910,7 +1082,7 @@
       },
       "hft_depth.okx_spot.90d.0.05": {
         "comparison_key": "historical_book|hft_depth|okx_spot|90d|0.05",
-        "observed_at": "2026-11-30T12:00:00+00:00",
+        "observed_at": "2026-12-01T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -1386,7 +1558,7 @@
       },
       "macro.spot_etf_flow": {
         "comparison_key": "macro|spot_etf_flow",
-        "observed_at": "2026-11-30",
+        "observed_at": "2026-12-01",
         "required_for_family": true,
         "scope": "specific macro or ETF family, NOT an interchangeable global macro index",
         "source": "macro_etf",
@@ -2182,95 +2354,95 @@
       ]
     },
     "hft_depth": {
-      "data_day": "2026-11-30",
+      "data_day": "2026-12-01",
       "markets": {
         "binance_futures": {
-          "latest_day": "2026-11-30",
+          "latest_day": "2026-12-01",
           "lookback": {
             "1d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": 0.05,
-                  "bid_change_pct": -18.4,
-                  "bid_share_change_pp": -4.808
+                  "ask_change_pct": 174.41,
+                  "bid_change_pct": 407.71,
+                  "bid_share_change_pp": 14.982
                 },
                 "0.05": {
-                  "ask_change_pct": 14.42,
-                  "bid_change_pct": -7.76,
-                  "bid_share_change_pp": -5.354
+                  "ask_change_pct": 15.58,
+                  "bid_change_pct": 224.02,
+                  "bid_share_change_pp": 24.812
                 },
                 "0.2": {
-                  "ask_change_pct": 8.85,
-                  "bid_change_pct": 45.03,
-                  "bid_share_change_pp": 7.159
+                  "ask_change_pct": -1.0,
+                  "bid_change_pct": 22.14,
+                  "bid_share_change_pp": 5.139
                 },
                 "1.0": {
-                  "ask_change_pct": 9.49,
-                  "bid_change_pct": 39.39,
-                  "bid_share_change_pp": 6.022
+                  "ask_change_pct": 12.98,
+                  "bid_change_pct": -2.86,
+                  "bid_share_change_pp": -3.763
                 }
               },
-              "baseline_day": "2026-11-29",
-              "baseline_time": "2026-11-29T12:00:00+00:00",
+              "baseline_day": "2026-11-30",
+              "baseline_time": "2026-11-30T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-11-30T12:00:00+00:00"
+              "latest_time": "2026-12-01T12:00:00+00:00"
             },
             "30d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": 64.77,
-                  "bid_change_pct": -84.02,
-                  "bid_share_change_pp": -49.381
+                  "ask_change_pct": 187.21,
+                  "bid_change_pct": -34.42,
+                  "bid_share_change_pp": -31.096
                 },
                 "0.05": {
-                  "ask_change_pct": -14.26,
-                  "bid_change_pct": -84.11,
-                  "bid_share_change_pp": -37.021
+                  "ask_change_pct": -28.3,
+                  "bid_change_pct": -1.68,
+                  "bid_share_change_pp": 7.167
                 },
                 "0.2": {
-                  "ask_change_pct": -30.77,
-                  "bid_change_pct": -46.23,
-                  "bid_share_change_pp": -6.161
+                  "ask_change_pct": -42.03,
+                  "bid_change_pct": -25.9,
+                  "bid_share_change_pp": 6.017
                 },
                 "1.0": {
-                  "ask_change_pct": -41.76,
-                  "bid_change_pct": -29.06,
-                  "bid_share_change_pp": 4.918
+                  "ask_change_pct": -40.88,
+                  "bid_change_pct": -24.92,
+                  "bid_share_change_pp": 5.956
                 }
               },
-              "baseline_day": "2026-10-31",
-              "baseline_time": "2026-10-31T12:00:00+00:00",
+              "baseline_day": "2026-11-01",
+              "baseline_time": "2026-11-01T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-11-30T12:00:00+00:00"
+              "latest_time": "2026-12-01T12:00:00+00:00"
             },
             "365d": null,
             "7d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": -85.89,
-                  "bid_change_pct": -44.5,
-                  "bid_share_change_pp": 23.387
+                  "ask_change_pct": 257.08,
+                  "bid_change_pct": 12.87,
+                  "bid_share_change_pp": -25.765
                 },
                 "0.05": {
-                  "ask_change_pct": -43.89,
-                  "bid_change_pct": -7.38,
-                  "bid_share_change_pp": 11.719
+                  "ask_change_pct": 45.24,
+                  "bid_change_pct": 59.9,
+                  "bid_share_change_pp": 2.11
                 },
                 "0.2": {
-                  "ask_change_pct": -10.9,
-                  "bid_change_pct": 24.33,
-                  "bid_share_change_pp": 8.311
+                  "ask_change_pct": -14.08,
+                  "bid_change_pct": 26.25,
+                  "bid_share_change_pp": 9.495
                 },
                 "1.0": {
-                  "ask_change_pct": -6.55,
-                  "bid_change_pct": 18.31,
-                  "bid_share_change_pp": 5.885
+                  "ask_change_pct": 5.53,
+                  "bid_change_pct": 8.01,
+                  "bid_share_change_pp": 0.582
                 }
               },
-              "baseline_day": "2026-11-23",
-              "baseline_time": "2026-11-23T12:00:00+00:00",
+              "baseline_day": "2026-11-24",
+              "baseline_time": "2026-11-24T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-11-30T12:00:00+00:00"
+              "latest_time": "2026-12-01T12:00:00+00:00"
             },
             "90d": null
           },
@@ -2290,16 +2462,16 @@
             },
             "365d": {
               "clock_tolerance_minutes": 30,
-              "coverage_pct": 35.34,
+              "coverage_pct": 35.62,
               "eligible_days": 365,
               "same_clock_12utc_complete_band_days": {
-                "0.01": 92,
-                "0.05": 92,
-                "0.2": 77,
-                "1.0": 77
+                "0.01": 93,
+                "0.05": 93,
+                "0.2": 78,
+                "1.0": 78
               },
-              "same_clock_12utc_verified_days": 92,
-              "verified_days": 129
+              "same_clock_12utc_verified_days": 93,
+              "verified_days": 130
             },
             "7d": {
               "clock_tolerance_minutes": 30,
@@ -2316,135 +2488,135 @@
             },
             "90d": {
               "clock_tolerance_minutes": 30,
-              "coverage_pct": 86.67,
+              "coverage_pct": 87.78,
               "eligible_days": 90,
               "same_clock_12utc_complete_band_days": {
-                "0.01": 77,
-                "0.05": 77,
-                "0.2": 77,
-                "1.0": 77
+                "0.01": 78,
+                "0.05": 78,
+                "0.2": 78,
+                "1.0": 78
               },
-              "same_clock_12utc_verified_days": 77,
-              "verified_days": 78
+              "same_clock_12utc_verified_days": 78,
+              "verified_days": 79
             }
           },
-          "verified_days": 132
+          "verified_days": 133
         },
         "binance_spot": {
-          "latest_day": "2026-11-30",
+          "latest_day": "2026-12-01",
           "lookback": {
             "1d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": 9.9,
-                  "bid_change_pct": 6.16,
-                  "bid_share_change_pp": -0.754
+                  "ask_change_pct": 170.28,
+                  "bid_change_pct": -70.56,
+                  "bid_share_change_pp": -26.861
                 },
                 "0.05": {
-                  "ask_change_pct": 30.21,
-                  "bid_change_pct": 112.18,
-                  "bid_share_change_pp": 12.045
+                  "ask_change_pct": 23.72,
+                  "bid_change_pct": -32.59,
+                  "bid_share_change_pp": -14.845
                 },
                 "0.2": {
-                  "ask_change_pct": -12.08,
-                  "bid_change_pct": -39.73,
-                  "bid_share_change_pp": -9.35
+                  "ask_change_pct": -11.09,
+                  "bid_change_pct": -9.45,
+                  "bid_share_change_pp": 0.457
                 },
                 "1.0": {
-                  "ask_change_pct": -12.72,
-                  "bid_change_pct": 6.86,
-                  "bid_share_change_pp": 4.948
+                  "ask_change_pct": 31.36,
+                  "bid_change_pct": -36.41,
+                  "bid_share_change_pp": -17.936
                 }
               },
-              "baseline_day": "2026-11-29",
-              "baseline_time": "2026-11-29T12:00:00+00:00",
+              "baseline_day": "2026-11-30",
+              "baseline_time": "2026-11-30T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-11-30T12:00:00+00:00"
+              "latest_time": "2026-12-01T12:00:00+00:00"
             },
             "30d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": 57.48,
-                  "bid_change_pct": -57.84,
-                  "bid_share_change_pp": -31.715
+                  "ask_change_pct": 2269.91,
+                  "bid_change_pct": -94.9,
+                  "bid_share_change_pp": -91.104
                 },
                 "0.05": {
-                  "ask_change_pct": 0.52,
-                  "bid_change_pct": -11.21,
-                  "bid_share_change_pp": -3.088
+                  "ask_change_pct": 18.91,
+                  "bid_change_pct": -17.55,
+                  "bid_share_change_pp": -8.832
                 },
                 "0.2": {
-                  "ask_change_pct": -3.97,
-                  "bid_change_pct": -3.21,
-                  "bid_share_change_pp": 0.196
+                  "ask_change_pct": 0.89,
+                  "bid_change_pct": 45.73,
+                  "bid_share_change_pp": 9.081
                 },
                 "1.0": {
-                  "ask_change_pct": -1.73,
-                  "bid_change_pct": 3.21,
-                  "bid_share_change_pp": 1.185
+                  "ask_change_pct": 30.46,
+                  "bid_change_pct": -8.2,
+                  "bid_share_change_pp": -8.713
                 }
               },
-              "baseline_day": "2026-10-31",
-              "baseline_time": "2026-10-31T12:00:00+00:00",
+              "baseline_day": "2026-11-01",
+              "baseline_time": "2026-11-01T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-11-30T12:00:00+00:00"
+              "latest_time": "2026-12-01T12:00:00+00:00"
             },
             "365d": null,
             "7d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": -62.23,
-                  "bid_change_pct": 2057.37,
-                  "bid_share_change_pp": 30.861
+                  "ask_change_pct": 654.9,
+                  "bid_change_pct": -86.89,
+                  "bid_share_change_pp": -69.6
                 },
                 "0.05": {
-                  "ask_change_pct": -27.81,
-                  "bid_change_pct": 54.56,
-                  "bid_share_change_pp": 18.34
+                  "ask_change_pct": 90.48,
+                  "bid_change_pct": -18.41,
+                  "bid_share_change_pp": -20.807
                 },
                 "0.2": {
-                  "ask_change_pct": 4.84,
-                  "bid_change_pct": 27.55,
-                  "bid_share_change_pp": 4.878
+                  "ask_change_pct": 10.5,
+                  "bid_change_pct": 7.28,
+                  "bid_share_change_pp": -0.74
                 },
                 "1.0": {
-                  "ask_change_pct": -11.51,
-                  "bid_change_pct": 46.87,
-                  "bid_share_change_pp": 12.536
+                  "ask_change_pct": 44.49,
+                  "bid_change_pct": 20.27,
+                  "bid_share_change_pp": -4.52
                 }
               },
-              "baseline_day": "2026-11-23",
-              "baseline_time": "2026-11-23T12:00:00+00:00",
+              "baseline_day": "2026-11-24",
+              "baseline_time": "2026-11-24T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-11-30T12:00:00+00:00"
+              "latest_time": "2026-12-01T12:00:00+00:00"
             },
             "90d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": -56.32,
-                  "bid_change_pct": 15.28,
-                  "bid_share_change_pp": 16.729
+                  "ask_change_pct": 583.81,
+                  "bid_change_pct": -88.17,
+                  "bid_share_change_pp": -69.674
                 },
                 "0.05": {
-                  "ask_change_pct": -38.84,
-                  "bid_change_pct": -12.18,
-                  "bid_share_change_pp": 8.984
+                  "ask_change_pct": 30.26,
+                  "bid_change_pct": -39.53,
+                  "bid_share_change_pp": -18.829
                 },
                 "0.2": {
-                  "ask_change_pct": -21.94,
-                  "bid_change_pct": -19.61,
-                  "bid_share_change_pp": 0.737
+                  "ask_change_pct": -20.94,
+                  "bid_change_pct": -6.89,
+                  "bid_share_change_pp": 4.078
                 },
                 "1.0": {
-                  "ask_change_pct": -32.46,
-                  "bid_change_pct": -21.8,
-                  "bid_share_change_pp": 3.567
+                  "ask_change_pct": -12.12,
+                  "bid_change_pct": -43.03,
+                  "bid_share_change_pp": -10.761
                 }
               },
-              "baseline_day": "2026-09-01",
-              "baseline_time": "2026-09-01T12:00:00+00:00",
+              "baseline_day": "2026-09-02",
+              "baseline_time": "2026-09-02T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-11-30T12:00:00+00:00"
+              "latest_time": "2026-12-01T12:00:00+00:00"
             }
           },
           "recent_coverage": {
@@ -2463,16 +2635,16 @@
             },
             "365d": {
               "clock_tolerance_minutes": 30,
-              "coverage_pct": 31.78,
+              "coverage_pct": 32.05,
               "eligible_days": 365,
               "same_clock_12utc_complete_band_days": {
-                "0.01": 109,
-                "0.05": 100,
-                "0.2": 100,
-                "1.0": 100
+                "0.01": 110,
+                "0.05": 101,
+                "0.2": 101,
+                "1.0": 101
               },
-              "same_clock_12utc_verified_days": 109,
-              "verified_days": 116
+              "same_clock_12utc_verified_days": 110,
+              "verified_days": 117
             },
             "7d": {
               "clock_tolerance_minutes": 30,
@@ -2501,80 +2673,80 @@
               "verified_days": 90
             }
           },
-          "verified_days": 117
+          "verified_days": 118
         },
         "bitget_spot": {
-          "latest_day": "2026-11-30",
+          "latest_day": "2026-12-01",
           "lookback": {
             "1d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": 310.04,
-                  "bid_change_pct": -88.91,
-                  "bid_share_change_pp": -71.691
+                  "ask_change_pct": -4.12,
+                  "bid_change_pct": -61.09,
+                  "bid_share_change_pp": -7.332
                 },
                 "0.05": {
-                  "ask_change_pct": -43.26,
-                  "bid_change_pct": -57.76,
-                  "bid_share_change_pp": -6.552
+                  "ask_change_pct": -35.89,
+                  "bid_change_pct": 137.89,
+                  "bid_share_change_pp": 31.414
                 },
                 "0.2": {
-                  "ask_change_pct": -10.27,
-                  "bid_change_pct": 27.73,
-                  "bid_share_change_pp": 8.719
+                  "ask_change_pct": -16.71,
+                  "bid_change_pct": -0.09,
+                  "bid_share_change_pp": 4.541
                 }
               },
-              "baseline_day": "2026-11-29",
-              "baseline_time": "2026-11-29T12:00:00+00:00",
+              "baseline_day": "2026-11-30",
+              "baseline_time": "2026-11-30T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-11-30T12:00:00+00:00"
+              "latest_time": "2026-12-01T12:00:00+00:00"
             },
             "30d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": 247.67,
-                  "bid_change_pct": -89.14,
-                  "bid_share_change_pp": -69.736
+                  "ask_change_pct": -44.47,
+                  "bid_change_pct": -85.99,
+                  "bid_share_change_pp": -13.748
                 },
                 "0.05": {
-                  "ask_change_pct": 18.08,
-                  "bid_change_pct": 1.76,
-                  "bid_share_change_pp": -3.223
+                  "ask_change_pct": -3.9,
+                  "bid_change_pct": 127.26,
+                  "bid_share_change_pp": 21.184
                 },
                 "0.2": {
-                  "ask_change_pct": 12.25,
-                  "bid_change_pct": 251.52,
-                  "bid_share_change_pp": 25.657
+                  "ask_change_pct": -14.65,
+                  "bid_change_pct": 258.94,
+                  "bid_share_change_pp": 32.186
                 }
               },
-              "baseline_day": "2026-10-31",
-              "baseline_time": "2026-10-31T12:00:00+00:00",
+              "baseline_day": "2026-11-01",
+              "baseline_time": "2026-11-01T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-11-30T12:00:00+00:00"
+              "latest_time": "2026-12-01T12:00:00+00:00"
             },
             "365d": null,
             "7d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": -69.99,
-                  "bid_change_pct": 4672.59,
-                  "bid_share_change_pp": 12.998
+                  "ask_change_pct": 125.09,
+                  "bid_change_pct": -69.29,
+                  "bid_share_change_pp": -25.179
                 },
                 "0.05": {
-                  "ask_change_pct": -38.78,
-                  "bid_change_pct": 32.81,
-                  "bid_share_change_pp": 13.56
+                  "ask_change_pct": -24.62,
+                  "bid_change_pct": -53.28,
+                  "bid_share_change_pp": -10.532
                 },
                 "0.2": {
-                  "ask_change_pct": 10.61,
-                  "bid_change_pct": 5.19,
-                  "bid_share_change_pp": -1.257
+                  "ask_change_pct": -9.26,
+                  "bid_change_pct": 10.06,
+                  "bid_share_change_pp": 4.819
                 }
               },
-              "baseline_day": "2026-11-23",
-              "baseline_time": "2026-11-23T12:00:00+00:00",
+              "baseline_day": "2026-11-24",
+              "baseline_time": "2026-11-24T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-11-30T12:00:00+00:00"
+              "latest_time": "2026-12-01T12:00:00+00:00"
             },
             "90d": null
           },
@@ -2594,16 +2766,16 @@
             },
             "365d": {
               "clock_tolerance_minutes": 30,
-              "coverage_pct": 45.21,
+              "coverage_pct": 45.48,
               "eligible_days": 365,
               "same_clock_12utc_complete_band_days": {
-                "0.01": 103,
-                "0.05": 103,
-                "0.2": 102,
+                "0.01": 104,
+                "0.05": 104,
+                "0.2": 103,
                 "1.0": 0
               },
-              "same_clock_12utc_verified_days": 103,
-              "verified_days": 165
+              "same_clock_12utc_verified_days": 104,
+              "verified_days": 166
             },
             "7d": {
               "clock_tolerance_minutes": 30,
@@ -2623,59 +2795,59 @@
               "coverage_pct": 88.89,
               "eligible_days": 90,
               "same_clock_12utc_complete_band_days": {
-                "0.01": 67,
-                "0.05": 67,
-                "0.2": 67,
+                "0.01": 68,
+                "0.05": 68,
+                "0.2": 68,
                 "1.0": 0
               },
-              "same_clock_12utc_verified_days": 67,
+              "same_clock_12utc_verified_days": 68,
               "verified_days": 80
             }
           },
-          "verified_days": 191
+          "verified_days": 192
         },
         "bybit": {
-          "latest_day": "2026-11-30",
+          "latest_day": "2026-12-01",
           "lookback": {
             "1d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": 818.21,
-                  "bid_change_pct": -69.74,
-                  "bid_share_change_pp": -48.634
+                  "ask_change_pct": -19.91,
+                  "bid_change_pct": 328.17,
+                  "bid_share_change_pp": 35.191
                 }
               },
-              "baseline_day": "2026-11-29",
-              "baseline_time": "2026-11-29T12:00:00+00:00",
+              "baseline_day": "2026-11-30",
+              "baseline_time": "2026-11-30T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-11-30T12:00:00+00:00"
+              "latest_time": "2026-12-01T12:00:00+00:00"
             },
             "30d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": -38.16,
-                  "bid_change_pct": -81.15,
-                  "bid_share_change_pp": -27.202
+                  "ask_change_pct": -76.45,
+                  "bid_change_pct": -34.31,
+                  "bid_share_change_pp": 19.292
                 }
               },
-              "baseline_day": "2026-10-31",
-              "baseline_time": "2026-10-31T12:00:00+00:00",
+              "baseline_day": "2026-11-01",
+              "baseline_time": "2026-11-01T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-11-30T12:00:00+00:00"
+              "latest_time": "2026-12-01T12:00:00+00:00"
             },
             "365d": null,
             "7d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": -53.13,
-                  "bid_change_pct": 60.92,
-                  "bid_share_change_pp": 26.78
+                  "ask_change_pct": -41.23,
+                  "bid_change_pct": 72.61,
+                  "bid_share_change_pp": 20.497
                 }
               },
-              "baseline_day": "2026-11-23",
-              "baseline_time": "2026-11-23T12:00:00+00:00",
+              "baseline_day": "2026-11-24",
+              "baseline_time": "2026-11-24T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-11-30T12:00:00+00:00"
+              "latest_time": "2026-12-01T12:00:00+00:00"
             },
             "90d": null
           },
@@ -2695,16 +2867,16 @@
             },
             "365d": {
               "clock_tolerance_minutes": 30,
-              "coverage_pct": 31.23,
+              "coverage_pct": 31.78,
               "eligible_days": 365,
               "same_clock_12utc_complete_band_days": {
-                "0.01": 77,
+                "0.01": 78,
                 "0.05": 0,
                 "0.2": 0,
                 "1.0": 0
               },
-              "same_clock_12utc_verified_days": 77,
-              "verified_days": 114
+              "same_clock_12utc_verified_days": 78,
+              "verified_days": 116
             },
             "7d": {
               "clock_tolerance_minutes": 30,
@@ -2721,62 +2893,62 @@
             },
             "90d": {
               "clock_tolerance_minutes": 30,
-              "coverage_pct": 83.33,
+              "coverage_pct": 85.56,
               "eligible_days": 90,
               "same_clock_12utc_complete_band_days": {
-                "0.01": 67,
+                "0.01": 68,
                 "0.05": 0,
                 "0.2": 0,
                 "1.0": 0
               },
-              "same_clock_12utc_verified_days": 67,
-              "verified_days": 75
+              "same_clock_12utc_verified_days": 68,
+              "verified_days": 77
             }
           },
-          "verified_days": 158
+          "verified_days": 160
         },
         "bybit_spot": {
-          "latest_day": "2026-11-30",
+          "latest_day": "2026-12-01",
           "lookback": {
             "1d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": -40.35,
-                  "bid_change_pct": 10.34,
-                  "bid_share_change_pp": 15.24
+                  "ask_change_pct": 437.1,
+                  "bid_change_pct": -54.09,
+                  "bid_share_change_pp": -46.202
                 }
               },
-              "baseline_day": "2026-11-29",
-              "baseline_time": "2026-11-29T12:00:00+00:00",
+              "baseline_day": "2026-11-30",
+              "baseline_time": "2026-11-30T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-11-30T12:00:00+00:00"
+              "latest_time": "2026-12-01T12:00:00+00:00"
             },
             "30d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": -70.35,
-                  "bid_change_pct": 7.67,
-                  "bid_share_change_pp": 30.053
+                  "ask_change_pct": 382.9,
+                  "bid_change_pct": -85.77,
+                  "bid_share_change_pp": -68.881
                 }
               },
-              "baseline_day": "2026-10-31",
-              "baseline_time": "2026-10-31T12:00:00+00:00",
+              "baseline_day": "2026-11-01",
+              "baseline_time": "2026-11-01T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-11-30T12:00:00+00:00"
+              "latest_time": "2026-12-01T12:00:00+00:00"
             },
             "365d": null,
             "7d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": -59.13,
-                  "bid_change_pct": 0.82,
-                  "bid_share_change_pp": 21.965
+                  "ask_change_pct": 588.66,
+                  "bid_change_pct": -72.68,
+                  "bid_share_change_pp": -63.48
                 }
               },
-              "baseline_day": "2026-11-23",
-              "baseline_time": "2026-11-23T12:00:00+00:00",
+              "baseline_day": "2026-11-24",
+              "baseline_time": "2026-11-24T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-11-30T12:00:00+00:00"
+              "latest_time": "2026-12-01T12:00:00+00:00"
             },
             "90d": null
           },
@@ -2799,12 +2971,12 @@
               "coverage_pct": 30.96,
               "eligible_days": 365,
               "same_clock_12utc_complete_band_days": {
-                "0.01": 75,
+                "0.01": 76,
                 "0.05": 9,
                 "0.2": 0,
                 "1.0": 0
               },
-              "same_clock_12utc_verified_days": 75,
+              "same_clock_12utc_verified_days": 76,
               "verified_days": 113
             },
             "7d": {
@@ -2822,95 +2994,95 @@
             },
             "90d": {
               "clock_tolerance_minutes": 30,
-              "coverage_pct": 81.11,
+              "coverage_pct": 82.22,
               "eligible_days": 90,
               "same_clock_12utc_complete_band_days": {
-                "0.01": 67,
+                "0.01": 68,
                 "0.05": 2,
                 "0.2": 0,
                 "1.0": 0
               },
-              "same_clock_12utc_verified_days": 67,
-              "verified_days": 73
+              "same_clock_12utc_verified_days": 68,
+              "verified_days": 74
             }
           },
-          "verified_days": 144
+          "verified_days": 145
         },
         "okx_futures": {
-          "latest_day": "2026-11-30",
+          "latest_day": "2026-12-01",
           "lookback": {
             "1d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": 40.9,
-                  "bid_change_pct": -38.32,
-                  "bid_share_change_pp": -20.274
+                  "ask_change_pct": 147.56,
+                  "bid_change_pct": 272.4,
+                  "bid_share_change_pp": 9.881
                 },
                 "0.05": {
-                  "ask_change_pct": 103.82,
-                  "bid_change_pct": 8.46,
-                  "bid_share_change_pp": -15.488
+                  "ask_change_pct": -1.62,
+                  "bid_change_pct": 44.93,
+                  "bid_share_change_pp": 9.641
                 }
               },
-              "baseline_day": "2026-11-29",
-              "baseline_time": "2026-11-29T12:00:00+00:00",
+              "baseline_day": "2026-11-30",
+              "baseline_time": "2026-11-30T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-11-30T12:00:00+00:00"
+              "latest_time": "2026-12-01T12:00:00+00:00"
             },
             "30d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": -73.21,
-                  "bid_change_pct": -55.58,
-                  "bid_share_change_pp": 10.783
+                  "ask_change_pct": 374.65,
+                  "bid_change_pct": -67.32,
+                  "bid_share_change_pp": -46.139
                 },
                 "0.05": {
-                  "ask_change_pct": -25.71,
-                  "bid_change_pct": -37.21,
-                  "bid_share_change_pp": -4.2
+                  "ask_change_pct": 10.91,
+                  "bid_change_pct": -31.05,
+                  "bid_share_change_pp": -11.1
                 }
               },
-              "baseline_day": "2026-10-31",
-              "baseline_time": "2026-10-31T12:00:00+00:00",
+              "baseline_day": "2026-11-01",
+              "baseline_time": "2026-11-01T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-11-30T12:00:00+00:00"
+              "latest_time": "2026-12-01T12:00:00+00:00"
             },
             "365d": null,
             "7d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": -40.24,
-                  "bid_change_pct": -25.03,
-                  "bid_share_change_pp": 5.092
+                  "ask_change_pct": 2522.63,
+                  "bid_change_pct": -46.17,
+                  "bid_share_change_pp": -51.167
                 },
                 "0.05": {
-                  "ask_change_pct": 29.47,
-                  "bid_change_pct": -0.74,
-                  "bid_share_change_pp": -6.632
+                  "ask_change_pct": 26.54,
+                  "bid_change_pct": -20.32,
+                  "bid_share_change_pp": -10.82
                 }
               },
-              "baseline_day": "2026-11-23",
-              "baseline_time": "2026-11-23T12:00:00+00:00",
+              "baseline_day": "2026-11-24",
+              "baseline_time": "2026-11-24T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-11-30T12:00:00+00:00"
+              "latest_time": "2026-12-01T12:00:00+00:00"
             },
             "90d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": -72.34,
-                  "bid_change_pct": -13.54,
-                  "bid_share_change_pp": 21.03
+                  "ask_change_pct": 4.37,
+                  "bid_change_pct": 92.2,
+                  "bid_share_change_pp": 14.439
                 },
                 "0.05": {
-                  "ask_change_pct": -62.25,
-                  "bid_change_pct": -26.8,
-                  "bid_share_change_pp": 15.637
+                  "ask_change_pct": -22.52,
+                  "bid_change_pct": 20.41,
+                  "bid_share_change_pp": 10.97
                 }
               },
-              "baseline_day": "2026-09-01",
-              "baseline_time": "2026-09-01T12:00:00+00:00",
+              "baseline_day": "2026-09-02",
+              "baseline_time": "2026-09-02T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-11-30T12:00:00+00:00"
+              "latest_time": "2026-12-01T12:00:00+00:00"
             }
           },
           "recent_coverage": {
@@ -2929,16 +3101,16 @@
             },
             "365d": {
               "clock_tolerance_minutes": 30,
-              "coverage_pct": 40.55,
+              "coverage_pct": 40.82,
               "eligible_days": 365,
               "same_clock_12utc_complete_band_days": {
-                "0.01": 112,
-                "0.05": 112,
+                "0.01": 113,
+                "0.05": 113,
                 "0.2": 0,
                 "1.0": 0
               },
-              "same_clock_12utc_verified_days": 112,
-              "verified_days": 148
+              "same_clock_12utc_verified_days": 113,
+              "verified_days": 149
             },
             "7d": {
               "clock_tolerance_minutes": 30,
@@ -2967,83 +3139,83 @@
               "verified_days": 90
             }
           },
-          "verified_days": 149
+          "verified_days": 150
         },
         "okx_spot": {
-          "latest_day": "2026-11-30",
+          "latest_day": "2026-12-01",
           "lookback": {
             "1d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": -7.31,
-                  "bid_change_pct": -14.81,
-                  "bid_share_change_pp": -2.111
+                  "ask_change_pct": -9.22,
+                  "bid_change_pct": -26.17,
+                  "bid_share_change_pp": -5.128
                 },
                 "0.05": {
-                  "ask_change_pct": 70.56,
-                  "bid_change_pct": -27.54,
-                  "bid_share_change_pp": -20.431
+                  "ask_change_pct": -48.99,
+                  "bid_change_pct": 80.72,
+                  "bid_share_change_pp": 30.435
                 }
               },
-              "baseline_day": "2026-11-29",
-              "baseline_time": "2026-11-29T12:00:00+00:00",
+              "baseline_day": "2026-11-30",
+              "baseline_time": "2026-11-30T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-11-30T12:00:00+00:00"
+              "latest_time": "2026-12-01T12:00:00+00:00"
             },
             "30d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": -61.74,
-                  "bid_change_pct": -19.12,
-                  "bid_share_change_pp": 17.662
+                  "ask_change_pct": -36.75,
+                  "bid_change_pct": -86.44,
+                  "bid_share_change_pp": -34.793
                 },
                 "0.05": {
-                  "ask_change_pct": -40.2,
-                  "bid_change_pct": -66.32,
-                  "bid_share_change_pp": -13.403
+                  "ask_change_pct": -42.55,
+                  "bid_change_pct": -53.9,
+                  "bid_share_change_pp": -5.056
                 }
               },
-              "baseline_day": "2026-10-31",
-              "baseline_time": "2026-10-31T12:00:00+00:00",
+              "baseline_day": "2026-11-01",
+              "baseline_time": "2026-11-01T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-11-30T12:00:00+00:00"
+              "latest_time": "2026-12-01T12:00:00+00:00"
             },
             "365d": null,
             "7d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": -45.75,
-                  "bid_change_pct": 10.49,
-                  "bid_share_change_pp": 16.866
+                  "ask_change_pct": 2650.94,
+                  "bid_change_pct": -82.03,
+                  "bid_share_change_pp": -55.882
                 },
                 "0.05": {
-                  "ask_change_pct": 0.73,
-                  "bid_change_pct": -17.93,
-                  "bid_share_change_pp": -4.557
+                  "ask_change_pct": 2.75,
+                  "bid_change_pct": -40.99,
+                  "bid_share_change_pp": -12.03
                 }
               },
-              "baseline_day": "2026-11-23",
-              "baseline_time": "2026-11-23T12:00:00+00:00",
+              "baseline_day": "2026-11-24",
+              "baseline_time": "2026-11-24T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-11-30T12:00:00+00:00"
+              "latest_time": "2026-12-01T12:00:00+00:00"
             },
             "90d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": -79.82,
-                  "bid_change_pct": -13.09,
-                  "bid_share_change_pp": 30.512
+                  "ask_change_pct": 28.99,
+                  "bid_change_pct": -28.6,
+                  "bid_share_change_pp": -14.677
                 },
                 "0.05": {
-                  "ask_change_pct": -24.86,
-                  "bid_change_pct": -68.49,
-                  "bid_share_change_pp": -20.753
+                  "ask_change_pct": -39.8,
+                  "bid_change_pct": -11.54,
+                  "bid_share_change_pp": 9.408
                 }
               },
-              "baseline_day": "2026-09-01",
-              "baseline_time": "2026-09-01T12:00:00+00:00",
+              "baseline_day": "2026-09-02",
+              "baseline_time": "2026-09-02T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-11-30T12:00:00+00:00"
+              "latest_time": "2026-12-01T12:00:00+00:00"
             }
           },
           "recent_coverage": {
@@ -3062,16 +3234,16 @@
             },
             "365d": {
               "clock_tolerance_minutes": 30,
-              "coverage_pct": 38.08,
+              "coverage_pct": 38.36,
               "eligible_days": 365,
               "same_clock_12utc_complete_band_days": {
-                "0.01": 110,
-                "0.05": 110,
+                "0.01": 111,
+                "0.05": 111,
                 "0.2": 14,
                 "1.0": 0
               },
-              "same_clock_12utc_verified_days": 110,
-              "verified_days": 139
+              "same_clock_12utc_verified_days": 111,
+              "verified_days": 140
             },
             "7d": {
               "clock_tolerance_minutes": 30,
@@ -3100,7 +3272,7 @@
               "verified_days": 90
             }
           },
-          "verified_days": 139
+          "verified_days": 140
         }
       },
       "not_intraday_average": true,
@@ -3564,15 +3736,15 @@
         "Rising Treasury yields, DXY and risk assets are not mechanically causal"
       ],
       "dxy_exact": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "exact_ice_index": true,
-        "fetched_utc": "2026-12-02T08:58:11.518165+00:00",
-        "intraday_quote_age_h": null,
-        "not_finalized_eod": false,
-        "observation_kind": "finished_prior_session",
+        "fetched_utc": "2026-12-02T13:56:04.704918+00:00",
+        "intraday_quote_age_h": 0.19,
+        "not_finalized_eod": true,
+        "observation_kind": "unfinished_current_session",
         "source": "Yahoo Finance, DX-Y.NYB (ICE US Dollar Index indicative public bars)",
         "status": "usable",
-        "value": 104.72
+        "value": 104.792
       },
       "fred": {
         "fed_balance_sheet_millions": {
@@ -3655,25 +3827,25 @@
         "US_spot_only": true,
         "attribution": "TFTC (tftc.io/bitcoin-etf-flows), CC BY 4.0",
         "five_sessions_negative": 5,
-        "five_sessions_net_flow_usd": -2066899337.7,
+        "five_sessions_net_flow_usd": -1811560836.5,
         "five_sessions_positive": 0,
-        "last_21_reported_sessions_net_flow_usd": -6847128166.78,
-        "latest_session_date": "2026-11-30",
-        "net_flow_usd": -423452006.6,
+        "last_21_reported_sessions_net_flow_usd": -6518198956.0,
+        "latest_session_date": "2026-12-01",
+        "net_flow_usd": -314401135.1,
         "not_intraday": true,
         "per_fund_flow_usd": {
-          "ARKB": -13471526.600000001,
-          "BITB": 0,
+          "ARKB": 0,
+          "BITB": -18044329.599999756,
           "BRRR": 0,
-          "BTC": 0,
+          "BTC": 33908619,
           "BTCO": 0,
           "BTCW": 0,
           "EZBC": 0,
-          "FBTC": 0,
-          "GBTC": 0,
+          "FBTC": 21030978.8,
+          "GBTC": 41907150,
           "HODL": 0,
-          "IBIT": -409980480,
-          "MSBT": 0
+          "IBIT": -398402279.99999994,
+          "MSBT": 5198726.7
         },
         "per_fund_verified": true,
         "source": "The Commoner Bitcoin ETF Tracker by TFTC (SoSoValue aggregate; Farside issuer history)",
