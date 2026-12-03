@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-12-03T16:37:32.823199+00:00",
+  "as_of_utc": "2026-12-03T16:49:18.826384+00:00",
   "audit": {
     "WARNING": "Bridge generation success DOES NOT imply source freshness or all-market coverage",
     "coverage_gaps": [
@@ -12,10 +12,8 @@
       "spot_cvd:720h_five_venue_incomplete",
       "onchain:missing_or_delayed_metrics=5",
       "live_depth:1.0pct_complete=7/11_selected_markets",
-      "metric_quality:spot_cvd.original_five.1h:stale:parent_source_not_fresh",
-      "metric_quality:spot_cvd.original_five.24h:stale:parent_source_not_fresh",
-      "metric_quality:spot_cvd.original_five.168h:stale:parent_source_not_fresh",
-      "metric_quality:spot_cvd.original_five.720h:stale:parent_source_not_fresh",
+      "metric_quality:spot_cvd.original_five.1h:incomplete:source_window_hour_sum_set_or_coinbase_proof_disagrees",
+      "metric_quality:spot_cvd.original_five.24h:incomplete:source_window_hour_sum_set_or_coinbase_proof_disagrees",
       "metric_quality:macro.fed_rates:unverified:",
       "metric_quality:macro.treasury_yields:unverified:"
     ],
@@ -46,39 +44,206 @@
       "price_technical_verified": true,
       "price_trend": true,
       "spot_cvd_168h_complete": false,
-      "spot_cvd_168h_fixed_five_ex_coinbase": false,
+      "spot_cvd_168h_fixed_five_ex_coinbase": true,
       "spot_cvd_1h_complete": false,
       "spot_cvd_24h_complete": false,
-      "spot_cvd_24h_covered_subset": false,
-      "spot_cvd_24h_fixed_five_ex_coinbase": false,
+      "spot_cvd_24h_covered_subset": true,
+      "spot_cvd_24h_fixed_five_ex_coinbase": true,
       "spot_cvd_720h_complete": false,
-      "spot_cvd_720h_fixed_five_ex_coinbase": false,
+      "spot_cvd_720h_fixed_five_ex_coinbase": true,
       "spot_execution": false,
       "us_spot_btc_etf_flows": true
     },
-    "fresh": 8,
-    "issues": [
-      "spot_cvd:stale"
-    ],
+    "fresh": 9,
+    "issues": [],
     "sources_parsed": 9,
     "sources_total": 9
   },
   "collector_watchdog": {
-    "age_h": 2.96,
-    "checked_utc": "2026-12-03T13:40:11.121911+00:00",
-    "reason": "independent_watchdog_stopped",
-    "status": "stale",
-    "workflow_api_reachable": false
+    "age_h": 0.19,
+    "auto_recovery": {
+      "dispatched": [
+        "spot_cvd",
+        "macro_etf"
+      ],
+      "max_dispatch_per_check": 2,
+      "max_dispatch_per_source_24h": 3,
+      "pending_or_blocked": []
+    },
+    "caveat": "This feed is not proof that the scheduled ChatGPT run actually read it",
+    "checked_utc": "2026-12-03T16:37:51.793212+00:00",
+    "sources": {
+      "bybit_depth": {
+        "coverage_gaps": [],
+        "file_age_h": 11.23,
+        "reason": null,
+        "recovery": "none",
+        "status": "healthy",
+        "workflow_api_error": null
+      },
+      "derivatives": {
+        "coverage_gaps": [],
+        "file_age_h": 0.013,
+        "reason": null,
+        "recovery": "none",
+        "status": "healthy",
+        "workflow_api_error": null
+      },
+      "hft_depth": {
+        "coverage_gaps": [
+          "20_historical_source_errors"
+        ],
+        "file_age_h": 23.559,
+        "reason": null,
+        "recovery": "none",
+        "status": "healthy",
+        "workflow_api_error": null
+      },
+      "live_depth": {
+        "coverage_gaps": [],
+        "file_age_h": 0.021,
+        "reason": null,
+        "recovery": "none",
+        "status": "healthy",
+        "workflow_api_error": null
+      },
+      "macro_etf": {
+        "coverage_gaps": [
+          "partial_macro_source"
+        ],
+        "file_age_h": 8.245,
+        "reason": "collector_not_publishing",
+        "recovery": "dispatched",
+        "status": "stale_file",
+        "workflow_api_error": null
+      },
+      "monitor_bridge": {
+        "coverage_gaps": [
+          "macro_etf:partial_source",
+          "macro_etf:fed_rates_unavailable",
+          "macro_etf:treasury_yields_unavailable",
+          "macro_etf:usd_broad_index_unavailable",
+          "spot_cvd:24h_five_venue_incomplete",
+          "spot_cvd:168h_five_venue_incomplete",
+          "spot_cvd:720h_five_venue_incomplete",
+          "onchain:missing_or_delayed_metrics=5",
+          "live_depth:1.0pct_complete=7/11_selected_markets",
+          "metric_quality:spot_cvd.original_five.1h:stale:parent_source_not_fresh",
+          "metric_quality:spot_cvd.original_five.24h:stale:parent_source_not_fresh",
+          "metric_quality:spot_cvd.original_five.168h:stale:parent_source_not_fresh",
+          "metric_quality:spot_cvd.original_five.720h:stale:parent_source_not_fresh",
+          "metric_quality:macro.fed_rates:unverified:",
+          "metric_quality:macro.treasury_yields:unverified:",
+          "critical_metric:spot_cvd.original_five.1h:stale:parent_source_not_fresh",
+          "critical_metric:spot_cvd.original_five.24h:stale:parent_source_not_fresh",
+          "critical_metric:spot_cvd.original_five.168h:stale:parent_source_not_fresh",
+          "critical_metric:spot_cvd.original_five.720h:stale:parent_source_not_fresh",
+          "critical_metric:macro.fed_rates:unverified:",
+          "critical_metric:macro.treasury_yields:unverified:",
+          "critical_family_not_fresh:spot_cvd"
+        ],
+        "file_age_h": 0.005,
+        "reason": "underlying_source_or_metric_unusable",
+        "recovery": "none",
+        "status": "degraded_critical_inputs",
+        "workflow_api_error": null
+      },
+      "onchain": {
+        "coverage_gaps": [
+          "market_onchain:lth_sopr: 7 days",
+          "market_onchain:mvrv: 7 days",
+          "market_onchain:mvrv_zscore: 7 days",
+          "market_onchain:nupl: 7 days",
+          "market_onchain:sth_sopr: 7 days"
+        ],
+        "file_age_h": 8.266,
+        "reason": null,
+        "recovery": "none",
+        "status": "healthy",
+        "workflow_api_error": null
+      },
+      "onchain_bitview": {
+        "coverage_gaps": [],
+        "file_age_h": 9.412,
+        "reason": null,
+        "recovery": "none",
+        "status": "healthy",
+        "workflow_api_error": null
+      },
+      "onchain_market": {
+        "coverage_gaps": [
+          "mvrv:missing_or_vendor_delay",
+          "mvrv_zscore:missing_or_vendor_delay",
+          "nupl:missing_or_vendor_delay",
+          "sth_sopr:missing_or_vendor_delay",
+          "lth_sopr:missing_or_vendor_delay",
+          "sth_realized_price:missing_or_vendor_delay",
+          "lth_realized_price:missing_or_vendor_delay",
+          "realized_price:missing_or_vendor_delay"
+        ],
+        "file_age_h": 11.022,
+        "reason": "important_onchain_metrics_publication_lag",
+        "recovery": "none",
+        "status": "degraded_vendor_observations",
+        "workflow_api_error": null
+      },
+      "onchain_whale": {
+        "coverage_gaps": [],
+        "file_age_h": 8.53,
+        "reason": null,
+        "recovery": "none",
+        "status": "healthy",
+        "workflow_api_error": null
+      },
+      "onchain_whale_alerts": {
+        "coverage_gaps": [],
+        "file_age_h": 8.32,
+        "reason": null,
+        "recovery": "none",
+        "status": "healthy",
+        "workflow_api_error": null
+      },
+      "options": {
+        "coverage_gaps": [],
+        "file_age_h": 0.01,
+        "reason": null,
+        "recovery": "none",
+        "status": "healthy",
+        "workflow_api_error": null
+      },
+      "price_technical": {
+        "coverage_gaps": [],
+        "file_age_h": 0.013,
+        "reason": null,
+        "recovery": "none",
+        "status": "healthy",
+        "workflow_api_error": null
+      },
+      "spot_cvd": {
+        "coverage_gaps": [],
+        "file_age_h": 5.179,
+        "reason": "no_new_verified_taker_hour",
+        "recovery": "dispatched",
+        "status": "stale_observation",
+        "workflow_api_error": null
+      }
+    },
+    "status": "degraded",
+    "unavailable_or_stale": [
+      "spot_cvd",
+      "macro_etf"
+    ],
+    "workflow_api_reachable": true
   },
   "feed_contract": "Source-level UTC quality bridge; not a standalone reversal signal",
   "feeds": {
     "bybit_depth": {
-      "age_h": 11.23,
+      "age_h": 11.42,
       "collector_health": "ok",
       "family": "orderbook",
       "generated_at": "2026-12-03T05:24:02.574698+00:00",
       "max_age_h": 36.0,
-      "measurement_age_h": 40.63,
+      "measurement_age_h": 40.82,
       "measurement_at": "2026-12-02T00:00:00+00:00",
       "source": "https://github.com/kh827y/btc-market-data/blob/main/btc-liquidity/data/bybit_independent_latest.json",
       "source_errors": 0,
@@ -88,7 +253,7 @@
       "status": "fresh"
     },
     "derivatives": {
-      "age_h": 0.01,
+      "age_h": 0.2,
       "collector_health": "ok",
       "family": "positioning",
       "generated_at": "2026-12-03T16:37:05.515071+00:00",
@@ -103,13 +268,13 @@
       "status": "fresh"
     },
     "hft_depth": {
-      "age_h": 23.55,
+      "age_h": 0.2,
       "collector_health": "errors_present",
       "family": "orderbook",
-      "generated_at": "2026-12-02T17:04:18.082988+00:00",
+      "generated_at": "2026-12-03T16:37:04.654663+00:00",
       "max_age_h": 36.0,
-      "measurement_age_h": 52.63,
-      "measurement_at": "2026-12-01T12:00:00+00:00",
+      "measurement_age_h": 28.82,
+      "measurement_at": "2026-12-02T12:00:00+00:00",
       "source": "https://github.com/kh827y/btc-market-data/blob/main/btc-liquidity/data/hft_latest.json",
       "source_errors": 20,
       "source_status": "ok",
@@ -118,12 +283,12 @@
       "status": "fresh"
     },
     "live_depth": {
-      "age_h": 0.02,
+      "age_h": 0.21,
       "collector_health": "ok",
       "family": "orderbook",
       "generated_at": "2026-12-03T16:36:35.400090+00:00",
       "max_age_h": 2.5,
-      "measurement_age_h": 0.02,
+      "measurement_age_h": 0.21,
       "measurement_at": "2026-12-03T16:36:35.400090+00:00",
       "source": "https://github.com/kh827y/btc-market-data/blob/main/btc-liquidity/data/latest.json",
       "source_errors": 0,
@@ -133,7 +298,7 @@
       "status": "fresh"
     },
     "macro_etf": {
-      "age_h": 8.24,
+      "age_h": 8.44,
       "collector_health": "partial",
       "family": "macro_liquidity",
       "generated_at": "2026-12-03T08:23:08.075935+00:00",
@@ -148,7 +313,7 @@
       "status": "fresh"
     },
     "onchain": {
-      "age_h": 8.26,
+      "age_h": 8.46,
       "collector_health": "ok",
       "family": "holder_behavior",
       "generated_at": "2026-12-03T08:21:52.888681+00:00",
@@ -163,7 +328,7 @@
       "status": "fresh"
     },
     "options": {
-      "age_h": 0.0,
+      "age_h": 0.2,
       "collector_health": "errors_present",
       "family": "options",
       "generated_at": "2026-12-03T16:37:15.288869+00:00",
@@ -178,38 +343,38 @@
       "status": "fresh"
     },
     "price_technical": {
-      "age_h": 0.01,
+      "age_h": 0.2,
       "collector_health": "ok",
       "family": "price_trend",
       "generated_at": "2026-12-03T16:37:03.477152+00:00",
       "max_age_h": 26.0,
-      "measurement_age_h": 16.63,
+      "measurement_age_h": 16.82,
       "measurement_at": "2026-12-03T00:00:00+00:00",
       "source": "https://github.com/kh827y/btc-market-data/blob/main/btc-price/data/latest.json",
       "source_errors": 0,
       "source_status": "ok",
-      "spot_quote_age_h": 0.01,
+      "spot_quote_age_h": 0.2,
       "spot_quote_status": "fresh",
       "status": "fresh"
     },
     "spot_cvd": {
-      "age_h": 5.17,
+      "age_h": 0.18,
       "collector_health": "errors_present",
       "family": "spot_execution",
-      "generated_at": "2026-12-03T11:27:07.945735+00:00",
+      "generated_at": "2026-12-03T16:38:21.715250+00:00",
       "max_age_h": 2.5,
-      "measurement_age_h": 6.63,
-      "measurement_at": "2026-12-03T10:00:00+00:00",
+      "measurement_age_h": 1.82,
+      "measurement_at": "2026-12-03T15:00:00+00:00",
       "source": "https://github.com/kh827y/btc-market-data/blob/main/btc-spot-cvd/data/latest.json",
       "source_errors": 1,
       "source_status": null,
       "spot_quote_age_h": null,
       "spot_quote_status": null,
-      "status": "stale"
+      "status": "fresh"
     }
   },
   "metric_quality": {
-    "checked_utc": "2026-12-03T16:37:32.823199+00:00",
+    "checked_utc": "2026-12-03T16:49:18.826384+00:00",
     "checks": {
       "bybit_depth.bybit_independent_linear.1095d.0.01": {
         "comparison_key": "historical_book|bybit_depth|bybit_independent_linear|1095d|0.01",
@@ -478,7 +643,7 @@
       },
       "hft_depth.binance_futures.1d.0.01": {
         "comparison_key": "historical_book|hft_depth|binance_futures|1d|0.01",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -486,7 +651,7 @@
       },
       "hft_depth.binance_futures.1d.0.05": {
         "comparison_key": "historical_book|hft_depth|binance_futures|1d|0.05",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -494,7 +659,7 @@
       },
       "hft_depth.binance_futures.1d.0.2": {
         "comparison_key": "historical_book|hft_depth|binance_futures|1d|0.2",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -502,7 +667,7 @@
       },
       "hft_depth.binance_futures.1d.1.0": {
         "comparison_key": "historical_book|hft_depth|binance_futures|1d|1.0",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -510,7 +675,7 @@
       },
       "hft_depth.binance_futures.30d.0.01": {
         "comparison_key": "historical_book|hft_depth|binance_futures|30d|0.01",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -518,7 +683,7 @@
       },
       "hft_depth.binance_futures.30d.0.05": {
         "comparison_key": "historical_book|hft_depth|binance_futures|30d|0.05",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -526,7 +691,7 @@
       },
       "hft_depth.binance_futures.30d.0.2": {
         "comparison_key": "historical_book|hft_depth|binance_futures|30d|0.2",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -534,7 +699,7 @@
       },
       "hft_depth.binance_futures.30d.1.0": {
         "comparison_key": "historical_book|hft_depth|binance_futures|30d|1.0",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -542,7 +707,7 @@
       },
       "hft_depth.binance_futures.7d.0.01": {
         "comparison_key": "historical_book|hft_depth|binance_futures|7d|0.01",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -550,7 +715,7 @@
       },
       "hft_depth.binance_futures.7d.0.05": {
         "comparison_key": "historical_book|hft_depth|binance_futures|7d|0.05",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -558,7 +723,7 @@
       },
       "hft_depth.binance_futures.7d.0.2": {
         "comparison_key": "historical_book|hft_depth|binance_futures|7d|0.2",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -566,7 +731,7 @@
       },
       "hft_depth.binance_futures.7d.1.0": {
         "comparison_key": "historical_book|hft_depth|binance_futures|7d|1.0",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -574,7 +739,7 @@
       },
       "hft_depth.binance_spot.1d.0.01": {
         "comparison_key": "historical_book|hft_depth|binance_spot|1d|0.01",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -582,7 +747,7 @@
       },
       "hft_depth.binance_spot.1d.0.05": {
         "comparison_key": "historical_book|hft_depth|binance_spot|1d|0.05",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -590,7 +755,7 @@
       },
       "hft_depth.binance_spot.1d.0.2": {
         "comparison_key": "historical_book|hft_depth|binance_spot|1d|0.2",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -598,7 +763,7 @@
       },
       "hft_depth.binance_spot.1d.1.0": {
         "comparison_key": "historical_book|hft_depth|binance_spot|1d|1.0",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -606,7 +771,7 @@
       },
       "hft_depth.binance_spot.30d.0.01": {
         "comparison_key": "historical_book|hft_depth|binance_spot|30d|0.01",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -614,7 +779,7 @@
       },
       "hft_depth.binance_spot.30d.0.05": {
         "comparison_key": "historical_book|hft_depth|binance_spot|30d|0.05",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -622,7 +787,7 @@
       },
       "hft_depth.binance_spot.30d.0.2": {
         "comparison_key": "historical_book|hft_depth|binance_spot|30d|0.2",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -630,7 +795,7 @@
       },
       "hft_depth.binance_spot.30d.1.0": {
         "comparison_key": "historical_book|hft_depth|binance_spot|30d|1.0",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -638,7 +803,7 @@
       },
       "hft_depth.binance_spot.7d.0.01": {
         "comparison_key": "historical_book|hft_depth|binance_spot|7d|0.01",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -646,7 +811,7 @@
       },
       "hft_depth.binance_spot.7d.0.05": {
         "comparison_key": "historical_book|hft_depth|binance_spot|7d|0.05",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -654,7 +819,7 @@
       },
       "hft_depth.binance_spot.7d.0.2": {
         "comparison_key": "historical_book|hft_depth|binance_spot|7d|0.2",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -662,7 +827,7 @@
       },
       "hft_depth.binance_spot.7d.1.0": {
         "comparison_key": "historical_book|hft_depth|binance_spot|7d|1.0",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -670,7 +835,7 @@
       },
       "hft_depth.binance_spot.90d.0.01": {
         "comparison_key": "historical_book|hft_depth|binance_spot|90d|0.01",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -678,7 +843,7 @@
       },
       "hft_depth.binance_spot.90d.0.05": {
         "comparison_key": "historical_book|hft_depth|binance_spot|90d|0.05",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -686,7 +851,7 @@
       },
       "hft_depth.binance_spot.90d.0.2": {
         "comparison_key": "historical_book|hft_depth|binance_spot|90d|0.2",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -694,7 +859,7 @@
       },
       "hft_depth.binance_spot.90d.1.0": {
         "comparison_key": "historical_book|hft_depth|binance_spot|90d|1.0",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -702,7 +867,7 @@
       },
       "hft_depth.bitget_spot.1d.0.01": {
         "comparison_key": "historical_book|hft_depth|bitget_spot|1d|0.01",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -710,7 +875,7 @@
       },
       "hft_depth.bitget_spot.1d.0.05": {
         "comparison_key": "historical_book|hft_depth|bitget_spot|1d|0.05",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -718,7 +883,7 @@
       },
       "hft_depth.bitget_spot.1d.0.2": {
         "comparison_key": "historical_book|hft_depth|bitget_spot|1d|0.2",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -726,7 +891,7 @@
       },
       "hft_depth.bitget_spot.30d.0.01": {
         "comparison_key": "historical_book|hft_depth|bitget_spot|30d|0.01",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -734,7 +899,7 @@
       },
       "hft_depth.bitget_spot.30d.0.05": {
         "comparison_key": "historical_book|hft_depth|bitget_spot|30d|0.05",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -742,7 +907,7 @@
       },
       "hft_depth.bitget_spot.30d.0.2": {
         "comparison_key": "historical_book|hft_depth|bitget_spot|30d|0.2",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -750,7 +915,7 @@
       },
       "hft_depth.bitget_spot.7d.0.01": {
         "comparison_key": "historical_book|hft_depth|bitget_spot|7d|0.01",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -758,7 +923,7 @@
       },
       "hft_depth.bitget_spot.7d.0.05": {
         "comparison_key": "historical_book|hft_depth|bitget_spot|7d|0.05",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -766,7 +931,7 @@
       },
       "hft_depth.bitget_spot.7d.0.2": {
         "comparison_key": "historical_book|hft_depth|bitget_spot|7d|0.2",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -774,7 +939,7 @@
       },
       "hft_depth.bybit.1d.0.01": {
         "comparison_key": "historical_book|hft_depth|bybit|1d|0.01",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -782,7 +947,7 @@
       },
       "hft_depth.bybit.30d.0.01": {
         "comparison_key": "historical_book|hft_depth|bybit|30d|0.01",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -790,7 +955,7 @@
       },
       "hft_depth.bybit.7d.0.01": {
         "comparison_key": "historical_book|hft_depth|bybit|7d|0.01",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -798,7 +963,7 @@
       },
       "hft_depth.bybit_spot.1d.0.01": {
         "comparison_key": "historical_book|hft_depth|bybit_spot|1d|0.01",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -806,7 +971,7 @@
       },
       "hft_depth.bybit_spot.30d.0.01": {
         "comparison_key": "historical_book|hft_depth|bybit_spot|30d|0.01",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -814,7 +979,7 @@
       },
       "hft_depth.bybit_spot.7d.0.01": {
         "comparison_key": "historical_book|hft_depth|bybit_spot|7d|0.01",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -822,7 +987,7 @@
       },
       "hft_depth.okx_futures.1d.0.01": {
         "comparison_key": "historical_book|hft_depth|okx_futures|1d|0.01",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -830,7 +995,7 @@
       },
       "hft_depth.okx_futures.1d.0.05": {
         "comparison_key": "historical_book|hft_depth|okx_futures|1d|0.05",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -838,7 +1003,7 @@
       },
       "hft_depth.okx_futures.30d.0.01": {
         "comparison_key": "historical_book|hft_depth|okx_futures|30d|0.01",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -846,7 +1011,7 @@
       },
       "hft_depth.okx_futures.30d.0.05": {
         "comparison_key": "historical_book|hft_depth|okx_futures|30d|0.05",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -854,7 +1019,7 @@
       },
       "hft_depth.okx_futures.7d.0.01": {
         "comparison_key": "historical_book|hft_depth|okx_futures|7d|0.01",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -862,7 +1027,7 @@
       },
       "hft_depth.okx_futures.7d.0.05": {
         "comparison_key": "historical_book|hft_depth|okx_futures|7d|0.05",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -870,7 +1035,7 @@
       },
       "hft_depth.okx_futures.90d.0.01": {
         "comparison_key": "historical_book|hft_depth|okx_futures|90d|0.01",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -878,7 +1043,7 @@
       },
       "hft_depth.okx_futures.90d.0.05": {
         "comparison_key": "historical_book|hft_depth|okx_futures|90d|0.05",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -886,7 +1051,7 @@
       },
       "hft_depth.okx_spot.1d.0.01": {
         "comparison_key": "historical_book|hft_depth|okx_spot|1d|0.01",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -894,7 +1059,7 @@
       },
       "hft_depth.okx_spot.1d.0.05": {
         "comparison_key": "historical_book|hft_depth|okx_spot|1d|0.05",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -902,7 +1067,7 @@
       },
       "hft_depth.okx_spot.30d.0.01": {
         "comparison_key": "historical_book|hft_depth|okx_spot|30d|0.01",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -910,7 +1075,7 @@
       },
       "hft_depth.okx_spot.30d.0.05": {
         "comparison_key": "historical_book|hft_depth|okx_spot|30d|0.05",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -918,7 +1083,7 @@
       },
       "hft_depth.okx_spot.7d.0.01": {
         "comparison_key": "historical_book|hft_depth|okx_spot|7d|0.01",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -926,7 +1091,15 @@
       },
       "hft_depth.okx_spot.7d.0.05": {
         "comparison_key": "historical_book|hft_depth|okx_spot|7d|0.05",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
+        "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
+        "source": "hft_depth",
+        "status": "usable",
+        "unit": "pct / pp changes in same nominal width"
+      },
+      "hft_depth.okx_spot.7d.0.2": {
+        "comparison_key": "historical_book|hft_depth|okx_spot|7d|0.2",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -934,7 +1107,7 @@
       },
       "hft_depth.okx_spot.90d.0.01": {
         "comparison_key": "historical_book|hft_depth|okx_spot|90d|0.01",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -942,7 +1115,7 @@
       },
       "hft_depth.okx_spot.90d.0.05": {
         "comparison_key": "historical_book|hft_depth|okx_spot|90d|0.05",
-        "observed_at": "2026-12-01T12:00:00+00:00",
+        "observed_at": "2026-12-02T12:00:00+00:00",
         "scope": "same venue, instrument, UTC clock, validated snapshot and observed depth",
         "source": "hft_depth",
         "status": "usable",
@@ -1768,138 +1941,126 @@
       },
       "spot_cvd.fixed_ex_coinbase.168h": {
         "comparison_key": "BTC spot taker executed|binance,okx,bybit,kraken,bitget|168h|USD~USDT|exchange-trade-or-received-UTC-hours",
-        "observed_at": "2026-12-03T10:00:00+00:00",
-        "reason": "parent_source_not_fresh",
+        "observed_at": "2026-12-03T15:00:00+00:00",
         "scope": "executed BTC spot on the fixed named venue set only",
         "source": "spot_cvd",
-        "status": "stale",
+        "status": "usable",
         "unit": "approx USD net taker notional"
       },
       "spot_cvd.fixed_ex_coinbase.1h": {
         "comparison_key": "BTC spot taker executed|binance,okx,bybit,kraken,bitget|1h|USD~USDT|exchange-trade-or-received-UTC-hours",
-        "observed_at": "2026-12-03T10:00:00+00:00",
-        "reason": "parent_source_not_fresh",
+        "observed_at": "2026-12-03T15:00:00+00:00",
         "scope": "executed BTC spot on the fixed named venue set only",
         "source": "spot_cvd",
-        "status": "stale",
+        "status": "usable",
         "unit": "approx USD net taker notional"
       },
       "spot_cvd.fixed_ex_coinbase.24h": {
         "comparison_key": "BTC spot taker executed|binance,okx,bybit,kraken,bitget|24h|USD~USDT|exchange-trade-or-received-UTC-hours",
-        "observed_at": "2026-12-03T10:00:00+00:00",
-        "reason": "parent_source_not_fresh",
+        "observed_at": "2026-12-03T15:00:00+00:00",
         "scope": "executed BTC spot on the fixed named venue set only",
         "source": "spot_cvd",
-        "status": "stale",
+        "status": "usable",
         "unit": "approx USD net taker notional"
       },
       "spot_cvd.fixed_ex_coinbase.720h": {
         "comparison_key": "BTC spot taker executed|binance,okx,bybit,kraken,bitget|720h|USD~USDT|exchange-trade-or-received-UTC-hours",
-        "observed_at": "2026-12-03T10:00:00+00:00",
-        "reason": "parent_source_not_fresh",
+        "observed_at": "2026-12-03T15:00:00+00:00",
         "scope": "executed BTC spot on the fixed named venue set only",
         "source": "spot_cvd",
-        "status": "stale",
+        "status": "usable",
         "unit": "approx USD net taker notional"
       },
       "spot_cvd.original_five.168h": {
         "comparison_key": "BTC spot taker executed|binance,coinbase,okx,bybit,kraken|168h|USD~USDT|exchange-trade-or-received-UTC-hours",
-        "observed_at": "2026-12-03T10:00:00+00:00",
-        "reason": "parent_source_not_fresh",
-        "required_for_family": true,
+        "observed_at": "2026-12-03T15:00:00+00:00",
+        "reason": "source_window_hour_sum_set_or_coinbase_proof_disagrees",
         "scope": "executed BTC spot on the fixed named venue set only",
         "source": "spot_cvd",
-        "status": "stale",
+        "status": "incomplete",
         "unit": "approx USD net taker notional"
       },
       "spot_cvd.original_five.1h": {
         "comparison_key": "BTC spot taker executed|binance,coinbase,okx,bybit,kraken|1h|USD~USDT|exchange-trade-or-received-UTC-hours",
-        "observed_at": "2026-12-03T10:00:00+00:00",
-        "reason": "parent_source_not_fresh",
+        "observed_at": "2026-12-03T15:00:00+00:00",
+        "reason": "source_window_hour_sum_set_or_coinbase_proof_disagrees",
         "required_for_family": true,
         "scope": "executed BTC spot on the fixed named venue set only",
         "source": "spot_cvd",
-        "status": "stale",
+        "status": "incomplete",
         "unit": "approx USD net taker notional"
       },
       "spot_cvd.original_five.24h": {
         "comparison_key": "BTC spot taker executed|binance,coinbase,okx,bybit,kraken|24h|USD~USDT|exchange-trade-or-received-UTC-hours",
-        "observed_at": "2026-12-03T10:00:00+00:00",
-        "reason": "parent_source_not_fresh",
+        "observed_at": "2026-12-03T15:00:00+00:00",
+        "reason": "source_window_hour_sum_set_or_coinbase_proof_disagrees",
         "required_for_family": true,
         "scope": "executed BTC spot on the fixed named venue set only",
         "source": "spot_cvd",
-        "status": "stale",
+        "status": "incomplete",
         "unit": "approx USD net taker notional"
       },
       "spot_cvd.original_five.720h": {
         "comparison_key": "BTC spot taker executed|binance,coinbase,okx,bybit,kraken|720h|USD~USDT|exchange-trade-or-received-UTC-hours",
-        "observed_at": "2026-12-03T10:00:00+00:00",
-        "reason": "parent_source_not_fresh",
-        "required_for_family": true,
+        "observed_at": "2026-12-03T15:00:00+00:00",
+        "reason": "source_window_hour_sum_set_or_coinbase_proof_disagrees",
         "scope": "executed BTC spot on the fixed named venue set only",
         "source": "spot_cvd",
-        "status": "stale",
+        "status": "incomplete",
         "unit": "approx USD net taker notional"
       },
       "spot_cvd.subset.168h": {
-        "comparison_key": "spot_executed|binance,coinbase,okx,bybit,kraken,bitget|168h|USD~USDT|same_UTC_window",
-        "observed_at": "2026-12-03T10:00:00+00:00",
-        "reason": "parent_source_not_fresh",
+        "comparison_key": "spot_executed|binance,okx,bybit,kraken,bitget|168h|USD~USDT|same_UTC_window",
+        "observed_at": "2026-12-03T15:00:00+00:00",
         "scope": "changing explicitly named venue subset",
         "source": "spot_cvd",
-        "status": "stale",
+        "status": "usable",
         "unit": "approx USD executed taker net"
       },
       "spot_cvd.subset.1h": {
         "comparison_key": "spot_executed|binance,coinbase,okx,bybit,kraken,bitget|1h|USD~USDT|same_UTC_window",
-        "observed_at": "2026-12-03T10:00:00+00:00",
-        "reason": "parent_source_not_fresh",
+        "observed_at": "2026-12-03T15:00:00+00:00",
         "scope": "changing explicitly named venue subset",
         "source": "spot_cvd",
-        "status": "stale",
+        "status": "usable",
         "unit": "approx USD executed taker net"
       },
       "spot_cvd.subset.24h": {
-        "comparison_key": "spot_executed|binance,coinbase,okx,bybit,kraken,bitget|24h|USD~USDT|same_UTC_window",
-        "observed_at": "2026-12-03T10:00:00+00:00",
-        "reason": "parent_source_not_fresh",
+        "comparison_key": "spot_executed|binance,okx,bybit,kraken,bitget|24h|USD~USDT|same_UTC_window",
+        "observed_at": "2026-12-03T15:00:00+00:00",
         "scope": "changing explicitly named venue subset",
         "source": "spot_cvd",
-        "status": "stale",
+        "status": "usable",
         "unit": "approx USD executed taker net"
       },
       "spot_cvd.subset.720h": {
-        "comparison_key": "spot_executed|binance,coinbase,okx,bybit,kraken,bitget|720h|USD~USDT|same_UTC_window",
-        "observed_at": "2026-12-03T10:00:00+00:00",
-        "reason": "parent_source_not_fresh",
+        "comparison_key": "spot_executed|binance,okx,bybit,kraken,bitget|720h|USD~USDT|same_UTC_window",
+        "observed_at": "2026-12-03T15:00:00+00:00",
         "scope": "changing explicitly named venue subset",
         "source": "spot_cvd",
-        "status": "stale",
+        "status": "usable",
         "unit": "approx USD executed taker net"
       }
     },
     "critical_issues": [
-      "spot_cvd.original_five.1h:stale:parent_source_not_fresh",
-      "spot_cvd.original_five.24h:stale:parent_source_not_fresh",
-      "spot_cvd.original_five.168h:stale:parent_source_not_fresh",
-      "spot_cvd.original_five.720h:stale:parent_source_not_fresh",
+      "spot_cvd.original_five.1h:incomplete:source_window_hour_sum_set_or_coinbase_proof_disagrees",
+      "spot_cvd.original_five.24h:incomplete:source_window_hour_sum_set_or_coinbase_proof_disagrees",
       "macro.fed_rates:unverified:",
       "macro.treasury_yields:unverified:"
     ],
     "do_not_sum_independent_factors_from_same_family": true,
-    "metrics_checked": 204,
+    "metrics_checked": 205,
     "policy": "Only status=usable on a fresh parent feed is eligible for a current trend inference; historical context is individually dated",
     "schema": 1,
     "status": "complete_audit",
     "status_counts": {
-      "incomplete": 4,
+      "incomplete": 8,
       "invalid": 1,
       "not_comparable": 0,
-      "stale": 17,
+      "stale": 5,
       "unavailable": 0,
       "unverified": 4,
-      "usable": 178
+      "usable": 187
     }
   },
   "metrics": {
@@ -2234,95 +2395,95 @@
       ]
     },
     "hft_depth": {
-      "data_day": "2026-12-01",
+      "data_day": "2026-12-02",
       "markets": {
         "binance_futures": {
-          "latest_day": "2026-12-01",
+          "latest_day": "2026-12-02",
           "lookback": {
             "1d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": 174.41,
-                  "bid_change_pct": 407.71,
-                  "bid_share_change_pp": 14.982
+                  "ask_change_pct": -47.42,
+                  "bid_change_pct": -36.54,
+                  "bid_share_change_pp": 4.682
                 },
                 "0.05": {
-                  "ask_change_pct": 15.58,
-                  "bid_change_pct": 224.02,
-                  "bid_share_change_pp": 24.812
+                  "ask_change_pct": -29.95,
+                  "bid_change_pct": -43.32,
+                  "bid_share_change_pp": -4.735
                 },
                 "0.2": {
-                  "ask_change_pct": -1.0,
-                  "bid_change_pct": 22.14,
-                  "bid_share_change_pp": 5.139
+                  "ask_change_pct": 17.31,
+                  "bid_change_pct": -23.07,
+                  "bid_share_change_pp": -10.423
                 },
                 "1.0": {
-                  "ask_change_pct": 12.98,
-                  "bid_change_pct": -2.86,
-                  "bid_share_change_pp": -3.763
+                  "ask_change_pct": -12.44,
+                  "bid_change_pct": 7.41,
+                  "bid_share_change_pp": 5.082
                 }
               },
-              "baseline_day": "2026-11-30",
-              "baseline_time": "2026-11-30T12:00:00+00:00",
+              "baseline_day": "2026-12-01",
+              "baseline_time": "2026-12-01T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-12-01T12:00:00+00:00"
+              "latest_time": "2026-12-02T12:00:00+00:00"
             },
             "30d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": 187.21,
-                  "bid_change_pct": -34.42,
-                  "bid_share_change_pp": -31.096
+                  "ask_change_pct": 64.19,
+                  "bid_change_pct": -58.29,
+                  "bid_share_change_pp": -27.59
                 },
                 "0.05": {
-                  "ask_change_pct": -28.3,
-                  "bid_change_pct": -1.68,
-                  "bid_share_change_pp": 7.167
+                  "ask_change_pct": -45.92,
+                  "bid_change_pct": -32.12,
+                  "bid_share_change_pp": 5.397
                 },
                 "0.2": {
-                  "ask_change_pct": -42.03,
-                  "bid_change_pct": -25.9,
-                  "bid_share_change_pp": 6.017
+                  "ask_change_pct": -39.16,
+                  "bid_change_pct": -36.37,
+                  "bid_share_change_pp": 1.123
                 },
                 "1.0": {
-                  "ask_change_pct": -40.88,
-                  "bid_change_pct": -24.92,
-                  "bid_share_change_pp": 5.956
+                  "ask_change_pct": -31.23,
+                  "bid_change_pct": -34.67,
+                  "bid_share_change_pp": -1.261
                 }
               },
-              "baseline_day": "2026-11-01",
-              "baseline_time": "2026-11-01T12:00:00+00:00",
+              "baseline_day": "2026-11-02",
+              "baseline_time": "2026-11-02T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-12-01T12:00:00+00:00"
+              "latest_time": "2026-12-02T12:00:00+00:00"
             },
             "365d": null,
             "7d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": 257.08,
-                  "bid_change_pct": 12.87,
-                  "bid_share_change_pp": -25.765
+                  "ask_change_pct": 39.23,
+                  "bid_change_pct": 76.08,
+                  "bid_share_change_pp": 5.848
                 },
                 "0.05": {
-                  "ask_change_pct": 45.24,
-                  "bid_change_pct": 59.9,
-                  "bid_share_change_pp": 2.11
+                  "ask_change_pct": -17.83,
+                  "bid_change_pct": 63.88,
+                  "bid_share_change_pp": 16.888
                 },
                 "0.2": {
-                  "ask_change_pct": -14.08,
-                  "bid_change_pct": 26.25,
-                  "bid_share_change_pp": 9.495
+                  "ask_change_pct": 14.78,
+                  "bid_change_pct": 22.78,
+                  "bid_share_change_pp": 1.684
                 },
                 "1.0": {
-                  "ask_change_pct": 5.53,
-                  "bid_change_pct": 8.01,
-                  "bid_share_change_pp": 0.582
+                  "ask_change_pct": 20.74,
+                  "bid_change_pct": 1.18,
+                  "bid_share_change_pp": -4.302
                 }
               },
-              "baseline_day": "2026-11-24",
-              "baseline_time": "2026-11-24T12:00:00+00:00",
+              "baseline_day": "2026-11-25",
+              "baseline_time": "2026-11-25T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-12-01T12:00:00+00:00"
+              "latest_time": "2026-12-02T12:00:00+00:00"
             },
             "90d": null
           },
@@ -2342,16 +2503,16 @@
             },
             "365d": {
               "clock_tolerance_minutes": 30,
-              "coverage_pct": 35.62,
+              "coverage_pct": 35.89,
               "eligible_days": 365,
               "same_clock_12utc_complete_band_days": {
-                "0.01": 93,
-                "0.05": 93,
-                "0.2": 78,
-                "1.0": 78
+                "0.01": 94,
+                "0.05": 94,
+                "0.2": 79,
+                "1.0": 79
               },
-              "same_clock_12utc_verified_days": 93,
-              "verified_days": 130
+              "same_clock_12utc_verified_days": 94,
+              "verified_days": 131
             },
             "7d": {
               "clock_tolerance_minutes": 30,
@@ -2368,135 +2529,135 @@
             },
             "90d": {
               "clock_tolerance_minutes": 30,
-              "coverage_pct": 87.78,
+              "coverage_pct": 88.89,
               "eligible_days": 90,
               "same_clock_12utc_complete_band_days": {
-                "0.01": 78,
-                "0.05": 78,
-                "0.2": 78,
-                "1.0": 78
+                "0.01": 79,
+                "0.05": 79,
+                "0.2": 79,
+                "1.0": 79
               },
-              "same_clock_12utc_verified_days": 78,
-              "verified_days": 79
+              "same_clock_12utc_verified_days": 79,
+              "verified_days": 80
             }
           },
-          "verified_days": 133
+          "verified_days": 134
         },
         "binance_spot": {
-          "latest_day": "2026-12-01",
+          "latest_day": "2026-12-02",
           "lookback": {
             "1d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": 170.28,
-                  "bid_change_pct": -70.56,
-                  "bid_share_change_pp": -26.861
+                  "ask_change_pct": -59.58,
+                  "bid_change_pct": 768.04,
+                  "bid_share_change_pp": 47.213
                 },
                 "0.05": {
-                  "ask_change_pct": 23.72,
-                  "bid_change_pct": -32.59,
-                  "bid_share_change_pp": -14.845
+                  "ask_change_pct": -27.6,
+                  "bid_change_pct": 24.95,
+                  "bid_share_change_pp": 13.305
                 },
                 "0.2": {
-                  "ask_change_pct": -11.09,
-                  "bid_change_pct": -9.45,
-                  "bid_share_change_pp": 0.457
+                  "ask_change_pct": 5.96,
+                  "bid_change_pct": -18.7,
+                  "bid_share_change_pp": -6.581
                 },
                 "1.0": {
-                  "ask_change_pct": 31.36,
-                  "bid_change_pct": -36.41,
-                  "bid_share_change_pp": -17.936
+                  "ask_change_pct": -20.53,
+                  "bid_change_pct": 5.16,
+                  "bid_share_change_pp": 6.929
                 }
               },
-              "baseline_day": "2026-11-30",
-              "baseline_time": "2026-11-30T12:00:00+00:00",
+              "baseline_day": "2026-12-01",
+              "baseline_time": "2026-12-01T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-12-01T12:00:00+00:00"
+              "latest_time": "2026-12-02T12:00:00+00:00"
             },
             "30d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": 2269.91,
-                  "bid_change_pct": -94.9,
-                  "bid_share_change_pp": -91.104
+                  "ask_change_pct": 152.95,
+                  "bid_change_pct": -56.59,
+                  "bid_share_change_pp": -34.315
                 },
                 "0.05": {
-                  "ask_change_pct": 18.91,
-                  "bid_change_pct": -17.55,
-                  "bid_share_change_pp": -8.832
+                  "ask_change_pct": -44.02,
+                  "bid_change_pct": -40.45,
+                  "bid_share_change_pp": 1.542
                 },
                 "0.2": {
-                  "ask_change_pct": 0.89,
-                  "bid_change_pct": 45.73,
-                  "bid_share_change_pp": 9.081
+                  "ask_change_pct": -25.2,
+                  "bid_change_pct": -18.03,
+                  "bid_share_change_pp": 2.232
                 },
                 "1.0": {
-                  "ask_change_pct": 30.46,
-                  "bid_change_pct": -8.2,
-                  "bid_share_change_pp": -8.713
+                  "ask_change_pct": -19.66,
+                  "bid_change_pct": -22.68,
+                  "bid_share_change_pp": -0.958
                 }
               },
-              "baseline_day": "2026-11-01",
-              "baseline_time": "2026-11-01T12:00:00+00:00",
+              "baseline_day": "2026-11-02",
+              "baseline_time": "2026-11-02T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-12-01T12:00:00+00:00"
+              "latest_time": "2026-12-02T12:00:00+00:00"
             },
             "365d": null,
             "7d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": 654.9,
-                  "bid_change_pct": -86.89,
-                  "bid_share_change_pp": -69.6
+                  "ask_change_pct": 8089.91,
+                  "bid_change_pct": 19.41,
+                  "bid_share_change_pp": -46.655
                 },
                 "0.05": {
-                  "ask_change_pct": 90.48,
-                  "bid_change_pct": -18.41,
-                  "bid_share_change_pp": -20.807
+                  "ask_change_pct": 52.33,
+                  "bid_change_pct": -2.58,
+                  "bid_share_change_pp": -10.998
                 },
                 "0.2": {
-                  "ask_change_pct": 10.5,
-                  "bid_change_pct": 7.28,
-                  "bid_share_change_pp": -0.74
+                  "ask_change_pct": 55.17,
+                  "bid_change_pct": -20.23,
+                  "bid_share_change_pp": -16.47
                 },
                 "1.0": {
-                  "ask_change_pct": 44.49,
-                  "bid_change_pct": 20.27,
-                  "bid_share_change_pp": -4.52
+                  "ask_change_pct": 49.56,
+                  "bid_change_pct": -19.95,
+                  "bid_share_change_pp": -15.24
                 }
               },
-              "baseline_day": "2026-11-24",
-              "baseline_time": "2026-11-24T12:00:00+00:00",
+              "baseline_day": "2026-11-25",
+              "baseline_time": "2026-11-25T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-12-01T12:00:00+00:00"
+              "latest_time": "2026-12-02T12:00:00+00:00"
             },
             "90d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": 583.81,
-                  "bid_change_pct": -88.17,
-                  "bid_share_change_pp": -69.674
+                  "ask_change_pct": -64.26,
+                  "bid_change_pct": 797.38,
+                  "bid_share_change_pp": 47.879
                 },
                 "0.05": {
-                  "ask_change_pct": 30.26,
-                  "bid_change_pct": -39.53,
-                  "bid_share_change_pp": -18.829
+                  "ask_change_pct": -66.65,
+                  "bid_change_pct": -4.85,
+                  "bid_share_change_pp": 24.022
                 },
                 "0.2": {
-                  "ask_change_pct": -20.94,
-                  "bid_change_pct": -6.89,
-                  "bid_share_change_pp": 4.078
+                  "ask_change_pct": -47.46,
+                  "bid_change_pct": -41.04,
+                  "bid_share_change_pp": 2.801
                 },
                 "1.0": {
-                  "ask_change_pct": -12.12,
-                  "bid_change_pct": -43.03,
-                  "bid_share_change_pp": -10.761
+                  "ask_change_pct": -55.2,
+                  "bid_change_pct": -33.44,
+                  "bid_share_change_pp": 9.715
                 }
               },
-              "baseline_day": "2026-09-02",
-              "baseline_time": "2026-09-02T12:00:00+00:00",
+              "baseline_day": "2026-09-03",
+              "baseline_time": "2026-09-03T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-12-01T12:00:00+00:00"
+              "latest_time": "2026-12-02T12:00:00+00:00"
             }
           },
           "recent_coverage": {
@@ -2515,16 +2676,16 @@
             },
             "365d": {
               "clock_tolerance_minutes": 30,
-              "coverage_pct": 32.05,
+              "coverage_pct": 32.33,
               "eligible_days": 365,
               "same_clock_12utc_complete_band_days": {
-                "0.01": 110,
-                "0.05": 101,
-                "0.2": 101,
-                "1.0": 101
+                "0.01": 111,
+                "0.05": 102,
+                "0.2": 102,
+                "1.0": 102
               },
-              "same_clock_12utc_verified_days": 110,
-              "verified_days": 117
+              "same_clock_12utc_verified_days": 111,
+              "verified_days": 118
             },
             "7d": {
               "clock_tolerance_minutes": 30,
@@ -2553,80 +2714,80 @@
               "verified_days": 90
             }
           },
-          "verified_days": 118
+          "verified_days": 119
         },
         "bitget_spot": {
-          "latest_day": "2026-12-01",
+          "latest_day": "2026-12-02",
           "lookback": {
             "1d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": -4.12,
-                  "bid_change_pct": -61.09,
-                  "bid_share_change_pp": -7.332
+                  "ask_change_pct": 289.55,
+                  "bid_change_pct": -61.0,
+                  "bid_share_change_pp": -5.153
                 },
                 "0.05": {
-                  "ask_change_pct": -35.89,
-                  "bid_change_pct": 137.89,
-                  "bid_share_change_pp": 31.414
+                  "ask_change_pct": 43.97,
+                  "bid_change_pct": -23.02,
+                  "bid_share_change_pp": -15.43
                 },
                 "0.2": {
-                  "ask_change_pct": -16.71,
-                  "bid_change_pct": -0.09,
-                  "bid_share_change_pp": 4.541
+                  "ask_change_pct": 1.38,
+                  "bid_change_pct": -24.01,
+                  "bid_share_change_pp": -7.192
                 }
               },
-              "baseline_day": "2026-11-30",
-              "baseline_time": "2026-11-30T12:00:00+00:00",
+              "baseline_day": "2026-12-01",
+              "baseline_time": "2026-12-01T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-12-01T12:00:00+00:00"
+              "latest_time": "2026-12-02T12:00:00+00:00"
             },
             "30d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": -44.47,
-                  "bid_change_pct": -85.99,
-                  "bid_share_change_pp": -13.748
+                  "ask_change_pct": 3408.57,
+                  "bid_change_pct": -94.3,
+                  "bid_share_change_pp": -78.428
                 },
                 "0.05": {
-                  "ask_change_pct": -3.9,
-                  "bid_change_pct": 127.26,
-                  "bid_share_change_pp": 21.184
+                  "ask_change_pct": 33.0,
+                  "bid_change_pct": 14.49,
+                  "bid_share_change_pp": -3.739
                 },
                 "0.2": {
-                  "ask_change_pct": -14.65,
-                  "bid_change_pct": 258.94,
-                  "bid_share_change_pp": 32.186
+                  "ask_change_pct": -19.78,
+                  "bid_change_pct": 166.79,
+                  "bid_share_change_pp": 25.893
                 }
               },
-              "baseline_day": "2026-11-01",
-              "baseline_time": "2026-11-01T12:00:00+00:00",
+              "baseline_day": "2026-11-02",
+              "baseline_time": "2026-11-02T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-12-01T12:00:00+00:00"
+              "latest_time": "2026-12-02T12:00:00+00:00"
             },
             "365d": null,
             "7d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": 125.09,
-                  "bid_change_pct": -69.29,
-                  "bid_share_change_pp": -25.179
+                  "ask_change_pct": 8702.0,
+                  "bid_change_pct": -99.21,
+                  "bid_share_change_pp": -97.946
                 },
                 "0.05": {
-                  "ask_change_pct": -24.62,
-                  "bid_change_pct": -53.28,
-                  "bid_share_change_pp": -10.532
+                  "ask_change_pct": -3.71,
+                  "bid_change_pct": -40.43,
+                  "bid_share_change_pp": -11.927
                 },
                 "0.2": {
-                  "ask_change_pct": -9.26,
-                  "bid_change_pct": 10.06,
-                  "bid_share_change_pp": 4.819
+                  "ask_change_pct": -2.94,
+                  "bid_change_pct": 0.49,
+                  "bid_share_change_pp": 0.864
                 }
               },
-              "baseline_day": "2026-11-24",
-              "baseline_time": "2026-11-24T12:00:00+00:00",
+              "baseline_day": "2026-11-25",
+              "baseline_time": "2026-11-25T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-12-01T12:00:00+00:00"
+              "latest_time": "2026-12-02T12:00:00+00:00"
             },
             "90d": null
           },
@@ -2646,16 +2807,16 @@
             },
             "365d": {
               "clock_tolerance_minutes": 30,
-              "coverage_pct": 45.48,
+              "coverage_pct": 45.75,
               "eligible_days": 365,
               "same_clock_12utc_complete_band_days": {
-                "0.01": 104,
-                "0.05": 104,
-                "0.2": 103,
+                "0.01": 105,
+                "0.05": 105,
+                "0.2": 104,
                 "1.0": 0
               },
-              "same_clock_12utc_verified_days": 104,
-              "verified_days": 166
+              "same_clock_12utc_verified_days": 105,
+              "verified_days": 167
             },
             "7d": {
               "clock_tolerance_minutes": 30,
@@ -2675,59 +2836,59 @@
               "coverage_pct": 88.89,
               "eligible_days": 90,
               "same_clock_12utc_complete_band_days": {
-                "0.01": 68,
-                "0.05": 68,
-                "0.2": 68,
+                "0.01": 69,
+                "0.05": 69,
+                "0.2": 69,
                 "1.0": 0
               },
-              "same_clock_12utc_verified_days": 68,
+              "same_clock_12utc_verified_days": 69,
               "verified_days": 80
             }
           },
-          "verified_days": 192
+          "verified_days": 193
         },
         "bybit": {
-          "latest_day": "2026-12-01",
+          "latest_day": "2026-12-02",
           "lookback": {
             "1d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": -19.91,
-                  "bid_change_pct": 328.17,
-                  "bid_share_change_pp": 35.191
+                  "ask_change_pct": 178.37,
+                  "bid_change_pct": -41.62,
+                  "bid_share_change_pp": -32.331
                 }
               },
-              "baseline_day": "2026-11-30",
-              "baseline_time": "2026-11-30T12:00:00+00:00",
+              "baseline_day": "2026-12-01",
+              "baseline_time": "2026-12-01T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-12-01T12:00:00+00:00"
+              "latest_time": "2026-12-02T12:00:00+00:00"
             },
             "30d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": -76.45,
-                  "bid_change_pct": -34.31,
-                  "bid_share_change_pp": 19.292
+                  "ask_change_pct": -50.71,
+                  "bid_change_pct": 7.31,
+                  "bid_share_change_pp": 18.628
                 }
               },
-              "baseline_day": "2026-11-01",
-              "baseline_time": "2026-11-01T12:00:00+00:00",
+              "baseline_day": "2026-11-02",
+              "baseline_time": "2026-11-02T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-12-01T12:00:00+00:00"
+              "latest_time": "2026-12-02T12:00:00+00:00"
             },
             "365d": null,
             "7d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": -41.23,
-                  "bid_change_pct": 72.61,
-                  "bid_share_change_pp": 20.497
+                  "ask_change_pct": 1418.35,
+                  "bid_change_pct": -39.64,
+                  "bid_share_change_pp": -45.521
                 }
               },
-              "baseline_day": "2026-11-24",
-              "baseline_time": "2026-11-24T12:00:00+00:00",
+              "baseline_day": "2026-11-25",
+              "baseline_time": "2026-11-25T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-12-01T12:00:00+00:00"
+              "latest_time": "2026-12-02T12:00:00+00:00"
             },
             "90d": null
           },
@@ -2747,16 +2908,16 @@
             },
             "365d": {
               "clock_tolerance_minutes": 30,
-              "coverage_pct": 31.51,
+              "coverage_pct": 32.05,
               "eligible_days": 365,
               "same_clock_12utc_complete_band_days": {
-                "0.01": 78,
+                "0.01": 79,
                 "0.05": 0,
                 "0.2": 0,
                 "1.0": 0
               },
-              "same_clock_12utc_verified_days": 78,
-              "verified_days": 115
+              "same_clock_12utc_verified_days": 79,
+              "verified_days": 117
             },
             "7d": {
               "clock_tolerance_minutes": 30,
@@ -2773,62 +2934,62 @@
             },
             "90d": {
               "clock_tolerance_minutes": 30,
-              "coverage_pct": 84.44,
+              "coverage_pct": 85.56,
               "eligible_days": 90,
               "same_clock_12utc_complete_band_days": {
-                "0.01": 68,
+                "0.01": 69,
                 "0.05": 0,
                 "0.2": 0,
                 "1.0": 0
               },
-              "same_clock_12utc_verified_days": 68,
-              "verified_days": 76
+              "same_clock_12utc_verified_days": 69,
+              "verified_days": 77
             }
           },
-          "verified_days": 159
+          "verified_days": 161
         },
         "bybit_spot": {
-          "latest_day": "2026-12-01",
+          "latest_day": "2026-12-02",
           "lookback": {
             "1d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": 437.1,
-                  "bid_change_pct": -54.09,
-                  "bid_share_change_pp": -46.202
+                  "ask_change_pct": -15.18,
+                  "bid_change_pct": 334.43,
+                  "bid_share_change_pp": 25.985
                 }
               },
-              "baseline_day": "2026-11-30",
-              "baseline_time": "2026-11-30T12:00:00+00:00",
+              "baseline_day": "2026-12-01",
+              "baseline_time": "2026-12-01T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-12-01T12:00:00+00:00"
+              "latest_time": "2026-12-02T12:00:00+00:00"
             },
             "30d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": 382.9,
-                  "bid_change_pct": -85.77,
-                  "bid_share_change_pp": -68.881
+                  "ask_change_pct": 317.14,
+                  "bid_change_pct": -60.12,
+                  "bid_share_change_pp": -49.562
                 }
               },
-              "baseline_day": "2026-11-01",
-              "baseline_time": "2026-11-01T12:00:00+00:00",
+              "baseline_day": "2026-11-02",
+              "baseline_time": "2026-11-02T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-12-01T12:00:00+00:00"
+              "latest_time": "2026-12-02T12:00:00+00:00"
             },
             "365d": null,
             "7d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": 588.66,
-                  "bid_change_pct": -72.68,
-                  "bid_share_change_pp": -63.48
+                  "ask_change_pct": 895.53,
+                  "bid_change_pct": 49.91,
+                  "bid_share_change_pp": -42.936
                 }
               },
-              "baseline_day": "2026-11-24",
-              "baseline_time": "2026-11-24T12:00:00+00:00",
+              "baseline_day": "2026-11-25",
+              "baseline_time": "2026-11-25T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-12-01T12:00:00+00:00"
+              "latest_time": "2026-12-02T12:00:00+00:00"
             },
             "90d": null
           },
@@ -2848,16 +3009,16 @@
             },
             "365d": {
               "clock_tolerance_minutes": 30,
-              "coverage_pct": 30.96,
+              "coverage_pct": 31.23,
               "eligible_days": 365,
               "same_clock_12utc_complete_band_days": {
-                "0.01": 76,
+                "0.01": 77,
                 "0.05": 9,
                 "0.2": 0,
                 "1.0": 0
               },
-              "same_clock_12utc_verified_days": 76,
-              "verified_days": 113
+              "same_clock_12utc_verified_days": 77,
+              "verified_days": 114
             },
             "7d": {
               "clock_tolerance_minutes": 30,
@@ -2865,7 +3026,7 @@
               "eligible_days": 7,
               "same_clock_12utc_complete_band_days": {
                 "0.01": 7,
-                "0.05": 1,
+                "0.05": 0,
                 "0.2": 0,
                 "1.0": 0
               },
@@ -2877,92 +3038,92 @@
               "coverage_pct": 82.22,
               "eligible_days": 90,
               "same_clock_12utc_complete_band_days": {
-                "0.01": 68,
+                "0.01": 69,
                 "0.05": 2,
                 "0.2": 0,
                 "1.0": 0
               },
-              "same_clock_12utc_verified_days": 68,
+              "same_clock_12utc_verified_days": 69,
               "verified_days": 74
             }
           },
-          "verified_days": 145
+          "verified_days": 146
         },
         "okx_futures": {
-          "latest_day": "2026-12-01",
+          "latest_day": "2026-12-02",
           "lookback": {
             "1d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": 147.56,
-                  "bid_change_pct": 272.4,
-                  "bid_share_change_pp": 9.881
+                  "ask_change_pct": -72.8,
+                  "bid_change_pct": -0.74,
+                  "bid_share_change_pp": 29.522
                 },
                 "0.05": {
-                  "ask_change_pct": -1.62,
-                  "bid_change_pct": 44.93,
-                  "bid_share_change_pp": 9.641
+                  "ask_change_pct": -27.97,
+                  "bid_change_pct": -20.68,
+                  "bid_share_change_pp": 2.348
                 }
               },
-              "baseline_day": "2026-11-30",
-              "baseline_time": "2026-11-30T12:00:00+00:00",
+              "baseline_day": "2026-12-01",
+              "baseline_time": "2026-12-01T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-12-01T12:00:00+00:00"
+              "latest_time": "2026-12-02T12:00:00+00:00"
             },
             "30d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": 374.65,
-                  "bid_change_pct": -67.32,
-                  "bid_share_change_pp": -46.139
+                  "ask_change_pct": -60.88,
+                  "bid_change_pct": -67.66,
+                  "bid_share_change_pp": -3.291
                 },
                 "0.05": {
-                  "ask_change_pct": 10.91,
-                  "bid_change_pct": -31.05,
-                  "bid_share_change_pp": -11.1
+                  "ask_change_pct": -44.54,
+                  "bid_change_pct": -35.38,
+                  "bid_share_change_pp": 3.738
                 }
               },
-              "baseline_day": "2026-11-01",
-              "baseline_time": "2026-11-01T12:00:00+00:00",
+              "baseline_day": "2026-11-02",
+              "baseline_time": "2026-11-02T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-12-01T12:00:00+00:00"
+              "latest_time": "2026-12-02T12:00:00+00:00"
             },
             "365d": null,
             "7d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": 2522.63,
-                  "bid_change_pct": -46.17,
-                  "bid_share_change_pp": -51.167
+                  "ask_change_pct": 140.13,
+                  "bid_change_pct": 300.62,
+                  "bid_share_change_pp": 10.494
                 },
                 "0.05": {
-                  "ask_change_pct": 26.54,
-                  "bid_change_pct": -20.32,
-                  "bid_share_change_pp": -10.82
+                  "ask_change_pct": 15.45,
+                  "bid_change_pct": 60.89,
+                  "bid_share_change_pp": 8.192
                 }
               },
-              "baseline_day": "2026-11-24",
-              "baseline_time": "2026-11-24T12:00:00+00:00",
+              "baseline_day": "2026-11-25",
+              "baseline_time": "2026-11-25T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-12-01T12:00:00+00:00"
+              "latest_time": "2026-12-02T12:00:00+00:00"
             },
             "90d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": 4.37,
-                  "bid_change_pct": 92.2,
-                  "bid_share_change_pp": 14.439
+                  "ask_change_pct": -94.33,
+                  "bid_change_pct": 123.78,
+                  "bid_share_change_pp": 68.605
                 },
                 "0.05": {
-                  "ask_change_pct": -22.52,
-                  "bid_change_pct": 20.41,
-                  "bid_share_change_pp": 10.97
+                  "ask_change_pct": -71.86,
+                  "bid_change_pct": -17.9,
+                  "bid_share_change_pp": 25.982
                 }
               },
-              "baseline_day": "2026-09-02",
-              "baseline_time": "2026-09-02T12:00:00+00:00",
+              "baseline_day": "2026-09-03",
+              "baseline_time": "2026-09-03T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-12-01T12:00:00+00:00"
+              "latest_time": "2026-12-02T12:00:00+00:00"
             }
           },
           "recent_coverage": {
@@ -2981,16 +3142,16 @@
             },
             "365d": {
               "clock_tolerance_minutes": 30,
-              "coverage_pct": 40.82,
+              "coverage_pct": 41.1,
               "eligible_days": 365,
               "same_clock_12utc_complete_band_days": {
-                "0.01": 113,
-                "0.05": 113,
+                "0.01": 114,
+                "0.05": 114,
                 "0.2": 0,
                 "1.0": 0
               },
-              "same_clock_12utc_verified_days": 113,
-              "verified_days": 149
+              "same_clock_12utc_verified_days": 114,
+              "verified_days": 150
             },
             "7d": {
               "clock_tolerance_minutes": 30,
@@ -3019,83 +3180,88 @@
               "verified_days": 90
             }
           },
-          "verified_days": 150
+          "verified_days": 151
         },
         "okx_spot": {
-          "latest_day": "2026-12-01",
+          "latest_day": "2026-12-02",
           "lookback": {
             "1d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": -9.22,
-                  "bid_change_pct": -26.17,
-                  "bid_share_change_pp": -5.128
+                  "ask_change_pct": -76.77,
+                  "bid_change_pct": 262.04,
+                  "bid_share_change_pp": 48.97
                 },
                 "0.05": {
-                  "ask_change_pct": -48.99,
-                  "bid_change_pct": 80.72,
-                  "bid_share_change_pp": 30.435
+                  "ask_change_pct": 0.28,
+                  "bid_change_pct": -11.1,
+                  "bid_share_change_pp": -2.885
                 }
               },
-              "baseline_day": "2026-11-30",
-              "baseline_time": "2026-11-30T12:00:00+00:00",
+              "baseline_day": "2026-12-01",
+              "baseline_time": "2026-12-01T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-12-01T12:00:00+00:00"
+              "latest_time": "2026-12-02T12:00:00+00:00"
             },
             "30d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": -36.75,
-                  "bid_change_pct": -86.44,
-                  "bid_share_change_pp": -34.793
+                  "ask_change_pct": -92.18,
+                  "bid_change_pct": -26.59,
+                  "bid_share_change_pp": 36.369
                 },
                 "0.05": {
-                  "ask_change_pct": -42.55,
-                  "bid_change_pct": -53.9,
-                  "bid_share_change_pp": -5.056
+                  "ask_change_pct": -65.59,
+                  "bid_change_pct": -44.91,
+                  "bid_share_change_pp": 11.673
                 }
               },
-              "baseline_day": "2026-11-01",
-              "baseline_time": "2026-11-01T12:00:00+00:00",
+              "baseline_day": "2026-11-02",
+              "baseline_time": "2026-11-02T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-12-01T12:00:00+00:00"
+              "latest_time": "2026-12-02T12:00:00+00:00"
             },
             "365d": null,
             "7d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": 2650.94,
-                  "bid_change_pct": -82.03,
-                  "bid_share_change_pp": -55.882
+                  "ask_change_pct": 54.74,
+                  "bid_change_pct": 469.65,
+                  "bid_share_change_pp": 15.887
                 },
                 "0.05": {
-                  "ask_change_pct": 2.75,
-                  "bid_change_pct": -40.99,
-                  "bid_share_change_pp": -12.03
+                  "ask_change_pct": -35.12,
+                  "bid_change_pct": 8.67,
+                  "bid_share_change_pp": 12.797
+                },
+                "0.2": {
+                  "ask_change_pct": -4.23,
+                  "bid_change_pct": -1.02,
+                  "bid_share_change_pp": 0.825
                 }
               },
-              "baseline_day": "2026-11-24",
-              "baseline_time": "2026-11-24T12:00:00+00:00",
+              "baseline_day": "2026-11-25",
+              "baseline_time": "2026-11-25T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-12-01T12:00:00+00:00"
+              "latest_time": "2026-12-02T12:00:00+00:00"
             },
             "90d": {
               "bands": {
                 "0.01": {
-                  "ask_change_pct": 28.99,
-                  "bid_change_pct": -28.6,
-                  "bid_share_change_pp": -14.677
+                  "ask_change_pct": -92.82,
+                  "bid_change_pct": 290.55,
+                  "bid_share_change_pp": 74.305
                 },
                 "0.05": {
-                  "ask_change_pct": -39.8,
-                  "bid_change_pct": -11.54,
-                  "bid_share_change_pp": 9.408
+                  "ask_change_pct": -59.79,
+                  "bid_change_pct": -33.48,
+                  "bid_share_change_pp": 12.488
                 }
               },
-              "baseline_day": "2026-09-02",
-              "baseline_time": "2026-09-02T12:00:00+00:00",
+              "baseline_day": "2026-09-03",
+              "baseline_time": "2026-09-03T12:00:00+00:00",
               "clock_offset_hours": 0.0,
-              "latest_time": "2026-12-01T12:00:00+00:00"
+              "latest_time": "2026-12-02T12:00:00+00:00"
             }
           },
           "recent_coverage": {
@@ -3106,7 +3272,7 @@
               "same_clock_12utc_complete_band_days": {
                 "0.01": 30,
                 "0.05": 30,
-                "0.2": 11,
+                "0.2": 12,
                 "1.0": 0
               },
               "same_clock_12utc_verified_days": 30,
@@ -3114,16 +3280,16 @@
             },
             "365d": {
               "clock_tolerance_minutes": 30,
-              "coverage_pct": 38.36,
+              "coverage_pct": 38.63,
               "eligible_days": 365,
               "same_clock_12utc_complete_band_days": {
-                "0.01": 111,
-                "0.05": 111,
-                "0.2": 14,
+                "0.01": 112,
+                "0.05": 112,
+                "0.2": 15,
                 "1.0": 0
               },
-              "same_clock_12utc_verified_days": 111,
-              "verified_days": 140
+              "same_clock_12utc_verified_days": 112,
+              "verified_days": 141
             },
             "7d": {
               "clock_tolerance_minutes": 30,
@@ -3145,14 +3311,14 @@
               "same_clock_12utc_complete_band_days": {
                 "0.01": 90,
                 "0.05": 90,
-                "0.2": 12,
+                "0.2": 13,
                 "1.0": 0
               },
               "same_clock_12utc_verified_days": 90,
               "verified_days": 90
             }
           },
-          "verified_days": 140
+          "verified_days": 141
         }
       },
       "not_intraday_average": true,
@@ -4201,58 +4367,77 @@
     },
     "spot_cvd": {
       "coinbase_recent_repair": {
-        "checked_utc": "2026-12-03T11:27:07.945735+00:00",
+        "checked_utc": "2026-12-03T16:38:21.715250+00:00",
         "coverage_note": "ID-continuous official Coinbase BTC-USD trade-time hours, not the other venues receive-time hours",
-        "hours_recovered": 3,
-        "hours_remaining": 0,
-        "pages_scanned": 378,
-        "prior_incomplete_groups": 3,
-        "prior_missing_hours": 3,
-        "status": "complete"
+        "hours_recovered": 1,
+        "hours_remaining": 4,
+        "note": {
+          "needed_hours": 1,
+          "pages_attempted": 248,
+          "reason": "page_cap_reached_without_lower_boundary"
+        },
+        "pages_scanned": 700,
+        "prior_incomplete_groups": 5,
+        "prior_missing_hours": 5,
+        "status": "partial"
       },
       "coinbase_window_integrity": {
         "168h": {
-          "all_hours_id_continuous_verified": true,
-          "coinbase_missing_hours_count": 0,
-          "coinbase_missing_utc_hours": [],
-          "complete_hours": 168,
-          "id_continuous_proof_hours": 168,
+          "all_hours_id_continuous_verified": false,
+          "coinbase_missing_hours_count": 4,
+          "coinbase_missing_utc_hours": [
+            "2026-12-03T13:00:00Z",
+            "2026-12-03T12:00:00Z",
+            "2026-12-03T11:00:00Z",
+            "2026-12-03T10:00:00Z"
+          ],
+          "complete_hours": 164,
+          "id_continuous_proof_hours": 164,
           "legacy_without_id_proof_count": 0,
           "required_hours": 168
         },
         "24h": {
-          "all_hours_id_continuous_verified": true,
-          "coinbase_missing_hours_count": 0,
-          "coinbase_missing_utc_hours": [],
-          "complete_hours": 24,
-          "id_continuous_proof_hours": 24,
+          "all_hours_id_continuous_verified": false,
+          "coinbase_missing_hours_count": 4,
+          "coinbase_missing_utc_hours": [
+            "2026-12-03T13:00:00Z",
+            "2026-12-03T12:00:00Z",
+            "2026-12-03T11:00:00Z",
+            "2026-12-03T10:00:00Z"
+          ],
+          "complete_hours": 20,
+          "id_continuous_proof_hours": 20,
           "legacy_without_id_proof_count": 0,
           "required_hours": 24
         },
         "720h": {
           "all_hours_id_continuous_verified": false,
-          "coinbase_missing_hours_count": 0,
-          "coinbase_missing_utc_hours": [],
-          "complete_hours": 720,
-          "id_continuous_proof_hours": 660,
+          "coinbase_missing_hours_count": 4,
+          "coinbase_missing_utc_hours": [
+            "2026-12-03T13:00:00Z",
+            "2026-12-03T12:00:00Z",
+            "2026-12-03T11:00:00Z",
+            "2026-12-03T10:00:00Z"
+          ],
+          "complete_hours": 716,
+          "id_continuous_proof_hours": 656,
           "legacy_without_id_proof_count": 60,
           "required_hours": 720
         }
       },
-      "last_complete_hour": "2026-12-03T09:00:00Z",
+      "last_complete_hour": "2026-12-03T14:00:00Z",
       "scope": "executed spot-taker flow on observed venues only; NOT global BTC volume",
       "time_basis_note": "Coinbase official REST is grouped by exchange trade timestamp; CryptoHFTData's other spot venues are grouped by received UTC hour. Do not assume exact per-hour execution-timestamp equivalence. Kraken official recovered hours also use trade-time.  Binance fallback uses official closed SPOT kline exchange-trade-time hours; CryptoHFTData's other bars use receive time. Do not imply exact exchange-time-aligned per-hour CVD across providers.",
       "windows": {
         "168h": {
           "complete": false,
           "complete_venue_subset": {
-            "available": false,
-            "net_usd_approx": null,
-            "not_all_venues": false,
-            "venue_count": 6,
+            "available": true,
+            "net_usd_approx": 115580764.89,
+            "not_all_venues": true,
+            "venue_count": 5,
             "venues": [
               "binance",
-              "coinbase",
               "okx",
               "bybit",
               "kraken",
@@ -4260,11 +4445,11 @@
             ]
           },
           "fixed_five_ex_coinbase": {
-            "complete": false,
+            "complete": true,
             "kraken_hour_basis_mixed": false,
             "kraken_hour_basis_note": "CryptoHFTData received-time UTC hours",
             "kraken_official_rest_hours": 0,
-            "net_usd_approx": null,
+            "net_usd_approx": 115580764.89,
             "scope": "fixed selected five spot venues; does not include Coinbase",
             "venues": [
               "binance",
@@ -4279,37 +4464,37 @@
             "binance": {
               "complete": true,
               "hours": 168,
-              "net_usd_approx": 148135227.42,
+              "net_usd_approx": 166352752.68,
               "required": 168
             },
             "bitget": {
               "complete": true,
               "hours": 168,
-              "net_usd_approx": 12825354.04,
+              "net_usd_approx": 33503696.92,
               "required": 168
             },
             "bybit": {
               "complete": true,
               "hours": 168,
-              "net_usd_approx": 57935367.68,
+              "net_usd_approx": 55796407.68,
               "required": 168
             },
             "coinbase": {
-              "complete": true,
-              "hours": 168,
-              "net_usd_approx": -102017803.16,
+              "complete": false,
+              "hours": 164,
+              "net_usd_approx": null,
               "required": 168
             },
             "kraken": {
               "complete": true,
               "hours": 168,
-              "net_usd_approx": -171564146.31,
+              "net_usd_approx": -136288809.28,
               "required": 168
             },
             "okx": {
               "complete": true,
               "hours": 168,
-              "net_usd_approx": -1528869.07,
+              "net_usd_approx": -3783283.11,
               "required": 168
             }
           }
@@ -4317,8 +4502,8 @@
         "1h": {
           "complete": false,
           "complete_venue_subset": {
-            "available": false,
-            "net_usd_approx": null,
+            "available": true,
+            "net_usd_approx": 47410601.5,
             "not_all_venues": false,
             "venue_count": 6,
             "venues": [
@@ -4331,11 +4516,11 @@
             ]
           },
           "fixed_five_ex_coinbase": {
-            "complete": false,
+            "complete": true,
             "kraken_hour_basis_mixed": false,
             "kraken_hour_basis_note": "CryptoHFTData received-time UTC hours",
             "kraken_official_rest_hours": 0,
-            "net_usd_approx": null,
+            "net_usd_approx": 62646005.25,
             "scope": "fixed selected five spot venues; does not include Coinbase",
             "venues": [
               "binance",
@@ -4350,37 +4535,37 @@
             "binance": {
               "complete": true,
               "hours": 1,
-              "net_usd_approx": -158765120.52,
+              "net_usd_approx": 41621522.25,
               "required": 1
             },
             "bitget": {
               "complete": true,
               "hours": 1,
-              "net_usd_approx": -14782439.68,
+              "net_usd_approx": 6202730.45,
               "required": 1
             },
             "bybit": {
               "complete": true,
               "hours": 1,
-              "net_usd_approx": -5245241.93,
+              "net_usd_approx": 4630529.07,
               "required": 1
             },
             "coinbase": {
               "complete": true,
               "hours": 1,
-              "net_usd_approx": -57992378.34,
+              "net_usd_approx": -15235403.75,
               "required": 1
             },
             "kraken": {
               "complete": true,
               "hours": 1,
-              "net_usd_approx": -26374508.92,
+              "net_usd_approx": 9703141.78,
               "required": 1
             },
             "okx": {
               "complete": true,
               "hours": 1,
-              "net_usd_approx": -48983311.75,
+              "net_usd_approx": 488081.7,
               "required": 1
             }
           }
@@ -4388,13 +4573,12 @@
         "24h": {
           "complete": false,
           "complete_venue_subset": {
-            "available": false,
-            "net_usd_approx": null,
-            "not_all_venues": false,
-            "venue_count": 6,
+            "available": true,
+            "net_usd_approx": -148469441.99,
+            "not_all_venues": true,
+            "venue_count": 5,
             "venues": [
               "binance",
-              "coinbase",
               "okx",
               "bybit",
               "kraken",
@@ -4402,11 +4586,11 @@
             ]
           },
           "fixed_five_ex_coinbase": {
-            "complete": false,
+            "complete": true,
             "kraken_hour_basis_mixed": false,
             "kraken_hour_basis_note": "CryptoHFTData received-time UTC hours",
             "kraken_official_rest_hours": 0,
-            "net_usd_approx": null,
+            "net_usd_approx": -148469441.99,
             "scope": "fixed selected five spot venues; does not include Coinbase",
             "venues": [
               "binance",
@@ -4421,37 +4605,37 @@
             "binance": {
               "complete": true,
               "hours": 24,
-              "net_usd_approx": -31432345.41,
+              "net_usd_approx": -72873197.94,
               "required": 24
             },
             "bitget": {
               "complete": true,
               "hours": 24,
-              "net_usd_approx": -7599053.14,
+              "net_usd_approx": 15294517.12,
               "required": 24
             },
             "bybit": {
               "complete": true,
               "hours": 24,
-              "net_usd_approx": 35394243.24,
+              "net_usd_approx": 28629284.52,
               "required": 24
             },
             "coinbase": {
-              "complete": true,
-              "hours": 24,
-              "net_usd_approx": -3876013.87,
+              "complete": false,
+              "hours": 20,
+              "net_usd_approx": null,
               "required": 24
             },
             "kraken": {
               "complete": true,
               "hours": 24,
-              "net_usd_approx": -91382127.94,
+              "net_usd_approx": -56595484.44,
               "required": 24
             },
             "okx": {
               "complete": true,
               "hours": 24,
-              "net_usd_approx": -52382063.5,
+              "net_usd_approx": -62924561.25,
               "required": 24
             }
           }
@@ -4459,13 +4643,12 @@
         "720h": {
           "complete": false,
           "complete_venue_subset": {
-            "available": false,
-            "net_usd_approx": null,
-            "not_all_venues": false,
-            "venue_count": 6,
+            "available": true,
+            "net_usd_approx": -872169.1,
+            "not_all_venues": true,
+            "venue_count": 5,
             "venues": [
               "binance",
-              "coinbase",
               "okx",
               "bybit",
               "kraken",
@@ -4473,11 +4656,11 @@
             ]
           },
           "fixed_five_ex_coinbase": {
-            "complete": false,
+            "complete": true,
             "kraken_hour_basis_mixed": true,
             "kraken_hour_basis_note": "Kraken REST recovered UTC hours use exchange trade time; CryptoHFTData files use collector receive time",
             "kraken_official_rest_hours": 141,
-            "net_usd_approx": null,
+            "net_usd_approx": -872169.1,
             "scope": "fixed selected five spot venues; does not include Coinbase",
             "venues": [
               "binance",
@@ -4492,37 +4675,37 @@
             "binance": {
               "complete": true,
               "hours": 720,
-              "net_usd_approx": -153992391.88,
+              "net_usd_approx": -187367958.63,
               "required": 720
             },
             "bitget": {
               "complete": true,
               "hours": 720,
-              "net_usd_approx": 344582241.67,
+              "net_usd_approx": 365566265.33,
               "required": 720
             },
             "bybit": {
               "complete": true,
               "hours": 720,
-              "net_usd_approx": 280801771.02,
+              "net_usd_approx": 253093407.44,
               "required": 720
             },
             "coinbase": {
-              "complete": true,
-              "hours": 720,
-              "net_usd_approx": -1454301341.69,
+              "complete": false,
+              "hours": 716,
+              "net_usd_approx": null,
               "required": 720
             },
             "kraken": {
               "complete": true,
               "hours": 720,
-              "net_usd_approx": -560342438.76,
+              "net_usd_approx": -522890206.74,
               "required": 720
             },
             "okx": {
               "complete": true,
               "hours": 720,
-              "net_usd_approx": 125450063.26,
+              "net_usd_approx": 90726323.5,
               "required": 720
             }
           }
