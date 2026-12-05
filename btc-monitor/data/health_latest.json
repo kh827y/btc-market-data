@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_utc": "2026-12-05T15:58:01.850513+00:00",
+  "checked_utc": "2026-12-05T17:03:02.729351+00:00",
   "dry_run": false,
   "status": "degraded",
   "sources_checked": 14,
@@ -8,7 +8,8 @@
   "workflow_api_reachable": true,
   "workflow_api_errors": [],
   "unavailable_or_stale": [
-    "spot_cvd"
+    "spot_cvd",
+    "macro_etf"
   ],
   "degraded_input_quality_no_duplicate_recovery": [
     "onchain_market",
@@ -19,9 +20,11 @@
     "bybit_depth"
   ],
   "auto_recovery": {
-    "dispatched": [],
-    "pending_or_blocked": [
+    "dispatched": [
       "spot_cvd"
+    ],
+    "pending_or_blocked": [
+      "macro_etf"
     ],
     "max_dispatch_per_check": 2,
     "max_dispatch_per_source_24h": 3
@@ -35,18 +38,18 @@
       "source_path": "btc-price/data/latest.json",
       "repair_enabled": true,
       "coverage_gaps": [],
-      "generated_utc": "2026-12-05T14:36:09.789792+00:00",
-      "file_age_h": 1.364,
+      "generated_utc": "2026-12-05T17:01:55.074284+00:00",
+      "file_age_h": 0.019,
       "closed_day_utc": "2026-12-04",
       "closed_week_utc": "2026-11-23",
       "closed_candles_valid": true,
       "utc_candle_date_status": "current",
-      "live_quote_age_h": 1.364,
+      "live_quote_age_h": 0.019,
       "workflow_latest": {
         "status": "completed",
         "conclusion": "success",
-        "run_id": 47494827306,
-        "created_at": "2026-12-05T07:35:34Z",
+        "run_id": 47545401871,
+        "created_at": "2026-12-05T17:01:41Z",
         "skipped_or_cancelled_ignored": 0
       },
       "recovery": {
@@ -67,9 +70,9 @@
         "five_venue_cvd_720h_incomplete"
       ],
       "generated_utc": "2026-12-05T12:05:56.843973+00:00",
-      "file_age_h": 3.868,
+      "file_age_h": 4.952,
       "last_complete_hour": "2026-12-05T10:00:00Z",
-      "observation_age_h": 4.967,
+      "observation_age_h": 6.051,
       "workflow_latest": {
         "status": "completed",
         "conclusion": "success",
@@ -78,8 +81,10 @@
         "skipped_or_cancelled_ignored": 0
       },
       "recovery": {
-        "action": "exhausted",
-        "reason": "max_three_dispatches_in_24h"
+        "action": "dispatched",
+        "workflow": "btc-spot-cvd.yml",
+        "at_utc": "2026-12-05T17:03:02.729351+00:00",
+        "reason": "no_new_verified_taker_hour"
       }
     },
     "derivatives": {
@@ -90,9 +95,9 @@
       "source_path": "btc-derivatives/data/latest.json",
       "repair_enabled": true,
       "coverage_gaps": [],
-      "generated_utc": "2026-12-05T14:36:12.389232+00:00",
-      "file_age_h": 1.364,
-      "oi_observation_age_h": 1.967,
+      "generated_utc": "2026-12-05T17:02:17.391227+00:00",
+      "file_age_h": 0.013,
+      "oi_observation_age_h": 1.051,
       "workflow_latest": {
         "status": "completed",
         "conclusion": "success",
@@ -113,9 +118,9 @@
       "source_path": "btc-options/data/latest.json",
       "repair_enabled": true,
       "coverage_gaps": [],
-      "generated_utc": "2026-12-05T14:36:17.988513+00:00",
-      "file_age_h": 1.362,
-      "deribit_surface_age_h": 1.362,
+      "generated_utc": "2026-12-05T17:02:28.219287+00:00",
+      "file_age_h": 0.01,
+      "deribit_surface_age_h": 0.01,
       "workflow_latest": {
         "status": "completed",
         "conclusion": "success",
@@ -129,9 +134,9 @@
       }
     },
     "macro_etf": {
-      "status": "healthy",
-      "reason": null,
-      "needs_recovery": false,
+      "status": "stale_file",
+      "reason": "collector_not_publishing",
+      "needs_recovery": true,
       "workflow": "btc-macro-etf.yml",
       "source_path": "btc-macro/data/latest.json",
       "repair_enabled": true,
@@ -139,17 +144,18 @@
         "partial_macro_source"
       ],
       "generated_utc": "2026-12-05T12:11:07.259876+00:00",
-      "file_age_h": 3.782,
+      "file_age_h": 4.865,
       "workflow_latest": {
-        "status": "completed",
+        "status": "in_progress",
         "conclusion": "success",
-        "run_id": 47518273047,
-        "created_at": "2026-12-05T12:11:00Z",
-        "skipped_or_cancelled_ignored": 8
+        "run_id": 47545440670,
+        "created_at": "2026-12-05T17:02:04Z",
+        "skipped_or_cancelled_ignored": 7
       },
       "recovery": {
-        "action": "none",
-        "reason": "verified_current_observation"
+        "action": "waiting_existing_run",
+        "run_id": 47545440670,
+        "reason": "avoid_duplicate_dispatch"
       }
     },
     "live_depth": {
@@ -160,8 +166,8 @@
       "source_path": "btc-liquidity/data/latest.json",
       "repair_enabled": true,
       "coverage_gaps": [],
-      "generated_utc": "2026-12-05T14:36:36.635845+00:00",
-      "file_age_h": 1.357,
+      "generated_utc": "2026-12-05T17:02:37.005321+00:00",
+      "file_age_h": 0.007,
       "market_health": {
         "binance_spot": "verified",
         "bybit_spot": "verified",
@@ -209,7 +215,7 @@
         "realized_price:missing_or_vendor_delay"
       ],
       "generated_utc": "2026-12-05T14:42:31.946941+00:00",
-      "file_age_h": 1.258,
+      "file_age_h": 2.342,
       "delayed_important_metrics": [
         "mvrv",
         "mvrv_zscore",
@@ -238,7 +244,7 @@
       "repair_enabled": true,
       "coverage_gaps": [],
       "generated_utc": "2026-12-05T15:35:06.602431+00:00",
-      "file_age_h": 0.382,
+      "file_age_h": 1.466,
       "delayed_important_metrics": [],
       "last_closed_day_utc": "2026-12-04",
       "workflow_latest": {
@@ -262,7 +268,7 @@
       "repair_enabled": true,
       "coverage_gaps": [],
       "generated_utc": "2026-12-05T15:53:28.462430+00:00",
-      "file_age_h": 0.076,
+      "file_age_h": 1.16,
       "delayed_important_metrics": [],
       "workflow_latest": {
         "status": "completed",
@@ -285,7 +291,7 @@
       "repair_enabled": true,
       "coverage_gaps": [],
       "generated_utc": "2026-12-05T15:56:50.318172+00:00",
-      "file_age_h": 0.02,
+      "file_age_h": 1.103,
       "workflow_latest": {
         "status": "completed",
         "conclusion": "success",
@@ -313,7 +319,7 @@
         "market_onchain:sth_sopr: 7 days"
       ],
       "generated_utc": "2026-12-05T15:57:35.250615+00:00",
-      "file_age_h": 0.007,
+      "file_age_h": 1.091,
       "workflow_latest": {
         "status": "completed",
         "conclusion": "success",
@@ -337,9 +343,9 @@
         "20_historical_source_errors"
       ],
       "generated_utc": "2026-12-05T10:56:08.755654+00:00",
-      "file_age_h": 5.031,
+      "file_age_h": 6.115,
       "snapshot_date": "2026-12-04",
-      "snapshot_age_h": 39.967,
+      "snapshot_age_h": 41.051,
       "workflow_latest": {
         "status": "completed",
         "conclusion": "success",
@@ -361,9 +367,9 @@
       "repair_enabled": false,
       "coverage_gaps": [],
       "generated_utc": "2026-12-05T14:35:56.518839+00:00",
-      "file_age_h": 1.368,
+      "file_age_h": 2.452,
       "snapshot_date": "2026-12-04",
-      "snapshot_age_h": 39.967,
+      "snapshot_age_h": 41.051,
       "workflow_latest": {
         "status": "completed",
         "conclusion": "success",
@@ -407,8 +413,8 @@
         "critical_metric:macro.treasury_yields:unverified:",
         "critical_family_not_fresh:spot_cvd"
       ],
-      "generated_utc": "2026-12-05T15:57:50.116728+00:00",
-      "file_age_h": 0.003,
+      "generated_utc": "2026-12-05T17:02:47.224118+00:00",
+      "file_age_h": 0.004,
       "critical_metric_issues": [
         "spot_cvd.original_five.1h:stale:parent_source_not_fresh",
         "spot_cvd.original_five.24h:stale:parent_source_not_fresh",
@@ -423,9 +429,9 @@
       "workflow_latest": {
         "status": "completed",
         "conclusion": "success",
-        "run_id": 47539194094,
-        "created_at": "2026-12-05T15:57:43Z",
-        "skipped_or_cancelled_ignored": 1
+        "run_id": 47545440663,
+        "created_at": "2026-12-05T17:02:04Z",
+        "skipped_or_cancelled_ignored": 0
       },
       "recovery": {
         "action": "none",
