@@ -1,16 +1,18 @@
 {
-  "as_of_utc": "2026-12-09T02:49:54.215366+00:00",
+  "as_of_utc": "2026-12-09T04:22:21.100730+00:00",
   "audit": {
     "WARNING": "Bridge generation success DOES NOT imply source freshness or all-market coverage",
     "coverage_gaps": [
-      "macro_etf:unavailable_or_stale",
+      "macro_etf:partial_source",
+      "macro_etf:fed_rates_unavailable",
+      "macro_etf:treasury_yields_unavailable",
+      "macro_etf:usd_broad_index_unavailable",
       "spot_cvd:168h_five_venue_incomplete",
       "spot_cvd:720h_five_venue_incomplete",
       "onchain:missing_or_delayed_metrics=9",
       "live_depth:1.0pct_complete=7/11_selected_markets",
-      "metric_quality:macro.fed_rates:stale:parent_source_not_fresh",
-      "metric_quality:macro.treasury_yields:stale:parent_source_not_fresh",
-      "metric_quality:macro.spot_etf_flow:stale:parent_source_not_fresh"
+      "metric_quality:macro.fed_rates:unverified:",
+      "metric_quality:macro.treasury_yields:unverified:"
     ],
     "family_readiness": {
       "current_all_11_orderbooks_complete_1pct": false,
@@ -25,9 +27,9 @@
       "current_spot_orderbook": true,
       "current_spot_orderbook_venues": 6,
       "holder_behavior": true,
-      "macro_exact_ice_dxy": false,
+      "macro_exact_ice_dxy": true,
       "macro_fed_rates": false,
-      "macro_liquidity": false,
+      "macro_liquidity": true,
       "macro_treasury_yields": false,
       "macro_usd_broad_not_dxy": false,
       "onchain_independent_cost_basis": true,
@@ -47,191 +49,29 @@
       "spot_cvd_720h_complete": false,
       "spot_cvd_720h_fixed_five_ex_coinbase": true,
       "spot_execution": true,
-      "us_spot_btc_etf_flows": false
+      "us_spot_btc_etf_flows": true
     },
-    "fresh": 8,
-    "issues": [
-      "macro_etf:stale"
-    ],
+    "fresh": 9,
+    "issues": [],
     "sources_parsed": 9,
     "sources_total": 9
   },
   "collector_watchdog": {
-    "age_h": 0.35,
-    "auto_recovery": {
-      "dispatched": [],
-      "max_dispatch_per_check": 2,
-      "max_dispatch_per_source_24h": 3,
-      "pending_or_blocked": [
-        "macro_etf"
-      ]
-    },
-    "caveat": "This feed is not proof that the scheduled ChatGPT run actually read it",
-    "checked_utc": "2026-12-09T02:29:03.180344+00:00",
-    "sources": {
-      "bybit_depth": {
-        "coverage_gaps": [],
-        "file_age_h": 0.502,
-        "reason": null,
-        "recovery": "none",
-        "status": "healthy",
-        "workflow_api_error": null
-      },
-      "derivatives": {
-        "coverage_gaps": [],
-        "file_age_h": 0.012,
-        "reason": null,
-        "recovery": "none",
-        "status": "healthy",
-        "workflow_api_error": null
-      },
-      "hft_depth": {
-        "coverage_gaps": [
-          "6_historical_source_errors"
-        ],
-        "file_age_h": 5.826,
-        "reason": null,
-        "recovery": "none",
-        "status": "healthy",
-        "workflow_api_error": null
-      },
-      "live_depth": {
-        "coverage_gaps": [],
-        "file_age_h": 0.494,
-        "reason": null,
-        "recovery": "none",
-        "status": "healthy",
-        "workflow_api_error": null
-      },
-      "macro_etf": {
-        "coverage_gaps": [
-          "partial_macro_source"
-        ],
-        "file_age_h": 30.174,
-        "reason": "collector_not_publishing",
-        "recovery": "waiting_existing_run",
-        "status": "stale_file",
-        "workflow_api_error": null
-      },
-      "monitor_bridge": {
-        "coverage_gaps": [
-          "macro_etf:unavailable_or_stale",
-          "spot_cvd:168h_five_venue_incomplete",
-          "spot_cvd:720h_five_venue_incomplete",
-          "onchain:missing_or_delayed_metrics=9",
-          "live_depth:1.0pct_complete=7/11_selected_markets",
-          "metric_quality:macro.fed_rates:stale:parent_source_not_fresh",
-          "metric_quality:macro.treasury_yields:stale:parent_source_not_fresh",
-          "metric_quality:macro.spot_etf_flow:stale:parent_source_not_fresh",
-          "critical_metric:macro.fed_rates:stale:parent_source_not_fresh",
-          "critical_metric:macro.treasury_yields:stale:parent_source_not_fresh",
-          "critical_metric:macro.spot_etf_flow:stale:parent_source_not_fresh",
-          "critical_family_not_fresh:macro_etf"
-        ],
-        "file_age_h": 0.005,
-        "reason": "underlying_source_or_metric_unusable",
-        "recovery": "none",
-        "status": "degraded_critical_inputs",
-        "workflow_api_error": null
-      },
-      "onchain": {
-        "coverage_gaps": [
-          "market_onchain:lth_sopr: 7 days",
-          "market_onchain:mvrv: 7 days",
-          "market_onchain:mvrv_zscore: 7 days",
-          "market_onchain:nupl: 7 days",
-          "market_onchain:sth_sopr: 7 days"
-        ],
-        "file_age_h": 7.342,
-        "reason": null,
-        "recovery": "none",
-        "status": "healthy",
-        "workflow_api_error": null
-      },
-      "onchain_bitview": {
-        "coverage_gaps": [],
-        "file_age_h": 8.154,
-        "reason": null,
-        "recovery": "none",
-        "status": "healthy",
-        "workflow_api_error": null
-      },
-      "onchain_market": {
-        "coverage_gaps": [
-          "mvrv:missing_or_vendor_delay",
-          "mvrv_zscore:missing_or_vendor_delay",
-          "nupl:missing_or_vendor_delay",
-          "sth_sopr:missing_or_vendor_delay",
-          "lth_sopr:missing_or_vendor_delay",
-          "sth_realized_price:missing_or_vendor_delay",
-          "lth_realized_price:missing_or_vendor_delay",
-          "realized_price:missing_or_vendor_delay"
-        ],
-        "file_age_h": 9.297,
-        "reason": "important_onchain_metrics_publication_lag",
-        "recovery": "none",
-        "status": "degraded_vendor_observations",
-        "workflow_api_error": null
-      },
-      "onchain_whale": {
-        "coverage_gaps": [],
-        "file_age_h": 7.518,
-        "reason": null,
-        "recovery": "none",
-        "status": "healthy",
-        "workflow_api_error": null
-      },
-      "onchain_whale_alerts": {
-        "coverage_gaps": [],
-        "file_age_h": 7.371,
-        "reason": null,
-        "recovery": "none",
-        "status": "healthy",
-        "workflow_api_error": null
-      },
-      "options": {
-        "coverage_gaps": [],
-        "file_age_h": 0.009,
-        "reason": null,
-        "recovery": "none",
-        "status": "healthy",
-        "workflow_api_error": null
-      },
-      "price_technical": {
-        "coverage_gaps": [],
-        "file_age_h": 0.018,
-        "reason": null,
-        "recovery": "none",
-        "status": "healthy",
-        "workflow_api_error": null
-      },
-      "spot_cvd": {
-        "coverage_gaps": [
-          "five_venue_cvd_168h_incomplete",
-          "five_venue_cvd_720h_incomplete"
-        ],
-        "file_age_h": 0.481,
-        "reason": null,
-        "recovery": "none",
-        "status": "healthy",
-        "workflow_api_error": null
-      }
-    },
-    "status": "degraded",
-    "unavailable_or_stale": [
-      "macro_etf"
-    ],
-    "workflow_api_reachable": true
+    "age_h": 1.54,
+    "checked_utc": "2026-12-09T02:50:07.394402+00:00",
+    "reason": "independent_watchdog_stopped",
+    "status": "stale",
+    "workflow_api_reachable": false
   },
   "feed_contract": "Source-level UTC quality bridge; not a standalone reversal signal",
   "feeds": {
     "bybit_depth": {
-      "age_h": 0.85,
+      "age_h": 2.39,
       "collector_health": "ok",
       "family": "orderbook",
       "generated_at": "2026-12-09T01:58:57.574169+00:00",
       "max_age_h": 36.0,
-      "measurement_age_h": 26.83,
+      "measurement_age_h": 28.37,
       "measurement_at": "2026-12-08T00:00:00+00:00",
       "source": "https://github.com/kh827y/btc-market-data/blob/main/btc-liquidity/data/bybit_independent_latest.json",
       "source_errors": 0,
@@ -241,7 +81,7 @@
       "status": "fresh"
     },
     "derivatives": {
-      "age_h": 0.36,
+      "age_h": 1.9,
       "collector_health": "ok",
       "family": "positioning",
       "generated_at": "2026-12-09T02:28:19.416242+00:00",
@@ -256,12 +96,12 @@
       "status": "fresh"
     },
     "hft_depth": {
-      "age_h": 6.17,
+      "age_h": 7.71,
       "collector_health": "errors_present",
       "family": "orderbook",
       "generated_at": "2026-12-08T20:39:29.269372+00:00",
       "max_age_h": 36.0,
-      "measurement_age_h": 38.83,
+      "measurement_age_h": 40.37,
       "measurement_at": "2026-12-07T12:00:00+00:00",
       "source": "https://github.com/kh827y/btc-market-data/blob/main/btc-liquidity/data/hft_latest.json",
       "source_errors": 6,
@@ -271,13 +111,13 @@
       "status": "fresh"
     },
     "live_depth": {
-      "age_h": 0.84,
+      "age_h": 0.0,
       "collector_health": "ok",
       "family": "orderbook",
-      "generated_at": "2026-12-09T01:59:25.946923+00:00",
+      "generated_at": "2026-12-09T04:22:13.155881+00:00",
       "max_age_h": 2.5,
-      "measurement_age_h": 0.84,
-      "measurement_at": "2026-12-09T01:59:25.946923+00:00",
+      "measurement_age_h": 0.0,
+      "measurement_at": "2026-12-09T04:22:13.155881+00:00",
       "source": "https://github.com/kh827y/btc-market-data/blob/main/btc-liquidity/data/latest.json",
       "source_errors": 0,
       "source_status": "ok",
@@ -286,10 +126,10 @@
       "status": "fresh"
     },
     "macro_etf": {
-      "age_h": 30.52,
+      "age_h": 1.53,
       "collector_health": "partial",
       "family": "macro_liquidity",
-      "generated_at": "2026-12-07T20:18:38.021242+00:00",
+      "generated_at": "2026-12-09T02:50:28.519973+00:00",
       "max_age_h": 26.0,
       "measurement_age_h": null,
       "measurement_at": null,
@@ -298,10 +138,10 @@
       "source_status": "partial",
       "spot_quote_age_h": null,
       "spot_quote_status": null,
-      "status": "stale"
+      "status": "fresh"
     },
     "onchain": {
-      "age_h": 7.69,
+      "age_h": 9.23,
       "collector_health": "ok",
       "family": "holder_behavior",
       "generated_at": "2026-12-08T19:08:31.713572+00:00",
@@ -316,7 +156,7 @@
       "status": "fresh"
     },
     "options": {
-      "age_h": 0.36,
+      "age_h": 1.9,
       "collector_health": "errors_present",
       "family": "options",
       "generated_at": "2026-12-09T02:28:30.116575+00:00",
@@ -331,28 +171,28 @@
       "status": "fresh"
     },
     "price_technical": {
-      "age_h": 0.37,
+      "age_h": 0.0,
       "collector_health": "ok",
       "family": "price_trend",
-      "generated_at": "2026-12-09T02:27:59.074580+00:00",
+      "generated_at": "2026-12-09T04:22:11.006860+00:00",
       "max_age_h": 26.0,
-      "measurement_age_h": 2.83,
+      "measurement_age_h": 4.37,
       "measurement_at": "2026-12-09T00:00:00+00:00",
       "source": "https://github.com/kh827y/btc-market-data/blob/main/btc-price/data/latest.json",
       "source_errors": 0,
       "source_status": "ok",
-      "spot_quote_age_h": 0.37,
+      "spot_quote_age_h": 0.0,
       "spot_quote_status": "fresh",
       "status": "fresh"
     },
     "spot_cvd": {
-      "age_h": 0.83,
+      "age_h": 0.03,
       "collector_health": "errors_present",
       "family": "spot_execution",
-      "generated_at": "2026-12-09T02:00:13.357760+00:00",
+      "generated_at": "2026-12-09T04:20:31.694613+00:00",
       "max_age_h": 2.5,
-      "measurement_age_h": 1.83,
-      "measurement_at": "2026-12-09T01:00:00+00:00",
+      "measurement_age_h": 1.37,
+      "measurement_at": "2026-12-09T03:00:00+00:00",
       "source": "https://github.com/kh827y/btc-market-data/blob/main/btc-spot-cvd/data/latest.json",
       "source_errors": 1,
       "source_status": null,
@@ -362,7 +202,7 @@
     }
   },
   "metric_quality": {
-    "checked_utc": "2026-12-09T02:49:54.215366+00:00",
+    "checked_utc": "2026-12-09T04:22:21.100730+00:00",
     "checks": {
       "bybit_depth.bybit_independent_linear.1095d.0.01": {
         "comparison_key": "historical_book|bybit_depth|bybit_independent_linear|1095d|0.01",
@@ -1119,7 +959,7 @@
       },
       "live_depth.binance_spot": {
         "comparison_key": null,
-        "observed_at": "2026-12-09T01:59:26.883208Z",
+        "observed_at": "2026-12-09T04:22:14.092167Z",
         "required_for_family": true,
         "scope": "own book with >=1 complete both-sided price band",
         "source": "live_depth",
@@ -1128,7 +968,7 @@
       },
       "live_depth.binance_spot.0.01": {
         "comparison_key": "live_book|binance_spot|spot|0.01",
-        "observed_at": "2026-12-09T01:59:26.883208Z",
+        "observed_at": "2026-12-09T04:22:14.092167Z",
         "scope": "spot BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1136,7 +976,7 @@
       },
       "live_depth.binance_spot.0.05": {
         "comparison_key": "live_book|binance_spot|spot|0.05",
-        "observed_at": "2026-12-09T01:59:26.883208Z",
+        "observed_at": "2026-12-09T04:22:14.092167Z",
         "scope": "spot BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1144,7 +984,7 @@
       },
       "live_depth.binance_spot.0.2": {
         "comparison_key": "live_book|binance_spot|spot|0.2",
-        "observed_at": "2026-12-09T01:59:26.883208Z",
+        "observed_at": "2026-12-09T04:22:14.092167Z",
         "scope": "spot BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1152,7 +992,7 @@
       },
       "live_depth.binance_spot.1.0": {
         "comparison_key": "live_book|binance_spot|spot|1.0",
-        "observed_at": "2026-12-09T01:59:26.883208Z",
+        "observed_at": "2026-12-09T04:22:14.092167Z",
         "scope": "spot BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1160,7 +1000,7 @@
       },
       "live_depth.binance_usdm_perp": {
         "comparison_key": null,
-        "observed_at": "2026-12-09T01:59:28.729829Z",
+        "observed_at": "2026-12-09T04:22:16.791998Z",
         "required_for_family": true,
         "scope": "own book with >=1 complete both-sided price band",
         "source": "live_depth",
@@ -1169,7 +1009,7 @@
       },
       "live_depth.binance_usdm_perp.0.01": {
         "comparison_key": "live_book|binance_usdm_perp|perpetual|0.01",
-        "observed_at": "2026-12-09T01:59:28.466000+00:00",
+        "observed_at": "2026-12-09T04:22:16.505000+00:00",
         "scope": "perpetual BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1177,7 +1017,7 @@
       },
       "live_depth.binance_usdm_perp.0.05": {
         "comparison_key": "live_book|binance_usdm_perp|perpetual|0.05",
-        "observed_at": "2026-12-09T01:59:28.466000+00:00",
+        "observed_at": "2026-12-09T04:22:16.505000+00:00",
         "scope": "perpetual BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1185,7 +1025,7 @@
       },
       "live_depth.binance_usdm_perp.0.2": {
         "comparison_key": "live_book|binance_usdm_perp|perpetual|0.2",
-        "observed_at": "2026-12-09T01:59:28.466000+00:00",
+        "observed_at": "2026-12-09T04:22:16.505000+00:00",
         "scope": "perpetual BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1193,7 +1033,7 @@
       },
       "live_depth.binance_usdm_perp.1.0": {
         "comparison_key": "live_book|binance_usdm_perp|perpetual|1.0",
-        "observed_at": "2026-12-09T01:59:28.466000+00:00",
+        "observed_at": "2026-12-09T04:22:16.505000+00:00",
         "scope": "perpetual BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "incomplete",
@@ -1201,7 +1041,7 @@
       },
       "live_depth.bitget_spot": {
         "comparison_key": null,
-        "observed_at": "2026-12-09T01:59:30.373715Z",
+        "observed_at": "2026-12-09T04:22:18.568260Z",
         "required_for_family": true,
         "scope": "own book with >=1 complete both-sided price band",
         "source": "live_depth",
@@ -1210,7 +1050,7 @@
       },
       "live_depth.bitget_spot.0.01": {
         "comparison_key": "live_book|bitget_spot|spot|0.01",
-        "observed_at": "2026-12-09T01:59:30.317000+00:00",
+        "observed_at": "2026-12-09T04:22:18.512000+00:00",
         "scope": "spot BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1218,7 +1058,7 @@
       },
       "live_depth.bitget_spot.0.05": {
         "comparison_key": "live_book|bitget_spot|spot|0.05",
-        "observed_at": "2026-12-09T01:59:30.317000+00:00",
+        "observed_at": "2026-12-09T04:22:18.512000+00:00",
         "scope": "spot BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1226,7 +1066,7 @@
       },
       "live_depth.bitget_spot.0.2": {
         "comparison_key": "live_book|bitget_spot|spot|0.2",
-        "observed_at": "2026-12-09T01:59:30.317000+00:00",
+        "observed_at": "2026-12-09T04:22:18.512000+00:00",
         "scope": "spot BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1234,7 +1074,7 @@
       },
       "live_depth.bitget_spot.1.0": {
         "comparison_key": "live_book|bitget_spot|spot|1.0",
-        "observed_at": "2026-12-09T01:59:30.317000+00:00",
+        "observed_at": "2026-12-09T04:22:18.512000+00:00",
         "scope": "spot BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1242,7 +1082,7 @@
       },
       "live_depth.bitget_usdt_perp": {
         "comparison_key": null,
-        "observed_at": "2026-12-09T01:59:30.508773Z",
+        "observed_at": "2026-12-09T04:22:18.713183Z",
         "required_for_family": true,
         "scope": "own book with >=1 complete both-sided price band",
         "source": "live_depth",
@@ -1251,7 +1091,7 @@
       },
       "live_depth.bitget_usdt_perp.0.01": {
         "comparison_key": "live_book|bitget_usdt_perp|perpetual|0.01",
-        "observed_at": "2026-12-09T01:59:30.451000+00:00",
+        "observed_at": "2026-12-09T04:22:18.650000+00:00",
         "scope": "perpetual BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1259,7 +1099,7 @@
       },
       "live_depth.bitget_usdt_perp.0.05": {
         "comparison_key": "live_book|bitget_usdt_perp|perpetual|0.05",
-        "observed_at": "2026-12-09T01:59:30.451000+00:00",
+        "observed_at": "2026-12-09T04:22:18.650000+00:00",
         "scope": "perpetual BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1267,7 +1107,7 @@
       },
       "live_depth.bitget_usdt_perp.0.2": {
         "comparison_key": "live_book|bitget_usdt_perp|perpetual|0.2",
-        "observed_at": "2026-12-09T01:59:30.451000+00:00",
+        "observed_at": "2026-12-09T04:22:18.650000+00:00",
         "scope": "perpetual BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1275,7 +1115,7 @@
       },
       "live_depth.bitget_usdt_perp.1.0": {
         "comparison_key": "live_book|bitget_usdt_perp|perpetual|1.0",
-        "observed_at": "2026-12-09T01:59:30.451000+00:00",
+        "observed_at": "2026-12-09T04:22:18.650000+00:00",
         "scope": "perpetual BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "incomplete",
@@ -1283,7 +1123,7 @@
       },
       "live_depth.bybit_spot": {
         "comparison_key": null,
-        "observed_at": "2026-12-09T01:59:27.740734Z",
+        "observed_at": "2026-12-09T04:22:15.025691Z",
         "required_for_family": true,
         "scope": "own book with >=1 complete both-sided price band",
         "source": "live_depth",
@@ -1292,7 +1132,7 @@
       },
       "live_depth.bybit_spot.0.01": {
         "comparison_key": "live_book|bybit_spot|spot|0.01",
-        "observed_at": "2026-12-09T01:59:25.728000+00:00",
+        "observed_at": "2026-12-09T04:22:13.728000+00:00",
         "scope": "spot BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1300,7 +1140,7 @@
       },
       "live_depth.bybit_spot.0.05": {
         "comparison_key": "live_book|bybit_spot|spot|0.05",
-        "observed_at": "2026-12-09T01:59:25.728000+00:00",
+        "observed_at": "2026-12-09T04:22:13.728000+00:00",
         "scope": "spot BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1308,7 +1148,7 @@
       },
       "live_depth.bybit_spot.0.2": {
         "comparison_key": "live_book|bybit_spot|spot|0.2",
-        "observed_at": "2026-12-09T01:59:25.728000+00:00",
+        "observed_at": "2026-12-09T04:22:13.728000+00:00",
         "scope": "spot BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1316,7 +1156,7 @@
       },
       "live_depth.bybit_spot.1.0": {
         "comparison_key": "live_book|bybit_spot|spot|1.0",
-        "observed_at": "2026-12-09T01:59:25.728000+00:00",
+        "observed_at": "2026-12-09T04:22:13.728000+00:00",
         "scope": "spot BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1324,7 +1164,7 @@
       },
       "live_depth.bybit_usdt_perp": {
         "comparison_key": null,
-        "observed_at": "2026-12-09T01:59:29.462404Z",
+        "observed_at": "2026-12-09T04:22:17.571406Z",
         "required_for_family": true,
         "scope": "own book with >=1 complete both-sided price band",
         "source": "live_depth",
@@ -1333,7 +1173,7 @@
       },
       "live_depth.bybit_usdt_perp.0.01": {
         "comparison_key": "live_book|bybit_usdt_perp|perpetual|0.01",
-        "observed_at": "2026-12-09T01:59:26.161000+00:00",
+        "observed_at": "2026-12-09T04:22:14.161000+00:00",
         "scope": "perpetual BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1341,7 +1181,7 @@
       },
       "live_depth.bybit_usdt_perp.0.05": {
         "comparison_key": "live_book|bybit_usdt_perp|perpetual|0.05",
-        "observed_at": "2026-12-09T01:59:26.161000+00:00",
+        "observed_at": "2026-12-09T04:22:14.161000+00:00",
         "scope": "perpetual BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1349,7 +1189,7 @@
       },
       "live_depth.bybit_usdt_perp.0.2": {
         "comparison_key": "live_book|bybit_usdt_perp|perpetual|0.2",
-        "observed_at": "2026-12-09T01:59:26.161000+00:00",
+        "observed_at": "2026-12-09T04:22:14.161000+00:00",
         "scope": "perpetual BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1357,7 +1197,7 @@
       },
       "live_depth.bybit_usdt_perp.1.0": {
         "comparison_key": "live_book|bybit_usdt_perp|perpetual|1.0",
-        "observed_at": "2026-12-09T01:59:26.161000+00:00",
+        "observed_at": "2026-12-09T04:22:14.161000+00:00",
         "scope": "perpetual BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "incomplete",
@@ -1365,7 +1205,7 @@
       },
       "live_depth.coinbase_spot": {
         "comparison_key": null,
-        "observed_at": "2026-12-09T01:59:26.980950Z",
+        "observed_at": "2026-12-09T04:22:14.178282Z",
         "required_for_family": true,
         "scope": "own book with >=1 complete both-sided price band",
         "source": "live_depth",
@@ -1374,7 +1214,7 @@
       },
       "live_depth.coinbase_spot.0.01": {
         "comparison_key": "live_book|coinbase_spot|spot|0.01",
-        "observed_at": "2026-12-09T01:59:26.980950Z",
+        "observed_at": "2026-12-09T04:22:14.178282Z",
         "scope": "spot BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1382,7 +1222,7 @@
       },
       "live_depth.coinbase_spot.0.05": {
         "comparison_key": "live_book|coinbase_spot|spot|0.05",
-        "observed_at": "2026-12-09T01:59:26.980950Z",
+        "observed_at": "2026-12-09T04:22:14.178282Z",
         "scope": "spot BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1390,7 +1230,7 @@
       },
       "live_depth.coinbase_spot.0.2": {
         "comparison_key": "live_book|coinbase_spot|spot|0.2",
-        "observed_at": "2026-12-09T01:59:26.980950Z",
+        "observed_at": "2026-12-09T04:22:14.178282Z",
         "scope": "spot BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1398,7 +1238,7 @@
       },
       "live_depth.coinbase_spot.1.0": {
         "comparison_key": "live_book|coinbase_spot|spot|1.0",
-        "observed_at": "2026-12-09T01:59:26.980950Z",
+        "observed_at": "2026-12-09T04:22:14.178282Z",
         "scope": "spot BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1406,7 +1246,7 @@
       },
       "live_depth.gate_spot": {
         "comparison_key": null,
-        "observed_at": "2026-12-09T01:59:31.364118Z",
+        "observed_at": "2026-12-09T04:22:19.663604Z",
         "required_for_family": true,
         "scope": "own book with >=1 complete both-sided price band",
         "source": "live_depth",
@@ -1415,7 +1255,7 @@
       },
       "live_depth.gate_spot.0.01": {
         "comparison_key": "live_book|gate_spot|spot|0.01",
-        "observed_at": "2026-12-09T01:59:12.714000+00:00",
+        "observed_at": "2026-12-09T04:22:13.063000+00:00",
         "scope": "spot BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1423,7 +1263,7 @@
       },
       "live_depth.gate_spot.0.05": {
         "comparison_key": "live_book|gate_spot|spot|0.05",
-        "observed_at": "2026-12-09T01:59:12.714000+00:00",
+        "observed_at": "2026-12-09T04:22:13.063000+00:00",
         "scope": "spot BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1431,7 +1271,7 @@
       },
       "live_depth.gate_spot.0.2": {
         "comparison_key": "live_book|gate_spot|spot|0.2",
-        "observed_at": "2026-12-09T01:59:12.714000+00:00",
+        "observed_at": "2026-12-09T04:22:13.063000+00:00",
         "scope": "spot BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1439,7 +1279,7 @@
       },
       "live_depth.gate_spot.1.0": {
         "comparison_key": "live_book|gate_spot|spot|1.0",
-        "observed_at": "2026-12-09T01:59:12.714000+00:00",
+        "observed_at": "2026-12-09T04:22:13.063000+00:00",
         "scope": "spot BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1447,7 +1287,7 @@
       },
       "live_depth.gate_usdt_perp": {
         "comparison_key": null,
-        "observed_at": "2026-12-09T01:59:32.366062Z",
+        "observed_at": "2026-12-09T04:22:20.786259Z",
         "required_for_family": true,
         "scope": "own book with >=1 complete both-sided price band",
         "source": "live_depth",
@@ -1456,7 +1296,7 @@
       },
       "live_depth.gate_usdt_perp.0.01": {
         "comparison_key": "live_book|gate_usdt_perp|perpetual|0.01",
-        "observed_at": "2026-12-09T01:59:31.739000+00:00",
+        "observed_at": "2026-12-09T04:22:20.091000+00:00",
         "scope": "perpetual BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1464,7 +1304,7 @@
       },
       "live_depth.gate_usdt_perp.0.05": {
         "comparison_key": "live_book|gate_usdt_perp|perpetual|0.05",
-        "observed_at": "2026-12-09T01:59:31.739000+00:00",
+        "observed_at": "2026-12-09T04:22:20.091000+00:00",
         "scope": "perpetual BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1472,7 +1312,7 @@
       },
       "live_depth.gate_usdt_perp.0.2": {
         "comparison_key": "live_book|gate_usdt_perp|perpetual|0.2",
-        "observed_at": "2026-12-09T01:59:31.739000+00:00",
+        "observed_at": "2026-12-09T04:22:20.091000+00:00",
         "scope": "perpetual BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1480,7 +1320,7 @@
       },
       "live_depth.gate_usdt_perp.1.0": {
         "comparison_key": "live_book|gate_usdt_perp|perpetual|1.0",
-        "observed_at": "2026-12-09T01:59:31.739000+00:00",
+        "observed_at": "2026-12-09T04:22:20.091000+00:00",
         "scope": "perpetual BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "incomplete",
@@ -1488,7 +1328,7 @@
       },
       "live_depth.okx_spot": {
         "comparison_key": null,
-        "observed_at": "2026-12-09T01:59:28.120387Z",
+        "observed_at": "2026-12-09T04:22:16.100590Z",
         "required_for_family": true,
         "scope": "own book with >=1 complete both-sided price band",
         "source": "live_depth",
@@ -1497,7 +1337,7 @@
       },
       "live_depth.okx_spot.0.01": {
         "comparison_key": "live_book|okx_spot|spot|0.01",
-        "observed_at": "2026-12-09T01:59:28+00:00",
+        "observed_at": "2026-12-09T04:22:16.003000+00:00",
         "scope": "spot BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1505,7 +1345,7 @@
       },
       "live_depth.okx_spot.0.05": {
         "comparison_key": "live_book|okx_spot|spot|0.05",
-        "observed_at": "2026-12-09T01:59:28+00:00",
+        "observed_at": "2026-12-09T04:22:16.003000+00:00",
         "scope": "spot BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1513,7 +1353,7 @@
       },
       "live_depth.okx_spot.0.2": {
         "comparison_key": "live_book|okx_spot|spot|0.2",
-        "observed_at": "2026-12-09T01:59:28+00:00",
+        "observed_at": "2026-12-09T04:22:16.003000+00:00",
         "scope": "spot BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1521,7 +1361,7 @@
       },
       "live_depth.okx_spot.1.0": {
         "comparison_key": "live_book|okx_spot|spot|1.0",
-        "observed_at": "2026-12-09T01:59:28+00:00",
+        "observed_at": "2026-12-09T04:22:16.003000+00:00",
         "scope": "spot BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1529,7 +1369,7 @@
       },
       "live_depth.okx_usdt_perp": {
         "comparison_key": null,
-        "observed_at": "2026-12-09T01:59:30.239586Z",
+        "observed_at": "2026-12-09T04:22:18.281530Z",
         "required_for_family": true,
         "scope": "own book with >=1 complete both-sided price band",
         "source": "live_depth",
@@ -1538,7 +1378,7 @@
       },
       "live_depth.okx_usdt_perp.0.01": {
         "comparison_key": "live_book|okx_usdt_perp|perpetual|0.01",
-        "observed_at": "2026-12-09T01:59:30+00:00",
+        "observed_at": "2026-12-09T04:22:18.003000+00:00",
         "scope": "perpetual BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1546,7 +1386,7 @@
       },
       "live_depth.okx_usdt_perp.0.05": {
         "comparison_key": "live_book|okx_usdt_perp|perpetual|0.05",
-        "observed_at": "2026-12-09T01:59:30+00:00",
+        "observed_at": "2026-12-09T04:22:18.003000+00:00",
         "scope": "perpetual BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1554,7 +1394,7 @@
       },
       "live_depth.okx_usdt_perp.0.2": {
         "comparison_key": "live_book|okx_usdt_perp|perpetual|0.2",
-        "observed_at": "2026-12-09T01:59:30+00:00",
+        "observed_at": "2026-12-09T04:22:18.003000+00:00",
         "scope": "perpetual BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1562,7 +1402,7 @@
       },
       "live_depth.okx_usdt_perp.1.0": {
         "comparison_key": "live_book|okx_usdt_perp|perpetual|1.0",
-        "observed_at": "2026-12-09T01:59:30+00:00",
+        "observed_at": "2026-12-09T04:22:18.003000+00:00",
         "scope": "perpetual BTC book, not executed CVD or guaranteed liquidity",
         "source": "live_depth",
         "status": "usable",
@@ -1571,49 +1411,44 @@
       "macro.fed_rates": {
         "comparison_key": "macro|fed_rates",
         "observed_at": null,
-        "reason": "parent_source_not_fresh",
         "required_for_family": true,
         "scope": "specific macro or ETF family, NOT an interchangeable global macro index",
         "source": "macro_etf",
-        "status": "stale",
+        "status": "unverified",
         "unit": "pct/index as individually labeled"
       },
       "macro.ice_dxy_exact": {
         "comparison_key": "macro|ice_dxy_exact",
-        "observed_at": "2026-12-07",
-        "reason": "parent_source_not_fresh",
+        "observed_at": "2026-12-09",
         "scope": "specific macro or ETF family, NOT an interchangeable global macro index",
         "source": "macro_etf",
-        "status": "stale",
+        "status": "usable",
         "unit": "pct/index as individually labeled"
       },
       "macro.spot_etf_flow": {
         "comparison_key": "macro|spot_etf_flow",
-        "observed_at": "2026-12-04",
-        "reason": "parent_source_not_fresh",
+        "observed_at": "2026-12-07",
         "required_for_family": true,
         "scope": "specific macro or ETF family, NOT an interchangeable global macro index",
         "source": "macro_etf",
-        "status": "stale",
+        "status": "usable",
         "unit": "USD ETF flows"
       },
       "macro.treasury_yields": {
         "comparison_key": "macro|treasury_yields",
         "observed_at": null,
-        "reason": "parent_source_not_fresh",
         "required_for_family": true,
         "scope": "specific macro or ETF family, NOT an interchangeable global macro index",
         "source": "macro_etf",
-        "status": "stale",
+        "status": "unverified",
         "unit": "pct/index as individually labeled"
       },
       "macro.usd_broad_index": {
         "comparison_key": "macro|usd_broad_index",
         "observed_at": null,
-        "reason": "parent_source_not_fresh",
         "scope": "specific macro or ETF family, NOT an interchangeable global macro index",
         "source": "macro_etf",
-        "status": "stale",
+        "status": "unverified",
         "unit": "pct/index as individually labeled"
       },
       "onchain.historical_whale_alerts.count_ge_1000_btc": {
@@ -1934,7 +1769,7 @@
       },
       "price.live_spot_quote": {
         "comparison_key": null,
-        "observed_at": "2026-12-09T02:27:59.074580+00:00",
+        "observed_at": "2026-12-09T04:22:11.006860+00:00",
         "scope": "Binance SPOT ticker, not Coinbase BTCUSD",
         "source": "price_technical",
         "status": "usable",
@@ -1942,7 +1777,7 @@
       },
       "spot_cvd.fixed_ex_coinbase.168h": {
         "comparison_key": "BTC spot taker executed|binance,okx,bybit,kraken,bitget|168h|USD~USDT|exchange-trade-or-received-UTC-hours",
-        "observed_at": "2026-12-09T01:00:00+00:00",
+        "observed_at": "2026-12-09T03:00:00+00:00",
         "scope": "executed BTC spot on the fixed named venue set only",
         "source": "spot_cvd",
         "status": "usable",
@@ -1950,7 +1785,7 @@
       },
       "spot_cvd.fixed_ex_coinbase.1h": {
         "comparison_key": "BTC spot taker executed|binance,okx,bybit,kraken,bitget|1h|USD~USDT|exchange-trade-or-received-UTC-hours",
-        "observed_at": "2026-12-09T01:00:00+00:00",
+        "observed_at": "2026-12-09T03:00:00+00:00",
         "scope": "executed BTC spot on the fixed named venue set only",
         "source": "spot_cvd",
         "status": "usable",
@@ -1958,7 +1793,7 @@
       },
       "spot_cvd.fixed_ex_coinbase.24h": {
         "comparison_key": "BTC spot taker executed|binance,okx,bybit,kraken,bitget|24h|USD~USDT|exchange-trade-or-received-UTC-hours",
-        "observed_at": "2026-12-09T01:00:00+00:00",
+        "observed_at": "2026-12-09T03:00:00+00:00",
         "scope": "executed BTC spot on the fixed named venue set only",
         "source": "spot_cvd",
         "status": "usable",
@@ -1966,7 +1801,7 @@
       },
       "spot_cvd.fixed_ex_coinbase.720h": {
         "comparison_key": "BTC spot taker executed|binance,okx,bybit,kraken,bitget|720h|USD~USDT|exchange-trade-or-received-UTC-hours",
-        "observed_at": "2026-12-09T01:00:00+00:00",
+        "observed_at": "2026-12-09T03:00:00+00:00",
         "scope": "executed BTC spot on the fixed named venue set only",
         "source": "spot_cvd",
         "status": "usable",
@@ -1974,7 +1809,7 @@
       },
       "spot_cvd.original_five.168h": {
         "comparison_key": "BTC spot taker executed|binance,coinbase,okx,bybit,kraken|168h|USD~USDT|exchange-trade-or-received-UTC-hours",
-        "observed_at": "2026-12-09T01:00:00+00:00",
+        "observed_at": "2026-12-09T03:00:00+00:00",
         "reason": "source_window_hour_sum_set_or_coinbase_proof_disagrees",
         "scope": "executed BTC spot on the fixed named venue set only",
         "source": "spot_cvd",
@@ -1983,7 +1818,7 @@
       },
       "spot_cvd.original_five.1h": {
         "comparison_key": "BTC spot taker executed|binance,coinbase,okx,bybit,kraken|1h|USD~USDT|exchange-trade-or-received-UTC-hours",
-        "observed_at": "2026-12-09T01:00:00+00:00",
+        "observed_at": "2026-12-09T03:00:00+00:00",
         "required_for_family": true,
         "scope": "executed BTC spot on the fixed named venue set only",
         "source": "spot_cvd",
@@ -1992,7 +1827,7 @@
       },
       "spot_cvd.original_five.24h": {
         "comparison_key": "BTC spot taker executed|binance,coinbase,okx,bybit,kraken|24h|USD~USDT|exchange-trade-or-received-UTC-hours",
-        "observed_at": "2026-12-09T01:00:00+00:00",
+        "observed_at": "2026-12-09T03:00:00+00:00",
         "required_for_family": true,
         "scope": "executed BTC spot on the fixed named venue set only",
         "source": "spot_cvd",
@@ -2001,7 +1836,7 @@
       },
       "spot_cvd.original_five.720h": {
         "comparison_key": "BTC spot taker executed|binance,coinbase,okx,bybit,kraken|720h|USD~USDT|exchange-trade-or-received-UTC-hours",
-        "observed_at": "2026-12-09T01:00:00+00:00",
+        "observed_at": "2026-12-09T03:00:00+00:00",
         "reason": "source_window_hour_sum_set_or_coinbase_proof_disagrees",
         "scope": "executed BTC spot on the fixed named venue set only",
         "source": "spot_cvd",
@@ -2010,7 +1845,7 @@
       },
       "spot_cvd.subset.168h": {
         "comparison_key": "spot_executed|binance,okx,bybit,kraken,bitget|168h|USD~USDT|same_UTC_window",
-        "observed_at": "2026-12-09T01:00:00+00:00",
+        "observed_at": "2026-12-09T03:00:00+00:00",
         "scope": "changing explicitly named venue subset",
         "source": "spot_cvd",
         "status": "usable",
@@ -2018,7 +1853,7 @@
       },
       "spot_cvd.subset.1h": {
         "comparison_key": "spot_executed|binance,coinbase,okx,bybit,kraken,bitget|1h|USD~USDT|same_UTC_window",
-        "observed_at": "2026-12-09T01:00:00+00:00",
+        "observed_at": "2026-12-09T03:00:00+00:00",
         "scope": "changing explicitly named venue subset",
         "source": "spot_cvd",
         "status": "usable",
@@ -2026,7 +1861,7 @@
       },
       "spot_cvd.subset.24h": {
         "comparison_key": "spot_executed|binance,coinbase,okx,bybit,kraken,bitget|24h|USD~USDT|same_UTC_window",
-        "observed_at": "2026-12-09T01:00:00+00:00",
+        "observed_at": "2026-12-09T03:00:00+00:00",
         "scope": "changing explicitly named venue subset",
         "source": "spot_cvd",
         "status": "usable",
@@ -2034,7 +1869,7 @@
       },
       "spot_cvd.subset.720h": {
         "comparison_key": "spot_executed|binance,okx,bybit,kraken,bitget|720h|USD~USDT|same_UTC_window",
-        "observed_at": "2026-12-09T01:00:00+00:00",
+        "observed_at": "2026-12-09T03:00:00+00:00",
         "scope": "changing explicitly named venue subset",
         "source": "spot_cvd",
         "status": "usable",
@@ -2042,9 +1877,8 @@
       }
     },
     "critical_issues": [
-      "macro.fed_rates:stale:parent_source_not_fresh",
-      "macro.treasury_yields:stale:parent_source_not_fresh",
-      "macro.spot_etf_flow:stale:parent_source_not_fresh"
+      "macro.fed_rates:unverified:",
+      "macro.treasury_yields:unverified:"
     ],
     "do_not_sum_independent_factors_from_same_family": true,
     "metrics_checked": 206,
@@ -2055,10 +1889,10 @@
       "incomplete": 6,
       "invalid": 1,
       "not_comparable": 0,
-      "stale": 14,
+      "stale": 9,
       "unavailable": 0,
-      "unverified": 1,
-      "usable": 184
+      "unverified": 4,
+      "usable": 186
     }
   },
   "metrics": {
@@ -3338,35 +3172,35 @@
         "binance_spot": {
           "bands": {
             "0.01": {
-              "ask_usd": 298661.35,
-              "bid_share": 0.11613,
-              "bid_usd": 39239.07,
+              "ask_usd": 188411.84,
+              "bid_share": 0.14184,
+              "bid_usd": 31142.58,
               "complete": true
             },
             "0.05": {
-              "ask_usd": 778454.18,
-              "bid_share": 0.33253,
-              "bid_usd": 387827.97,
+              "ask_usd": 784057.57,
+              "bid_share": 0.43473,
+              "bid_usd": 602983.36,
               "complete": true
             },
             "0.2": {
-              "ask_usd": 3126454.27,
-              "bid_share": 0.4754,
-              "bid_usd": 2833226.21,
+              "ask_usd": 3619789.1,
+              "bid_share": 0.50266,
+              "bid_usd": 3658444.22,
               "complete": true
             },
             "1.0": {
-              "ask_usd": 13204864.56,
-              "bid_share": 0.33463,
-              "bid_usd": 6640925.24,
+              "ask_usd": 11491964.92,
+              "bid_share": 0.38455,
+              "bid_usd": 7180525.88,
               "complete": true
             }
           },
-          "captured_at": "2026-12-09T01:59:26.883208Z",
+          "captured_at": "2026-12-09T04:22:14.092167Z",
           "market": "spot",
           "reach_pct": {
-            "ask": 3.3447,
-            "bid": 3.8508
+            "ask": 3.5466,
+            "bid": 3.557
           },
           "snapshot_type": "rest_snapshot",
           "source_timestamp": null,
@@ -3378,21 +3212,21 @@
         "binance_usdm_perp": {
           "bands": {
             "0.01": {
-              "ask_usd": 171312.4,
-              "bid_share": 0.61581,
-              "bid_usd": 274590.43,
+              "ask_usd": 480441.3,
+              "bid_share": 0.13981,
+              "bid_usd": 78087.25,
               "complete": true
             },
             "0.05": {
-              "ask_usd": 2906103.94,
-              "bid_share": 0.47234,
-              "bid_usd": 2601380.97,
+              "ask_usd": 2861105.13,
+              "bid_share": 0.44881,
+              "bid_usd": 2329631.83,
               "complete": true
             },
             "0.2": {
-              "ask_usd": 18378134.65,
-              "bid_share": 0.50999,
-              "bid_usd": 19127719.38,
+              "ask_usd": 17850956.86,
+              "bid_share": 0.51517,
+              "bid_usd": 18967832.57,
               "complete": true
             },
             "1.0": {
@@ -3402,14 +3236,14 @@
               "complete": false
             }
           },
-          "captured_at": "2026-12-09T01:59:28.729829Z",
+          "captured_at": "2026-12-09T04:22:16.791998Z",
           "market": "perpetual",
           "reach_pct": {
-            "ask": 0.2873,
-            "bid": 0.2867
+            "ask": 0.289,
+            "bid": 0.275
           },
           "snapshot_type": "orderbook_snapshot",
-          "source_timestamp": "2026-12-09T01:59:28.466000+00:00",
+          "source_timestamp": "2026-12-09T04:22:16.505000+00:00",
           "source_url": "wss://ws-fapi.binance.com/ws-fapi/v1",
           "spread_bps": 0.021,
           "symbol": "BTCUSDT",
@@ -3418,38 +3252,38 @@
         "bitget_spot": {
           "bands": {
             "0.01": {
-              "ask_usd": 54320.79,
-              "bid_share": 0.3867,
-              "bid_usd": 34250.46,
+              "ask_usd": 24765.05,
+              "bid_share": 0.34456,
+              "bid_usd": 13018.89,
               "complete": true
             },
             "0.05": {
-              "ask_usd": 968179.34,
-              "bid_share": 0.60929,
-              "bid_usd": 1509827.73,
+              "ask_usd": 1904149.21,
+              "bid_share": 0.11405,
+              "bid_usd": 245131.81,
               "complete": true
             },
             "0.2": {
-              "ask_usd": 4541747.27,
-              "bid_share": 0.48638,
-              "bid_usd": 4300956.11,
+              "ask_usd": 3749247.78,
+              "bid_share": 0.52015,
+              "bid_usd": 4064175.39,
               "complete": true
             },
             "1.0": {
-              "ask_usd": 9867020.01,
-              "bid_share": 0.49106,
-              "bid_usd": 9520194.87,
+              "ask_usd": 10626756.91,
+              "bid_share": 0.46995,
+              "bid_usd": 9421857.18,
               "complete": true
             }
           },
-          "captured_at": "2026-12-09T01:59:30.373715Z",
+          "captured_at": "2026-12-09T04:22:18.568260Z",
           "market": "spot",
           "reach_pct": {
-            "ask": 1.8071,
-            "bid": 2.1343
+            "ask": 2.08,
+            "bid": 1.8369
           },
           "snapshot_type": "rest_snapshot",
-          "source_timestamp": "2026-12-09T01:59:30.317000+00:00",
+          "source_timestamp": "2026-12-09T04:22:18.512000+00:00",
           "source_url": "https://api.bitget.com/api/v3/market/orderbook",
           "spread_bps": 0.002,
           "symbol": "BTCUSDT",
@@ -3458,21 +3292,21 @@
         "bitget_usdt_perp": {
           "bands": {
             "0.01": {
-              "ask_usd": 170013.53,
-              "bid_share": 0.27411,
-              "bid_usd": 64201.12,
+              "ask_usd": 95977.83,
+              "bid_share": 0.7072,
+              "bid_usd": 231818.33,
               "complete": true
             },
             "0.05": {
-              "ask_usd": 2867070.54,
-              "bid_share": 0.78135,
-              "bid_usd": 10245730.6,
+              "ask_usd": 2881649.43,
+              "bid_share": 0.34111,
+              "bid_usd": 1491811.8,
               "complete": true
             },
             "0.2": {
-              "ask_usd": 24192872.62,
-              "bid_share": 0.5655,
-              "bid_usd": 31486517.28,
+              "ask_usd": 27015769.32,
+              "bid_share": 0.4823,
+              "bid_usd": 25168076.86,
               "complete": true
             },
             "1.0": {
@@ -3482,14 +3316,14 @@
               "complete": false
             }
           },
-          "captured_at": "2026-12-09T01:59:30.508773Z",
+          "captured_at": "2026-12-09T04:22:18.713183Z",
           "market": "perpetual",
           "reach_pct": {
-            "ask": 0.6194,
-            "bid": 0.999
+            "ask": 0.8588,
+            "bid": 0.9462
           },
           "snapshot_type": "rest_snapshot",
-          "source_timestamp": "2026-12-09T01:59:30.451000+00:00",
+          "source_timestamp": "2026-12-09T04:22:18.650000+00:00",
           "source_url": "https://api.bitget.com/api/v3/market/orderbook",
           "spread_bps": 0.021,
           "symbol": "BTCUSDT",
@@ -3498,38 +3332,38 @@
         "bybit_spot": {
           "bands": {
             "0.01": {
-              "ask_usd": 19096.41,
-              "bid_share": 0.60385,
-              "bid_usd": 29107.98,
+              "ask_usd": 44160.48,
+              "bid_share": 0.35629,
+              "bid_usd": 24442.56,
               "complete": true
             },
             "0.05": {
-              "ask_usd": 72119.14,
-              "bid_share": 0.60735,
-              "bid_usd": 111554.87,
+              "ask_usd": 183999.86,
+              "bid_share": 0.42176,
+              "bid_usd": 134206.19,
               "complete": true
             },
             "0.2": {
-              "ask_usd": 719090.29,
-              "bid_share": 0.68752,
-              "bid_usd": 1582175.75,
+              "ask_usd": 1604143.67,
+              "bid_share": 0.31405,
+              "bid_usd": 734429.21,
               "complete": true
             },
             "1.0": {
-              "ask_usd": 2137627.78,
-              "bid_share": 0.57525,
-              "bid_usd": 2895098.43,
+              "ask_usd": 2071312.45,
+              "bid_share": 0.62229,
+              "bid_usd": 3412492.93,
               "complete": true
             }
           },
-          "captured_at": "2026-12-09T01:59:27.740734Z",
+          "captured_at": "2026-12-09T04:22:15.025691Z",
           "market": "spot",
           "reach_pct": {
-            "ask": 1.6122,
-            "bid": 2.4202
+            "ask": 1.9272,
+            "bid": 2.1516
           },
           "snapshot_type": "snapshot",
-          "source_timestamp": "2026-12-09T01:59:25.728000+00:00",
+          "source_timestamp": "2026-12-09T04:22:13.728000+00:00",
           "source_url": "wss://stream.bybit.com/v5/public/spot",
           "spread_bps": 0.021,
           "symbol": "BTCUSDT",
@@ -3538,21 +3372,21 @@
         "bybit_usdt_perp": {
           "bands": {
             "0.01": {
-              "ask_usd": 284988.9,
-              "bid_share": 0.02829,
-              "bid_usd": 8296.02,
+              "ask_usd": 227357.52,
+              "bid_share": 0.15041,
+              "bid_usd": 40250.05,
               "complete": true
             },
             "0.05": {
-              "ask_usd": 1770385.79,
-              "bid_share": 0.44952,
-              "bid_usd": 1445702.54,
+              "ask_usd": 1722361.61,
+              "bid_share": 0.41251,
+              "bid_usd": 1209389.68,
               "complete": true
             },
             "0.2": {
-              "ask_usd": 10372317.38,
-              "bid_share": 0.58232,
-              "bid_usd": 14460603.89,
+              "ask_usd": 14960510.74,
+              "bid_share": 0.45493,
+              "bid_usd": 12486523.68,
               "complete": true
             },
             "1.0": {
@@ -3562,14 +3396,14 @@
               "complete": false
             }
           },
-          "captured_at": "2026-12-09T01:59:29.462404Z",
+          "captured_at": "2026-12-09T04:22:17.571406Z",
           "market": "perpetual",
           "reach_pct": {
-            "ask": 0.4202,
-            "bid": 0.589
+            "ask": 0.5779,
+            "bid": 0.4833
           },
           "snapshot_type": "snapshot",
-          "source_timestamp": "2026-12-09T01:59:26.161000+00:00",
+          "source_timestamp": "2026-12-09T04:22:14.161000+00:00",
           "source_url": "wss://stream.bybit.com/v5/public/linear",
           "spread_bps": 0.021,
           "symbol": "BTCUSDT",
@@ -3578,34 +3412,34 @@
         "coinbase_spot": {
           "bands": {
             "0.01": {
-              "ask_usd": 797.36,
-              "bid_share": 0.97909,
-              "bid_usd": 37338.81,
+              "ask_usd": 9648.21,
+              "bid_share": 0.82648,
+              "bid_usd": 45953.99,
               "complete": true
             },
             "0.05": {
-              "ask_usd": 434829.14,
-              "bid_share": 0.50121,
-              "bid_usd": 436936.79,
+              "ask_usd": 422577.56,
+              "bid_share": 0.48431,
+              "bid_usd": 396863.35,
               "complete": true
             },
             "0.2": {
-              "ask_usd": 1733400.23,
-              "bid_share": 0.56734,
-              "bid_usd": 2273013.31,
+              "ask_usd": 1782457.52,
+              "bid_share": 0.53485,
+              "bid_usd": 2049559.32,
               "complete": true
             },
             "1.0": {
-              "ask_usd": 14233596.25,
-              "bid_share": 0.46595,
-              "bid_usd": 12418395.56,
+              "ask_usd": 7010917.41,
+              "bid_share": 0.61341,
+              "bid_usd": 11124526.55,
               "complete": true
             }
           },
-          "captured_at": "2026-12-09T01:59:26.980950Z",
+          "captured_at": "2026-12-09T04:22:14.178282Z",
           "market": "spot",
           "reach_pct": {
-            "ask": 270598.2557,
+            "ask": 272479.1937,
             "bid": 100.0
           },
           "snapshot_type": "rest_snapshot",
@@ -3618,38 +3452,38 @@
         "gate_spot": {
           "bands": {
             "0.01": {
-              "ask_usd": 25008.81,
-              "bid_share": 0.03709,
-              "bid_usd": 963.37,
+              "ask_usd": 6676.14,
+              "bid_share": 0.32845,
+              "bid_usd": 3265.31,
               "complete": true
             },
             "0.05": {
-              "ask_usd": 81893.05,
-              "bid_share": 0.2559,
-              "bid_usd": 28163.93,
+              "ask_usd": 82954.49,
+              "bid_share": 0.52456,
+              "bid_usd": 91524.38,
               "complete": true
             },
             "0.2": {
-              "ask_usd": 458482.7,
-              "bid_share": 0.34057,
-              "bid_usd": 236785.0,
+              "ask_usd": 384752.77,
+              "bid_share": 0.39274,
+              "bid_usd": 248836.17,
               "complete": true
             },
             "1.0": {
-              "ask_usd": 6895597.79,
-              "bid_share": 0.60731,
-              "bid_usd": 10664287.65,
+              "ask_usd": 6608427.98,
+              "bid_share": 0.58197,
+              "bid_usd": 9199912.08,
               "complete": true
             }
           },
-          "captured_at": "2026-12-09T01:59:31.364118Z",
+          "captured_at": "2026-12-09T04:22:19.663604Z",
           "market": "spot",
           "reach_pct": {
-            "ask": 8.3959,
-            "bid": 8.9141
+            "ask": 8.6467,
+            "bid": 8.8257
           },
           "snapshot_type": "rest_snapshot",
-          "source_timestamp": "2026-12-09T01:59:12.714000+00:00",
+          "source_timestamp": "2026-12-09T04:22:13.063000+00:00",
           "source_url": "https://api.gateio.ws/api/v4/spot/order_book",
           "spread_bps": 0.021,
           "symbol": "BTCUSDT",
@@ -3658,21 +3492,21 @@
         "gate_usdt_perp": {
           "bands": {
             "0.01": {
-              "ask_usd": 11421.51,
-              "bid_share": 0.79068,
-              "bid_usd": 43143.78,
+              "ask_usd": 19255.95,
+              "bid_share": 0.8261,
+              "bid_usd": 91477.26,
               "complete": true
             },
             "0.05": {
-              "ask_usd": 250188.42,
-              "bid_share": 0.52952,
-              "bid_usd": 281580.23,
+              "ask_usd": 208607.28,
+              "bid_share": 0.7154,
+              "bid_usd": 524372.9,
               "complete": true
             },
             "0.2": {
-              "ask_usd": 6356878.74,
-              "bid_share": 0.53964,
-              "bid_usd": 7451504.48,
+              "ask_usd": 7081052.32,
+              "bid_share": 0.28036,
+              "bid_usd": 2758674.83,
               "complete": true
             },
             "1.0": {
@@ -3682,14 +3516,14 @@
               "complete": false
             }
           },
-          "captured_at": "2026-12-09T01:59:32.366062Z",
+          "captured_at": "2026-12-09T04:22:20.786259Z",
           "market": "perpetual",
           "reach_pct": {
-            "ask": 0.4472,
-            "bid": 0.5363
+            "ask": 0.5301,
+            "bid": 0.4568
           },
           "snapshot_type": "native_full_400_snapshot",
-          "source_timestamp": "2026-12-09T01:59:31.739000+00:00",
+          "source_timestamp": "2026-12-09T04:22:20.091000+00:00",
           "source_url": "wss://fx-ws.gateio.ws/v4/ws/usdt",
           "spread_bps": 0.021,
           "symbol": "BTCUSDT",
@@ -3698,38 +3532,38 @@
         "okx_spot": {
           "bands": {
             "0.01": {
-              "ask_usd": 24019.35,
-              "bid_share": 0.67738,
-              "bid_usd": 50432.58,
+              "ask_usd": 61852.3,
+              "bid_share": 0.45741,
+              "bid_usd": 52141.26,
               "complete": true
             },
             "0.05": {
-              "ask_usd": 112379.61,
-              "bid_share": 0.49586,
-              "bid_usd": 110531.87,
+              "ask_usd": 123358.95,
+              "bid_share": 0.61084,
+              "bid_usd": 193625.52,
               "complete": true
             },
             "0.2": {
-              "ask_usd": 1180310.06,
-              "bid_share": 0.71336,
-              "bid_usd": 2937378.41,
+              "ask_usd": 2037068.65,
+              "bid_share": 0.53929,
+              "bid_usd": 2384476.83,
               "complete": true
             },
             "1.0": {
-              "ask_usd": 6613903.42,
-              "bid_share": 0.4142,
-              "bid_usd": 4676540.24,
+              "ask_usd": 5077907.22,
+              "bid_share": 0.50545,
+              "bid_usd": 5189739.54,
               "complete": true
             }
           },
-          "captured_at": "2026-12-09T01:59:28.120387Z",
+          "captured_at": "2026-12-09T04:22:16.100590Z",
           "market": "spot",
           "reach_pct": {
-            "ask": 2.6793,
-            "bid": 3.068
+            "ask": 2.8771,
+            "bid": 2.9067
           },
           "snapshot_type": "rest_snapshot",
-          "source_timestamp": "2026-12-09T01:59:28+00:00",
+          "source_timestamp": "2026-12-09T04:22:16.003000+00:00",
           "source_url": "https://www.okx.com/api/v5/market/books-full",
           "spread_bps": 0.021,
           "symbol": "BTCUSDT",
@@ -3738,38 +3572,38 @@
         "okx_usdt_perp": {
           "bands": {
             "0.01": {
-              "ask_usd": 386222.77,
-              "bid_share": 0.15713,
-              "bid_usd": 72002.72,
+              "ask_usd": 351450.78,
+              "bid_share": 0.46802,
+              "bid_usd": 309201.05,
               "complete": true
             },
             "0.05": {
-              "ask_usd": 1594297.11,
-              "bid_share": 0.49538,
-              "bid_usd": 1565094.65,
+              "ask_usd": 1887969.19,
+              "bid_share": 0.47026,
+              "bid_usd": 1675998.56,
               "complete": true
             },
             "0.2": {
-              "ask_usd": 10144413.62,
-              "bid_share": 0.56726,
-              "bid_usd": 13297804.62,
+              "ask_usd": 16551358.46,
+              "bid_share": 0.42561,
+              "bid_usd": 12264334.68,
               "complete": true
             },
             "1.0": {
-              "ask_usd": 54672307.27,
-              "bid_share": 0.42211,
-              "bid_usd": 39934996.77,
+              "ask_usd": 50866289.81,
+              "bid_share": 0.45087,
+              "bid_usd": 41764720.38,
               "complete": true
             }
           },
-          "captured_at": "2026-12-09T01:59:30.239586Z",
+          "captured_at": "2026-12-09T04:22:18.281530Z",
           "market": "perpetual",
           "reach_pct": {
-            "ask": 1.6152,
-            "bid": 1.76
+            "ask": 1.6967,
+            "bid": 1.6939
           },
           "snapshot_type": "rest_snapshot",
-          "source_timestamp": "2026-12-09T01:59:30+00:00",
+          "source_timestamp": "2026-12-09T04:22:18.003000+00:00",
           "source_url": "https://www.okx.com/api/v5/market/books-full",
           "spread_bps": 0.021,
           "symbol": "BTCUSDT",
@@ -3785,15 +3619,15 @@
         "Rising Treasury yields, DXY and risk assets are not mechanically causal"
       ],
       "dxy_exact": {
-        "date": "2026-12-04",
+        "date": "2026-12-09",
         "exact_ice_index": true,
-        "fetched_utc": "2026-12-07T20:18:38.021242+00:00",
-        "intraday_quote_age_h": null,
-        "not_finalized_eod": false,
-        "observation_kind": "finished_prior_session",
+        "fetched_utc": "2026-12-09T02:50:28.519973+00:00",
+        "intraday_quote_age_h": 1.53,
+        "not_finalized_eod": true,
+        "observation_kind": "unfinished_current_session",
         "source": "Yahoo Finance, DX-Y.NYB (ICE US Dollar Index indicative public bars)",
         "status": "usable",
-        "value": 104.9
+        "value": 104.728
       },
       "fred": {
         "fed_balance_sheet_millions": {
@@ -3875,26 +3709,26 @@
       "us_spot_bitcoin_etf": {
         "US_spot_only": true,
         "attribution": "TFTC (tftc.io/bitcoin-etf-flows), CC BY 4.0",
-        "five_sessions_negative": 4,
-        "five_sessions_net_flow_usd": -1798818711.8349996,
-        "five_sessions_positive": 1,
-        "last_21_reported_sessions_net_flow_usd": -7139551577.47,
-        "latest_session_date": "2026-12-04",
-        "net_flow_usd": -535599577.09,
+        "five_sessions_negative": 3,
+        "five_sessions_net_flow_usd": -1161487953.8099997,
+        "five_sessions_positive": 2,
+        "last_21_reported_sessions_net_flow_usd": -6495469825.19,
+        "latest_session_date": "2026-12-07",
+        "net_flow_usd": 213878751.43,
         "not_intraday": true,
         "per_fund_flow_usd": {
-          "ARKB": 6719511.96,
-          "BITB": -10464550.8,
+          "ARKB": 29981378.700000003,
+          "BITB": 0,
           "BRRR": 0,
-          "BTC": 4304780,
+          "BTC": 0,
           "BTCO": 0,
           "BTCW": 0,
           "EZBC": 0,
-          "FBTC": 0,
-          "GBTC": -11259870,
-          "HODL": 0,
-          "IBIT": -528353760,
-          "MSBT": 3454311.75
+          "FBTC": 340384905.175,
+          "GBTC": 0,
+          "HODL": 3364100,
+          "IBIT": -119613600,
+          "MSBT": -40238032.449999996
         },
         "per_fund_verified": true,
         "source": "The Commoner Bitcoin ETF Tracker by TFTC (SoSoValue aggregate; Farside issuer history)",
@@ -4330,8 +4164,8 @@
       "last_closed_day_utc": "2026-12-08",
       "last_closed_week_monday_utc": "2026-11-30",
       "latest_closed_day_price_usdt": 47328.08,
-      "latest_spot_observed_utc": "2026-12-09T02:27:59.074580+00:00",
-      "latest_spot_price_usdt": 47376.32,
+      "latest_spot_observed_utc": "2026-12-09T04:22:11.006860+00:00",
+      "latest_spot_price_usdt": 47375.96,
       "rsi14_previous": 25.4852,
       "source": "Binance BTCUSDT spot (USDT); not worldwide BTC/USD index",
       "spot_not_futures": true,
@@ -4370,13 +4204,13 @@
     },
     "spot_cvd": {
       "coinbase_recent_repair": {
-        "checked_utc": "2026-12-09T02:00:13.357760+00:00",
+        "checked_utc": "2026-12-09T04:20:31.694613+00:00",
         "coverage_note": "ID-continuous official Coinbase BTC-USD trade-time hours, not the other venues receive-time hours",
-        "hours_recovered": 6,
+        "hours_recovered": 2,
         "hours_remaining": 0,
-        "pages_scanned": 441,
-        "prior_incomplete_groups": 6,
-        "prior_missing_hours": 6,
+        "pages_scanned": 141,
+        "prior_incomplete_groups": 2,
+        "prior_missing_hours": 2,
         "status": "complete"
       },
       "coinbase_window_integrity": {
@@ -4436,7 +4270,7 @@
           "required_hours": 720
         }
       },
-      "last_complete_hour": "2026-12-09T00:00:00Z",
+      "last_complete_hour": "2026-12-09T02:00:00Z",
       "scope": "executed spot-taker flow on observed venues only; NOT global BTC volume",
       "time_basis_note": "Coinbase official REST is grouped by exchange trade timestamp; CryptoHFTData's other spot venues are grouped by received UTC hour. Do not assume exact per-hour execution-timestamp equivalence. Kraken official recovered hours also use trade-time.  Binance fallback uses official closed SPOT kline exchange-trade-time hours; CryptoHFTData's other bars use receive time. Do not imply exact exchange-time-aligned per-hour CVD across providers.",
       "windows": {
@@ -4444,7 +4278,7 @@
           "complete": false,
           "complete_venue_subset": {
             "available": true,
-            "net_usd_approx": -326118941.31,
+            "net_usd_approx": -342669055.58,
             "not_all_venues": true,
             "venue_count": 5,
             "venues": [
@@ -4460,7 +4294,7 @@
             "kraken_hour_basis_mixed": false,
             "kraken_hour_basis_note": "CryptoHFTData received-time UTC hours",
             "kraken_official_rest_hours": 0,
-            "net_usd_approx": -326118941.31,
+            "net_usd_approx": -342669055.58,
             "scope": "fixed selected five spot venues; does not include Coinbase",
             "venues": [
               "binance",
@@ -4475,19 +4309,19 @@
             "binance": {
               "complete": true,
               "hours": 168,
-              "net_usd_approx": -326886392.37,
+              "net_usd_approx": -339087011.3,
               "required": 168
             },
             "bitget": {
               "complete": true,
               "hours": 168,
-              "net_usd_approx": 58105640.63,
+              "net_usd_approx": 58035098.5,
               "required": 168
             },
             "bybit": {
               "complete": true,
               "hours": 168,
-              "net_usd_approx": 158631494.77,
+              "net_usd_approx": 156739344.32,
               "required": 168
             },
             "coinbase": {
@@ -4499,13 +4333,13 @@
             "kraken": {
               "complete": true,
               "hours": 168,
-              "net_usd_approx": -146926773.58,
+              "net_usd_approx": -147102036.92,
               "required": 168
             },
             "okx": {
               "complete": true,
               "hours": 168,
-              "net_usd_approx": -69042910.76,
+              "net_usd_approx": -71254450.18,
               "required": 168
             }
           }
@@ -4514,7 +4348,7 @@
           "complete": true,
           "complete_venue_subset": {
             "available": true,
-            "net_usd_approx": 2676513.13,
+            "net_usd_approx": -13029808.56,
             "not_all_venues": false,
             "venue_count": 6,
             "venues": [
@@ -4531,7 +4365,7 @@
             "kraken_hour_basis_mixed": false,
             "kraken_hour_basis_note": "CryptoHFTData received-time UTC hours",
             "kraken_official_rest_hours": 0,
-            "net_usd_approx": 2511076.85,
+            "net_usd_approx": -12663906.81,
             "scope": "fixed selected five spot venues; does not include Coinbase",
             "venues": [
               "binance",
@@ -4541,42 +4375,42 @@
               "bitget"
             ]
           },
-          "net_usd_approx": 1471213.16,
+          "net_usd_approx": -11966446.33,
           "venues": {
             "binance": {
               "complete": true,
               "hours": 1,
-              "net_usd_approx": -1904555.99,
+              "net_usd_approx": -5809617.27,
               "required": 1
             },
             "bitget": {
               "complete": true,
               "hours": 1,
-              "net_usd_approx": 1205299.97,
+              "net_usd_approx": -1063362.23,
               "required": 1
             },
             "bybit": {
               "complete": true,
               "hours": 1,
-              "net_usd_approx": 798801.69,
+              "net_usd_approx": -549176.46,
               "required": 1
             },
             "coinbase": {
               "complete": true,
               "hours": 1,
-              "net_usd_approx": 165436.28,
+              "net_usd_approx": -365901.75,
               "required": 1
             },
             "kraken": {
               "complete": true,
               "hours": 1,
-              "net_usd_approx": 688118.61,
+              "net_usd_approx": -2115812.05,
               "required": 1
             },
             "okx": {
               "complete": true,
               "hours": 1,
-              "net_usd_approx": 1723412.57,
+              "net_usd_approx": -3125938.8,
               "required": 1
             }
           }
@@ -4585,7 +4419,7 @@
           "complete": true,
           "complete_venue_subset": {
             "available": true,
-            "net_usd_approx": -91454848.45,
+            "net_usd_approx": -117345923.65,
             "not_all_venues": false,
             "venue_count": 6,
             "venues": [
@@ -4602,7 +4436,7 @@
             "kraken_hour_basis_mixed": false,
             "kraken_hour_basis_note": "CryptoHFTData received-time UTC hours",
             "kraken_official_rest_hours": 0,
-            "net_usd_approx": -30942770.85,
+            "net_usd_approx": -50179195.03,
             "scope": "fixed selected five spot venues; does not include Coinbase",
             "venues": [
               "binance",
@@ -4612,42 +4446,42 @@
               "bitget"
             ]
           },
-          "net_usd_approx": -84751531.14,
+          "net_usd_approx": -109771190.54,
           "venues": {
             "binance": {
               "complete": true,
               "hours": 24,
-              "net_usd_approx": -22516789.82,
+              "net_usd_approx": -30730641.33,
               "required": 24
             },
             "bitget": {
               "complete": true,
               "hours": 24,
-              "net_usd_approx": -6703317.31,
+              "net_usd_approx": -7574733.11,
               "required": 24
             },
             "bybit": {
               "complete": true,
               "hours": 24,
-              "net_usd_approx": 3921927.48,
+              "net_usd_approx": 2525883.06,
               "required": 24
             },
             "coinbase": {
               "complete": true,
               "hours": 24,
-              "net_usd_approx": -60512077.6,
+              "net_usd_approx": -67166728.62,
               "required": 24
             },
             "kraken": {
               "complete": true,
               "hours": 24,
-              "net_usd_approx": -6888188.98,
+              "net_usd_approx": -11466342.29,
               "required": 24
             },
             "okx": {
               "complete": true,
               "hours": 24,
-              "net_usd_approx": 1243597.78,
+              "net_usd_approx": -2933361.36,
               "required": 24
             }
           }
@@ -4656,7 +4490,7 @@
           "complete": false,
           "complete_venue_subset": {
             "available": true,
-            "net_usd_approx": -264928171.45,
+            "net_usd_approx": -287975348.42,
             "not_all_venues": true,
             "venue_count": 5,
             "venues": [
@@ -4672,7 +4506,7 @@
             "kraken_hour_basis_mixed": true,
             "kraken_hour_basis_note": "Kraken REST recovered UTC hours use exchange trade time; CryptoHFTData files use collector receive time",
             "kraken_official_rest_hours": 68,
-            "net_usd_approx": -264928171.45,
+            "net_usd_approx": -287975348.42,
             "scope": "fixed selected five spot venues; does not include Coinbase",
             "venues": [
               "binance",
@@ -4687,19 +4521,19 @@
             "binance": {
               "complete": true,
               "hours": 720,
-              "net_usd_approx": -500672594.68,
+              "net_usd_approx": -513818672.14,
               "required": 720
             },
             "bitget": {
               "complete": true,
               "hours": 720,
-              "net_usd_approx": 400988988.88,
+              "net_usd_approx": 400331515.96,
               "required": 720
             },
             "bybit": {
               "complete": true,
               "hours": 720,
-              "net_usd_approx": 290126222.17,
+              "net_usd_approx": 289034840.27,
               "required": 720
             },
             "coinbase": {
@@ -4711,13 +4545,13 @@
             "kraken": {
               "complete": true,
               "hours": 720,
-              "net_usd_approx": -579088293.0,
+              "net_usd_approx": -583527134.54,
               "required": 720
             },
             "okx": {
               "complete": true,
               "hours": 720,
-              "net_usd_approx": 123717505.18,
+              "net_usd_approx": 120004102.03,
               "required": 720
             }
           }
