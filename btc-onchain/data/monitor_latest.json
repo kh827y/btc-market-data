@@ -1,8 +1,8 @@
 {
-  "generated_utc": "2026-12-13T21:30:22.657663+00:00",
+  "generated_utc": "2026-12-13T22:21:17.887608+00:00",
   "components": {
     "market_onchain": {
-      "feed_age_hours": 1.13,
+      "feed_age_hours": 1.98,
       "latest": {
         "mvrv": {
           "status": "delayed",
@@ -116,7 +116,7 @@
       "observed_days": null
     },
     "lth_sth_bitview": {
-      "feed_age_hours": 0.01,
+      "feed_age_hours": 0.86,
       "latest": {
         "lth_supply_150d": {
           "date": "2026-12-12",
@@ -179,70 +179,69 @@
       "observed_days": null
     },
     "whale_deposits": {
-      "feed_age_hours": 22.86,
+      "feed_age_hours": 0.22,
       "latest": {
         "whale_exchange_deposit_volume_btc": {
-          "date": "2026-12-11",
-          "value": 16369.4689,
-          "lag_days": 2
+          "date": "2026-12-09",
+          "value": 16612.7123,
+          "lag_days": 4
         },
         "whale_exchange_deposit_count": {
-          "date": "2026-12-10",
-          "value": 4799.0,
-          "lag_days": 3
+          "date": "2026-12-12",
+          "value": 4156.0,
+          "lag_days": 1
         },
         "whale_only_top10_deposit_ratio": {
-          "date": "2026-12-11",
-          "value": 0.59,
-          "lag_days": 2
-        },
-        "swiss_whale_deposit_count_ge50": {
-          "date": "2026-12-11",
-          "value": 57,
-          "lag_days": 2
+          "date": "2026-12-12",
+          "value": 0.88,
+          "lag_days": 1
         }
       },
-      "errors": [],
+      "errors": [
+        {
+          "metric": "swiss_whale_deposit_count_ge50",
+          "reason": "HTTP Error 503: Service Unavailable"
+        }
+      ],
       "source": {
         "whale_exchange_deposit_volume_btc": "CoinGlass: entity-labelled large-holder deposits",
         "whale_exchange_deposit_count": "CoinGlass: entity-labelled large-holder deposits",
-        "whale_only_top10_deposit_ratio": "Swiss Whale Intelligence: top-10 deposits / whale-size inflow only, not total inflow",
-        "swiss_whale_deposit_count_ge50": "Swiss Whale Intelligence; >=50 BTC tagged exchange deposits; NOT CoinGlass entity-labelled deposit count"
+        "whale_only_top10_deposit_ratio": "Swiss Whale Intelligence: top-10 deposits / whale-size inflow only, not total inflow"
       },
       "scope": null,
       "observed_days": null
     },
     "historical_whale_alerts": {
-      "feed_age_hours": 22.75,
+      "feed_age_hours": 0.04,
       "latest": {
         "observed_alert_count": {
           "date": "2026-12-12",
-          "value": 2,
+          "value": 3,
           "lag_days": 1
         },
         "observed_btc_volume": {
           "date": "2026-12-12",
-          "value": 30000.0,
+          "value": 33123.0,
           "lag_days": 1
         },
         "count_ge_100_btc": {
           "date": "2026-12-12",
-          "value": 2,
+          "value": 3,
           "lag_days": 1
         },
         "volume_ge_100_btc": {
           "date": "2026-12-12",
-          "value": 30000.0,
+          "value": 33123.0,
           "lag_days": 1
         },
         "count_ge_1000_btc": {
           "date": "2026-12-12",
-          "value": 2,
+          "value": 3,
           "lag_days": 1
         },
         "volume_ge_1000_btc": {
           "date": "2026-12-12",
-          "value": 30000.0,
+          "value": 33123.0,
           "lag_days": 1
         }
       },
@@ -252,7 +251,7 @@
       "observed_days": 2114
     },
     "network_valuation_bitview": {
-      "feed_age_hours": 1.12,
+      "feed_age_hours": 1.97,
       "latest": {
         "mvrv_utxo_cost_basis_estimate": {
           "date": "2026-12-12",
@@ -284,19 +283,19 @@
       "last_utc_day": "2026-12-11"
     },
     "whale_exchange_deposit_count": {
-      "daily_observations": 26,
+      "daily_observations": 27,
       "first_utc_day": "2026-10-31",
-      "last_utc_day": "2026-12-10"
+      "last_utc_day": "2026-12-12"
     },
     "whale_exchange_deposit_volume_btc": {
-      "daily_observations": 26,
+      "daily_observations": 27,
       "first_utc_day": "2026-10-31",
       "last_utc_day": "2026-12-11"
     },
     "whale_only_top10_deposit_ratio": {
-      "daily_observations": 47,
+      "daily_observations": 48,
       "first_utc_day": "2026-10-26",
-      "last_utc_day": "2026-12-11"
+      "last_utc_day": "2026-12-12"
     },
     "whale_alert_observed_exchange_deposits": {
       "daily_observations": 2114,
@@ -307,7 +306,9 @@
   },
   "exact_multiyear_whale_deposit_history_available": false,
   "historical_public_whale_alert_subset_available": true,
-  "missing": [],
+  "missing": [
+    "whale_deposits:swiss_whale_deposit_count_ge50"
+  ],
   "stale": [
     "market_onchain:lth_sopr: 7 days",
     "market_onchain:mvrv: 7 days",
@@ -338,6 +339,14 @@
       "last_observed_date": "2026-12-04",
       "lag_days": 9,
       "reason": "BGeometrics source-original network price; delayed free publication",
+      "signal_eligible": false
+    },
+    {
+      "group": "whale_deposits",
+      "metric": "whale_exchange_deposit_volume_btc",
+      "last_observed_date": "2026-12-09",
+      "lag_days": 4,
+      "reason": "CoinGlass dated entity-classified whale BTC volume; delayed publication",
       "signal_eligible": false
     }
   ],
