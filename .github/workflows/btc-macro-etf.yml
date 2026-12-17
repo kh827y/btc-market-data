@@ -1,20 +1,6 @@
 name: BTC free macro rates and US spot ETF flows
 on:
-  push:
-    paths:
-      - "btc-macro/collector.py"
-      - "btc-macro/tests/**"
-      - ".github/workflows/btc-macro-etf.yml"
   workflow_dispatch:
-  # A fallback hourly trigger from the independently validated BTC price job.
-  # This workflow never triggers price or the separate historical L2 loader.
-  workflow_run:
-    workflows:
-      - "BTC spot OHLCV and verified trend technicals"
-    types: [completed]
-    branches: [main]
-  schedule:
-    - cron: "19 * * * *"
 permissions:
   contents: write
 concurrency:

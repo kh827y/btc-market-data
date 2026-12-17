@@ -1,34 +1,6 @@
 name: BTC risk monitor validated source bridge
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - "btc-monitor/utc_candles.py"
-      - "btc-monitor/build_feed.py"
-      - "btc-monitor/refresh_critical_inputs.py"
-      - "btc-monitor/metric_quality.py"
-      - "btc-monitor/quality_acceptance.py"
-      - "btc-monitor/coverage_audit.py"
-      - "btc-spot-cvd/data/latest.json"
-      - "btc-monitor/automation_prompt_v2.md"
-      - "btc-monitor/policy_test_scenarios.md"
-      - "btc-monitor/tests/**"
-      - ".github/workflows/btc-monitor-bridge.yml"
-  workflow_run:
-    workflows:
-      - "BTC spot CVD"
-      - "BTC derivatives history"
-      - "BTC options volatility and 25delta skew"
-      - "BTC onchain consolidated feed"
-      - "BTC order book depth and historical liquidity"
-      - "BTC validated historical L2 books"
-      - "BTC independent Bybit L2 historical depth"
-      - "BTC spot OHLCV and verified trend technicals"
-      - "BTC free macro rates and US spot ETF flows"
-    types: [completed]
-    branches: [main]
-  schedule:
-    - cron: "30 * * * *"
 permissions:
   contents: write
 concurrency:

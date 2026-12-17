@@ -1,24 +1,6 @@
 name: BTC spot CVD
 on:
-  push:
-    paths:
-      - "btc-spot-cvd/collector.py"
-      - "btc-spot-cvd/tests/**"
-      - ".github/workflows/btc-spot-cvd.yml"
   workflow_dispatch:
-  schedule:
-    - cron: "7,22,37,52 * * * *"
-  # Additional triggers when scheduled executions are late.
-  # NEVER trigger on monitor bridge; bridge already triggers on BTC spot CVD.
-  workflow_run:
-    # Backup trigger if the scheduled hourly derivatives job finishes late.
-    # Four CVD scheduled runs per hour already provide coverage. Re-running
-    # after options and historical L2 jobs wastes thousands of Coinbase pages
-    # and backs up the workflow queue during high BTC volatility.
-    workflows:
-      - "BTC derivatives history"
-    types: [completed]
-    branches: [main]
 permissions:
   contents: write
 concurrency:

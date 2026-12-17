@@ -1,20 +1,6 @@
 name: BTC spot OHLCV and verified trend technicals
 on:
-  push:
-    paths:
-      - "btc-price/collector.py"
-      - "btc-price/tests/**"
-      - ".github/workflows/btc-price-technicals.yml"
   workflow_dispatch:
-  # GitHub's scheduled events can be delayed; run a second independent
-  # hourly attempt after derivatives finish, without changing the L2 jobs.
-  workflow_run:
-    workflows:
-      - "BTC derivatives history"
-    types: [completed]
-    branches: [main]
-  schedule:
-    - cron: "6 * * * *"
 permissions:
   contents: write
 concurrency:

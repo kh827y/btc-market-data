@@ -1,19 +1,6 @@
 name: BTC onchain history
 on:
-  push:
-    paths:
-      - "btc-onchain/collector.py"
-      - "btc-onchain/tests/test_primary_selection.py"
-      - ".github/workflows/btc-onchain-history.yml"
   workflow_dispatch:
-  schedule:
-    - cron: "41 5 * * *"
-  # Fallback if GitHub misses the early daily cron; no L2 dependency.
-  workflow_run:
-    workflows:
-      - "BTC Bitview holder history"
-    types: [completed]
-    branches: [main]
 permissions:
   contents: write
 concurrency:
